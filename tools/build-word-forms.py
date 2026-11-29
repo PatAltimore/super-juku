@@ -1,5 +1,5 @@
 """Builds data/word-forms.json: which common words are transitive or
-intransitive verbs, or polite, humble or honorific, from JMdict (CC BY-SA 4.0,
+intransitive verbs, する verbs, or polite, humble or honorific, from JMdict (CC BY-SA 4.0,
 EDRDG) in the jmdict-simplified JSON form.
 
 Usage:
@@ -7,14 +7,14 @@ Usage:
 
 Only words JMdict marks as common, on a JLPT list (data/jlpt-vocab.json) or
 in the N2 deck are kept. The result maps "written|reading" to letters:
-t transitive, i intransitive, p polite, h humble, o honorific.
+s takes する, t transitive, i intransitive, p polite, h humble, o honorific.
 """
 import json
 import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ORDER = "tipho"
+ORDER = "stipho"
 
 
 def applies(restriction, text):
@@ -22,8 +22,11 @@ def applies(restriction, text):
 
 
 def letters_for(senses):
-    """Transitivity from the first two verb senses, politeness from the first."""
+    """Transitivity from the first two verb senses, politeness from the first,
+    and whether the noun takes する (from its first three senses)."""
     found = set()
+    if any("vs" in s["partOfSpeech"] for s in senses[:3]):
+        found.add("s")
     verbs = [s for s in senses if "vt" in s["partOfSpeech"] or "vi" in s["partOfSpeech"]]
     for sense in verbs[:2]:
         if "vt" in sense["partOfSpeech"]:

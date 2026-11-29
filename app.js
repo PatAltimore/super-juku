@@ -4571,6 +4571,7 @@
   // intransitive verbs, or polite, humble or honorific.
   let wordForms = {};
   const FORM_LABELS = {
+    s: "する動詞 suru verb",
     t: "他動詞 transitive",
     i: "自動詞 intransitive",
     p: "丁寧語 polite",

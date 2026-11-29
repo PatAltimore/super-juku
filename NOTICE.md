@@ -53,8 +53,8 @@ to the readings and meanings saved to the deck.
 
 ## Verb and politeness labels
 
-`data/word-forms.json` (transitive, intransitive, polite, humble and honorific
-labels) is built from [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) by
+`data/word-forms.json` (する verb, transitive, intransitive, polite, humble and
+honorific labels) is built from [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) by
 the Electronic Dictionary Research and Development Group, through
 [jmdict-simplified](https://github.com/scriptin/jmdict-simplified), and is used
 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Built by

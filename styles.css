@@ -4045,6 +4045,7 @@ button.edit-row {
   line-height: 1.4;
   white-space: nowrap;
 }
+.form-tag-s { background: #0e7c86; }
 .form-tag-t { background: #1d6fd6; }
 .form-tag-i { background: #b4530a; }
 .form-tag-p { background: #1f8a5b; }
