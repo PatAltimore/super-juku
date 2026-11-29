@@ -355,7 +355,7 @@
   let customStudyFlipped = false;
   let customTypeDeck = null;
   let customTypeIndex = 0;
-  let customScore = { attempted: new Set(), right: 0, wrong: 0 };
+  let customScore = { attempted: new Set(), missed: new Set(), right: 0, wrong: 0 };
   let customWrapping = false;
   let customTypeAnswering = true;
   let customTypeDone = 0;
@@ -1441,9 +1441,9 @@
       .filter(Boolean)
       .forEach((p) => {
         if (/^aux/.test(p)) found.add("auxiliary");
+        else if (/^adv/.test(p)) found.add("adverb");
         else if (/verb/.test(p) || p === "kuru") found.add("verb");
         else if (/adj/.test(p)) found.add("adjective");
-        else if (/^adv/.test(p)) found.add("adverb");
         else if (/^pron/.test(p)) found.add("pronoun");
         else if (/^part/.test(p)) found.add("particle");
         else if (/^conj/.test(p)) found.add("conjunction");
@@ -3277,6 +3277,51 @@
     return set;
   }
 
+  // ---------- misses of a 復習 → 暗記カード ----------
+  // The questions missed in a review (復習 or リーチ), as flashcard keys per
+  // deck. When the session ends they are kept in that deck's タイプ history in
+  // 暗記カード, to be practised from there.
+  let customReviewMisses = new Map(); // deck id (as in 暗記カード) -> Set of keys
+
+  const REVIEW_CARD_OF_TYPE = {
+    meaning: ["kanji", "Meaning"],
+    onyomi: ["kanji", "音読み"],
+    wordReading: ["word", "単語の読み方"],
+    wordMeaning: ["word", "Word meaning"],
+    nounReading: ["noun", "訓読み"],
+    nounMeaning: ["noun", "Noun meaning"],
+  };
+
+  function addReviewMiss(misses, deckId, key) {
+    if (!misses.has(deckId)) misses.set(deckId, new Set());
+    misses.get(deckId).add(key);
+  }
+
+  // A custom deck's card for one section: 単語 decks have one card per term.
+  function noteCustomMiss(misses, deckId, front, section) {
+    const label = isWordDeck(customDeckById(deckId)) ? "" : displayLabel(section.label, section.value);
+    addReviewMiss(misses, `custom:${deckId}`, `${front}|${label}`);
+  }
+
+  function noteLessonMiss(misses, item, type) {
+    if (item.sections) {
+      noteCustomMiss(misses, item.deckId, item.front, item.sections[sectionIndex(type)]);
+      return;
+    }
+    const [part, label] = REVIEW_CARD_OF_TYPE[type] || [];
+    if (part) addReviewMiss(misses, KANJI_DECK_ID, `${item[part]}|${label}`);
+  }
+
+  // Saves the misses to the history (once).
+  function keepReviewMisses(misses) {
+    misses.forEach((keys, deckId) => {
+      if (!keys.size) return;
+      const entry = { at: Date.now(), source: "review", total: keys.size, right: 0, wrong: keys.size, misses: Array.from(keys) };
+      addFlashHistory(deckId, entry);
+    });
+    misses.clear();
+  }
+
   function showCustomDeckComplete(deck, mode, count) {
     customCompleteDeck = deck;
     customCompleteMode = mode;
@@ -3290,6 +3335,7 @@
     }
     els.customStudyAgainBtn.textContent = mode === "quiz" ? "次のラウンド" : "もう一度学習";
     els.customHomeBtn.hidden = mode !== "review";
+    if (mode === "review") keepReviewMisses(customReviewMisses);
     showScreen("customComplete");
   }
 
@@ -3435,7 +3481,8 @@
     customTypeMode = mode;
     customTypeIndex = 0;
     customWrapping = false;
-    customScore = { attempted: new Set(), right: 0, wrong: 0 };
+    customReviewMisses = new Map();
+    customScore = { attempted: new Set(), missed: new Set(), right: 0, wrong: 0 };
     customTypeDone = 0;
     customTypeTotal = questions.length;
     customQuizKnown = 0;
@@ -3607,10 +3654,14 @@
     return `${customTypeCards[customTypeIndex].front}|${customTypeAsked[customTypeIndex].label}`;
   }
 
+  // As in the N2 review: a missed term's later right answers don't count.
+  const customTermMissed = () =>
+    customTypeMode === "review" && customScore.missed.has(customTypeCards[customTypeIndex].front);
+
   function updateCustomScore(answeredNow) {
     let pending = null;
     if (answeredNow && customTypeCards[customTypeIndex] && !customScore.attempted.has(customQuestionKey())) {
-      pending = pendingCustomTypeCorrect;
+      pending = pendingCustomTypeCorrect && customTermMissed() ? null : pendingCustomTypeCorrect;
     }
     renderScore(els.customTypeScore, customScore.right, customScore.wrong, pending);
   }
@@ -3676,8 +3727,12 @@
     const scoreKey = customQuestionKey();
     if (!customScore.attempted.has(scoreKey)) {
       customScore.attempted.add(scoreKey);
-      if (pendingCustomTypeCorrect) customScore.right++;
-      else customScore.wrong++;
+      if (!pendingCustomTypeCorrect) customScore.wrong++;
+      else if (!customTermMissed()) customScore.right++;
+    }
+    if (!pendingCustomTypeCorrect) customScore.missed.add(customTypeCards[customTypeIndex].front);
+    if (customTypeMode === "review" && !pendingCustomTypeCorrect && customTypeDeck) {
+      noteCustomMiss(customReviewMisses, customTypeDeck.id, customTypeCards[customTypeIndex].front, customTypeAsked[customTypeIndex]);
     }
     if (customTypeMode !== "quiz") {
       if (pendingCustomTypeCorrect) {
@@ -3761,6 +3816,7 @@
     window.clearTimeout(customTypeAutoAdvanceTimer);
     customTypeAutoAdvanceTimer = null;
     alignCustomDueTimes();
+    keepReviewMisses(customReviewMisses); // left early: still in the history
     customTypeDeck = null;
     renderCustomDecksList();
     showScreen("customDecks");
@@ -4586,8 +4642,9 @@
       .map((r) => r.replace(/[(（][^)）]*[)）]/g, "").trim())
       .filter(Boolean);
     const found = readings.map((r) => wordForms[`${written}|${r}`]).find(Boolean);
-    if (!found) return "";
-    return `<div class="form-tags">${Array.from(found)
+    const labels = Array.from(found || "").filter((letter) => FORM_LABELS[letter]);
+    if (!labels.length) return "";
+    return `<div class="form-tags">${labels
       .map((letter) => `<span class="form-tag form-tag-${letter}">${FORM_LABELS[letter]}</span>`)
       .join("")}</div>`;
   }
@@ -4596,6 +4653,30 @@
   function cardFormTagsHtml(card) {
     const reading = [...(card.removedReading || []), ...(card.sections || [])].find((s) => kindOfLabel(s.label) === "reading");
     return formTagsHtml(card.original || card.front, reading ? reading.value : card.front);
+  }
+
+  // The word types of a written word and its reading(s), from the same data.
+  const TYPE_BY_LETTER = { V: "verb", N: "noun", A: "adjective", D: "adverb" };
+
+  function wordTypes(written, reading) {
+    const readings = String(reading || written || "")
+      .split(/[、,，;；・\/／]/)
+      .map((r) => r.replace(/[(（][^)）]*[)）]/g, "").trim())
+      .filter(Boolean);
+    const found = readings.map((r) => wordForms[`${written}|${r}`]).find(Boolean);
+    return Array.from(found || "")
+      .map((letter) => TYPE_BY_LETTER[letter])
+      .filter(Boolean);
+  }
+
+  // A custom card's types: its part-of-speech label if it has one, otherwise
+  // looked up from its spelling and reading.
+  function cardWordTypes(item) {
+    const tagged = item.tags && item.tags.pos ? posCategories(item.tags.pos) : [];
+    const known = tagged.filter((type) => Object.values(TYPE_BY_LETTER).includes(type));
+    if (tagged.length) return known;
+    const reading = [...(item.removedReading || []), ...(item.sections || [])].find((s) => kindOfLabel(s.label) === "reading");
+    return wordTypes(item.original || item.front, reading ? reading.value : item.front);
   }
 
   // Each part is [label, value, labels shown under the value].
@@ -5007,6 +5088,8 @@
       wrong: 0,
       mistakes: [],
       leechCounted: new Set(),
+      missed: new Map(), // review misses for 暗記カード
+      missedTerms: new Set(), // their later right answers don't count
       attempted: new Set(),
       completed: new Set(), // questions answered correctly at least once (the counter at the top)
     };
@@ -5156,14 +5239,16 @@
     els.lessonResultReport.hidden = kind !== "all";
     if (kind === "all") els.lessonResultReport.innerHTML = reportCardHtml(lessonSession.mistakes);
     els.lessonResultsLessonsBtn.textContent = kind === "all" ? "ホームに戻る" : kind === "leech" ? "復習に戻る" : "レッスンに戻る";
+    // The review's misses go to the タイプ history in 暗記カード.
+    if (kind === "review" || kind === "leech") keepReviewMisses(lessonSession.missed);
     // A finished review can also go straight home.
     els.lessonResultsHomeBtn.hidden = !(kind === "review" || kind === "leech");
     els.lessonResultSeen.textContent = String(lessonSession.seen);
     els.lessonResultRight.textContent = String(lessonSession.right);
     els.lessonResultWrong.textContent = String(lessonSession.wrong);
-    const accuracy = lessonSession.seen
-      ? Math.round((lessonSession.right / lessonSession.seen) * 100)
-      : 0;
+    // Of the answers that count (a missed term's later right ones don't).
+    const counted = lessonSession.right + lessonSession.wrong;
+    const accuracy = counted ? Math.round((lessonSession.right / counted) * 100) : 0;
     els.lessonResultAccuracy.textContent = `正答率 ${accuracy}%`;
     lessonSession = null;
     mode = null;
@@ -5399,6 +5484,7 @@
       lessonRun = null;
       study = null;
       if (lessonSession) {
+        if (lessonSession.missed) keepReviewMisses(lessonSession.missed); // left early
         alignLessonDueTimes();
         if (savedMainSession) {
           queue = savedMainSession.queue;
@@ -5620,7 +5706,18 @@
       wrong: s.wrong,
       misses: s.misses.map(flashCardKey),
     };
-    flashHistory[s.deckId] = [entry, ...(flashHistory[s.deckId] || [])].slice(0, FLASH_HISTORY_LIMIT);
+    addFlashHistory(s.deckId, entry);
+  }
+
+  // Two histories share a deck's list: "card" (暗記カード sessions) and "type"
+  // (questions missed in a typed 復習). Each keeps its own latest entries.
+  const historyKind = (entry) => (entry.source === "review" ? "type" : "card");
+
+  function addFlashHistory(deckId, entry) {
+    const kept = { card: 0, type: 0 };
+    flashHistory[deckId] = [entry, ...(flashHistory[deckId] || [])].filter(
+      (item) => ++kept[historyKind(item)] <= FLASH_HISTORY_LIMIT
+    );
     saveJson(FLASH_HISTORY_KEY, flashHistory);
   }
 
@@ -5632,26 +5729,43 @@
   }
 
   function flashHistoryHtml(deckId) {
-    const entries = flashHistory[deckId] || [];
-    if (!entries.length) return "";
+    const tab = flashPrefs.historyTab === "type" ? "type" : "card";
+    // Keeps each entry's place in the deck's list, for its button.
+    const entries = (flashHistory[deckId] || [])
+      .map((entry, index) => ({ entry, index }))
+      .filter(({ entry }) => historyKind(entry) === tab);
+    const button = (index, count, label, cls) =>
+      `<button class="${cls}" type="button" data-history="${index}" data-history-deck="${escapeHtml(deckId)}"${count ? "" : " disabled"}>${label}</button>`;
     const rows = entries
-      .map((entry, index) => {
+      .map(({ entry, index }) => {
         const when = new Date(entry.at);
         const date = `${when.getMonth() + 1}/${when.getDate()} ${when.getHours()}:${String(when.getMinutes()).padStart(2, "0")}`;
         const answered = entry.right + entry.wrong;
         const cut = answered < entry.total ? `（${entry.total}枚中で中断）` : "";
+        const score = tab === "type" ? `復習で間違い ${entry.wrong}問` : `正解 ${entry.right} / ${answered}${cut}`;
         const count = flashMissedCards(deckId, entry).length;
         return `
             <li>
-              <span class="flash-history-info"><b>${date}</b><span>正解 ${entry.right} / ${answered}${cut}</span></span>
-              <button class="flash-history-btn" type="button" data-history="${index}" data-history-deck="${escapeHtml(deckId)}"${count ? "" : " disabled"}>${count ? `間違い ${count}枚` : "間違いなし"}</button>
+              <span class="flash-history-info"><b>${date}</b><span>${score}</span></span>
+              ${button(index, count, count ? `間違い ${count}枚` : "間違いなし", "flash-history-btn")}
             </li>`;
       })
       .join("");
+    const tabs = [
+      ["card", "カード"],
+      ["type", "タイプ"],
+    ]
+      .map(
+        ([id, label]) =>
+          `<button type="button" role="tab" data-history-tab="${id}" aria-selected="${id === tab}" class="${id === tab ? "active" : ""}">${label}</button>`
+      )
+      .join("");
+    const empty = tab === "type" ? "復習で間違えた問題はまだありません。" : "カードの履歴はまだありません。";
     return `
           <div class="flash-panel-label">履歴</div>
-          <ul class="flash-history">${rows}
-          </ul>`;
+          <div class="flash-tabs" role="tablist">${tabs}</div>
+          ${rows ? `<ul class="flash-history">${rows}
+          </ul>` : `<p class="flash-empty">${empty}</p>`}`;
   }
 
   const unitStudied = (entry) => Boolean(entry && (entry.lastSeen || entry.right > 0 || entry.wrong > 0));
@@ -5667,13 +5781,20 @@
     deckItems(deckId).forEach((item) => {
       // A leech is a whole term, so every card of it counts.
       const leech = Boolean((leeches[leechKey(item)] || {}).leech);
+      const first = cards.length;
+      const typed = (types) => {
+        const list = types.length ? types : ["other"];
+        for (let i = first; i < cards.length; i++) if (!cards[i].types) cards[i].types = list;
+      };
       if (item.deckId) {
+        const types = cardWordTypes(item);
         const entry = srsOf(item);
         const level = statusOfEntry(entry, Boolean(entry && entry.lastSeen));
         if (plain) {
           const reading = item.sections.filter((s) => kindOfLabel(s.label) === "reading").map((s) => s.value);
           const rest = item.sections.filter((s) => kindOfLabel(s.label) !== "reading").map((s) => s.value);
           cards.push({ front: item.front, reading, meaning: rest, level, leech });
+          typed(types);
           return;
         }
         // Readings are pink and meanings purple, as in the app.
@@ -5691,6 +5812,7 @@
             leech,
           });
         });
+        typed(types);
         return;
       }
       // One card per question, as in the reviews, with only that answer on
@@ -5706,19 +5828,42 @@
       const kanjiLevel = statusOfEntry(srsOf(item), isItemStudied(item));
       add(item.kanji, "pink", "reading", "音読み", item.onyomi, kanjiLevel);
       add(item.kanji, "pink", "meaning", "Meaning", item.meaning, kanjiLevel);
+      typed(["kanji"]);
+      const mark = (types, from) => {
+        for (let i = from; i < cards.length; i++) cards[i].types = types.length ? types : ["other"];
+      };
       if (item.word) {
+        const from = cards.length;
         add(item.word, "purple", "reading", "単語の読み方", item.wordReading, level("word"));
         add(item.word, "purple", "meaning", "Word meaning", item.wordMeaning, level("word"));
+        // These are verbs and adjectives; the ending decides if the data can't.
+        const types = wordTypes(item.word, item.wordReading).filter((t) => t === "verb" || t === "adjective");
+        mark(types.length ? types : [/[うくぐすつぬぶむる]$/.test(item.word) ? "verb" : "adjective"], from);
       }
       if (item.noun) {
+        const from = cards.length;
         add(item.noun, "teal", "reading", "訓読み", item.nounReading, level("noun"));
         add(item.noun, "teal", "meaning", "Noun meaning", item.nounMeaning, level("noun"));
+        mark(["noun"], from);
       }
     });
     return cards;
   }
 
-  const flashWanted = (card) => flashPrefs.levels.includes(card.level) || (flashPrefs.leech && card.leech);
+  const FLASH_TYPES = [
+    ["kanji", "漢字"],
+    ["verb", "動詞"],
+    ["noun", "名詞"],
+    ["adjective", "形容詞"],
+    ["adverb", "副詞"],
+    ["other", "その他"],
+  ];
+  // Types are on unless switched off. A word of several types counts if any of
+  // them is on.
+  if (!Array.isArray(flashPrefs.typesOff)) flashPrefs.typesOff = [];
+  const typeWanted = (card) => (card.types || ["other"]).some((type) => !flashPrefs.typesOff.includes(type));
+  const flashWanted = (card) =>
+    (flashPrefs.levels.includes(card.level) || (flashPrefs.leech && card.leech)) && typeWanted(card);
   const flashChosen = (deckId) => flashCards(deckId).filter(flashWanted);
 
   function renderFlashDecks() {
@@ -5733,6 +5878,12 @@
           cards.forEach((c) => (counts[c.level] = (counts[c.level] || 0) + 1));
           const chosen = cards.filter(flashWanted).length;
           const leechCards = cards.filter((c) => c.leech).length;
+          const typeChips = FLASH_TYPES.map(([id, label]) => {
+            const n = cards.filter((c) => (c.types || ["other"]).includes(id)).length;
+            if (!n) return "";
+            const on = !flashPrefs.typesOff.includes(id);
+            return `<button class="flash-level flash-type${on ? " on" : ""}" type="button" data-type="${id}" aria-pressed="${on}">${label}<i>${n}</i></button>`;
+          }).join("");
           panel = `
         <div class="flash-panel">
           <div class="flash-panel-label">練習する復習レベル</div>
@@ -5740,6 +5891,8 @@
             (l) =>
               `<button class="flash-level status-${l.id}${flashPrefs.levels.includes(l.id) ? " on" : ""}" type="button" data-level="${l.id}">${l.label}<i>${counts[l.id] || 0}</i></button>`
           ).join("")}<button class="flash-level flash-level-leech${flashPrefs.leech ? " on" : ""}" type="button" data-leech aria-pressed="${Boolean(flashPrefs.leech)}">リーチ<i>${leechCards}</i></button></div>
+          <div class="flash-panel-label">品詞</div>
+          <div class="flash-levels">${typeChips}</div>
           <button class="flash-start" type="button" data-start="${escapeHtml(entry.id)}"${chosen ? "" : " disabled"}>${chosen ? `スタート（${chosen}枚）` : "出せるカードがありません"}</button>${flashHistoryHtml(entry.id)}
         </div>`;
         }
@@ -5755,6 +5908,14 @@
   }
 
   flashEl("flashDeckList").addEventListener("click", (event) => {
+    const type = event.target.closest("[data-type]");
+    if (type) {
+      const id = type.dataset.type;
+      flashPrefs.typesOff = flashPrefs.typesOff.includes(id) ? flashPrefs.typesOff.filter((x) => x !== id) : [...flashPrefs.typesOff, id];
+      saveFlashPrefs();
+      renderFlashDecks();
+      return;
+    }
     if (event.target.closest("[data-leech]")) {
       flashPrefs.leech = !flashPrefs.leech;
       saveFlashPrefs();
@@ -5772,6 +5933,13 @@
     const start = event.target.closest("[data-start]");
     if (start && !start.disabled) {
       startFlash(shuffle(flashChosen(start.dataset.start)), start.dataset.start);
+      return;
+    }
+    const tab = event.target.closest("[data-history-tab]");
+    if (tab) {
+      flashPrefs.historyTab = tab.dataset.historyTab;
+      saveFlashPrefs();
+      renderFlashDecks();
       return;
     }
     const past = event.target.closest("[data-history]");
@@ -6583,6 +6751,13 @@
     renderType();
   }
 
+  // In 復習 (and リーチ), once a term has been missed no later right answer for
+  // it counts, whether a retry or one of its other questions.
+  const lessonTermKey = (item, type) => `${item.num}:${groupOfType(type)}`;
+  const termMissed = (item, type) =>
+    (lessonSession.kind === "review" || lessonSession.kind === "leech") &&
+    lessonSession.missedTerms.has(lessonTermKey(item, type));
+
   // The running score in the corner: ✓ right, ✕ wrong and the percentage,
   // counting each question once by its first answer (as the summary does).
   // `pending` adds the question just answered, before it has been moved on from.
@@ -6603,7 +6778,7 @@
     }
     let pending = null;
     if (answeredNow && queue[0] && !lessonSession.attempted.has(`${queue[0].num}:${currentQuestionType}`)) {
-      pending = pendingTypeCorrect;
+      pending = pendingTypeCorrect && termMissed(queue[0], currentQuestionType) ? null : pendingTypeCorrect;
     }
     renderScore(els.typeScore, lessonSession.right, lessonSession.wrong, pending);
   }
@@ -6829,6 +7004,9 @@
     if (mode === "lesson-type") {
       const type = lessonQuestionTypes.shift();
       const all = lessonSession.kind === "all";
+      if (!pendingTypeCorrect && (lessonSession.kind === "review" || lessonSession.kind === "leech")) {
+        noteLessonMiss(lessonSession.missed, item, type);
+      }
       if (!pendingTypeCorrect) {
         if (all) {
           lessonSession.mistakes.push({ item, type, given: pendingTypeRawAnswer });
@@ -6850,9 +7028,10 @@
       if (!lessonSession.attempted.has(questionKey)) {
         lessonSession.attempted.add(questionKey);
         lessonSession.seen++;
-        if (pendingTypeCorrect) lessonSession.right++;
-        else lessonSession.wrong++;
+        if (!pendingTypeCorrect) lessonSession.wrong++;
+        else if (!termMissed(item, type)) lessonSession.right++;
       }
+      if (!pendingTypeCorrect) lessonSession.missedTerms.add(lessonTermKey(item, type));
     } else {
       recordItemResult(item, pendingTypeCorrect);
     }

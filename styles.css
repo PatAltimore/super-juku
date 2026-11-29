@@ -518,7 +518,7 @@ body {
 
 #modeLessonsBtn { --mode-color: #c4c4c4; }
 #modeCustomDecksBtn { --mode-color: #c4c4c4; }
-#modeMarathonBtn { --mode-color: #c4c4c4; }
+#modeMarathonBtn { --mode-color: #9a9a9a; }
 #modeStatsBtn { --mode-color: #9a9a9a; }
 #uploadCsvBtn { --mode-color: #9a9a9a; }
 
@@ -3627,7 +3627,7 @@ button.edit-row {
 }
 .info-stats:active { transform: scale(0.96); }
 
-#modeFlashBtn { --mode-color: #9a9a9a; }
+#modeFlashBtn { --mode-color: #c4c4c4; }
 #modeFlashBtn .mode-label { line-height: 1.2; }
 
 /* ---------- flashcards: always a dark theme ---------- */
@@ -4075,6 +4075,7 @@ button.edit-row {
 .leech-btn-num { font-size: 1.4rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
 .flash-level.flash-level-leech { --status-rgb: 224, 74, 96; }
+.flash-level.flash-type { --status-rgb: 190, 200, 218; }
 
 /* 編集: the legend as a row of tiles, each in its level's colour with the
    number of terms there. */
@@ -4115,3 +4116,49 @@ button.edit-row {
   .deck-edit-toolbar:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .deck-edit-toolbar button { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
 }
+
+/* On a phone the 正解 line floats over the bottom of the term's area instead of
+   taking room from it, so the term stays where it is. */
+@media (max-width: 699px), (max-height: 519px) {
+  [data-theme="dark"] .type-card .type-feedback.quick {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 0;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  [data-theme="dark"] .type-card .type-feedback.quick > .type-feedback-result {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+  }
+}
+
+/* 暗記カード history: カード / タイプ tabs */
+.flash-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.flash-tabs button {
+  flex: 1;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.flash-tabs button.active { background: #f4f6fa; color: #14181f; }
+.flash-empty { margin: 0; text-align: center; font-size: 0.85rem; color: var(--text-dim); }

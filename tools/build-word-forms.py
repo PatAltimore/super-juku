@@ -7,14 +7,15 @@ Usage:
 
 Only words JMdict marks as common, on a JLPT list (data/jlpt-vocab.json) or
 in the N2 deck are kept. The result maps "written|reading" to letters:
-s takes する, t transitive, i intransitive, p polite, h humble, o honorific.
+s takes する, t transitive, i intransitive, p polite, h humble, o honorific,
+V verb, N noun, A adjective, D adverb.
 """
 import json
 import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ORDER = "stipho"
+ORDER = "stiphoVNAD"
 
 
 def applies(restriction, text):
@@ -38,6 +39,23 @@ def letters_for(senses):
         for tag, letter in (("pol", "p"), ("hum", "h"), ("hon", "o")):
             if tag in misc:
                 found.add(letter)
+    return found
+
+
+def types_for(senses):
+    """Word type from the first two senses: V verb, N noun, A adjective,
+    D adverb. (A noun that takes する counts as a noun, marked s above.)"""
+    found = set()
+    for sense in senses[:2]:
+        for pos in sense["partOfSpeech"]:
+            if pos.startswith("v") and pos not in ("vs", "vt", "vi"):
+                found.add("V")
+            elif pos == "n" or pos.startswith("n-"):
+                found.add("N")
+            elif pos.startswith("adj") and pos not in ("adj-no", "adj-pn", "adj-f"):
+                found.add("A")
+            elif pos.startswith("adv"):
+                found.add("D")
     return found
 
 
@@ -73,11 +91,11 @@ def main(dictionary):
                     s for s in kana_senses
                     if written == reading or applies(s["appliesToKanji"], written)
                 ]
-                add(written, reading, letters_for(senses))
+                add(written, reading, letters_for(senses) | types_for(senses))
                 # 勉強する and the like take their labels from the する sense.
                 suru = [s for s in senses if "vs" in s["partOfSpeech"]]
                 if suru:
-                    add(written + "する", reading + "する", letters_for(suru))
+                    add(written + "する", reading + "する", letters_for(suru) | {"V"})
 
     result = {key: "".join(c for c in ORDER if c in found) for key, found in sorted(out.items())}
     path = os.path.join(ROOT, "data", "word-forms.json")
