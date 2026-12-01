@@ -89,6 +89,7 @@
     deckEditRestoreBtn: document.getElementById("deckEditRestoreBtn"),
     deckEditRestoreNounsBtn: document.getElementById("deckEditRestoreNounsBtn"),
     deckEditViewSeg: document.getElementById("deckEditViewSeg"),
+    deckEditTypes: document.getElementById("deckEditTypes"),
     deckEditAllKanaBtn: document.getElementById("deckEditAllKanaBtn"),
     deckEditAllKanjiBtn: document.getElementById("deckEditAllKanjiBtn"),
     lessonDeckBtn: document.getElementById("lessonDeckBtn"),
@@ -2370,8 +2371,9 @@
       view === "word"
         ? ""
         : `<button class="edit-delete" data-action="delete-card" type="button" aria-label="${escapeHtml(term)}を削除">✕</button>`;
+    const types = view === "word" ? ` data-types="${kanjiWordTypes(item).join(" ")}"` : "";
     return `
-        <div class="edit-row status-${status}" data-num="${item.num}">
+        <div class="edit-row status-${status}" data-num="${item.num}"${types}>
           <span class="edit-front">${escapeHtml(term)}</span>
           <span class="edit-sub">${escapeHtml(summary.filter(Boolean).join(" · "))}</span>
           ${editNoteButton(viewNoteFields(item))}
@@ -2380,9 +2382,75 @@
         </div>`;
   }
 
-  // Under each colour of the legend, how many of the terms listed are at that
-  // level.
+  // 編集 filters: tap colours in the legend and word-type chips to list only
+  // those terms. Nothing picked shows everything.
+  const editFilter = { deck: "", statuses: new Set(), types: new Set() };
+
+  const rowStatus = (row) => Array.from(row.classList).find((name) => name.startsWith("status-") && name !== "status-dot");
+  const rowTypes = (row) => (row.dataset.types || "").split(" ").filter(Boolean);
+  const typeMatches = (row) => !editFilter.types.size || rowTypes(row).some((type) => editFilter.types.has(type));
+
+  function renderEditTypes() {
+    const rows = Array.from(els.deckEditList.querySelectorAll(".edit-row[data-types]"));
+    const chips = FLASH_TYPES.map(([id, label]) => {
+      const n = rows.filter((row) => rowTypes(row).includes(id)).length;
+      if (!n && !editFilter.types.has(id)) return "";
+      const on = editFilter.types.has(id);
+      return `<button class="edit-type${on ? " on" : ""}" type="button" data-type="${id}" aria-pressed="${on}">${label}<i>${n}</i></button>`;
+    }).join("");
+    els.deckEditTypes.innerHTML = chips;
+    els.deckEditTypes.hidden = !chips;
+  }
+
+  function applyEditFilter() {
+    const rows = Array.from(els.deckEditList.querySelectorAll(".edit-row"));
+    let shown = 0;
+    rows.forEach((row) => {
+      const show = (!editFilter.statuses.size || editFilter.statuses.has(rowStatus(row))) && typeMatches(row);
+      row.hidden = !show;
+      if (show) shown++;
+    });
+    let empty = els.deckEditList.querySelector(".edit-filter-empty");
+    if (rows.length && !shown) {
+      if (!empty) {
+        els.deckEditList.insertAdjacentHTML("beforeend", `<p class="stats-footnote edit-filter-empty">条件に合う用語がありません。</p>`);
+      }
+    } else if (empty) {
+      empty.remove();
+    }
+  }
+
+  els.deckEditLegend.addEventListener("click", (event) => {
+    const item = event.target.closest(".legend-item");
+    if (!item) return;
+    const status = rowStatus(item.querySelector(".status-dot"));
+    if (editFilter.statuses.has(status)) editFilter.statuses.delete(status);
+    else editFilter.statuses.add(status);
+    updateLegendCounts();
+  });
+
+  els.deckEditTypes.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-type]");
+    if (!chip) return;
+    const type = chip.dataset.type;
+    if (editFilter.types.has(type)) editFilter.types.delete(type);
+    else editFilter.types.add(type);
+    updateLegendCounts();
+  });
+
+  // Under each colour of the legend, how many of the terms of the chosen types
+  // are at that level.
   function updateLegendCounts() {
+    // Another deck or view starts unfiltered.
+    const shownDeck = `${editingDeckId}|${editingDeckId === KANJI_DECK_ID ? kanjiEditView : ""}`;
+    if (editFilter.deck !== shownDeck) {
+      editFilter.deck = shownDeck;
+      editFilter.statuses.clear();
+      editFilter.types.clear();
+    }
+    renderEditTypes();
+    applyEditFilter();
+    els.deckEditLegend.classList.toggle("filtering", editFilter.statuses.size > 0);
     els.deckEditLegend.querySelectorAll(".legend-item").forEach((item) => {
       const dot = item.querySelector(".status-dot");
       const status = Array.from(dot.classList).find((name) => name.startsWith("status-") && name !== "status-dot");
@@ -2392,11 +2460,16 @@
         count.className = "legend-count";
         item.appendChild(count);
       }
-      const total = els.deckEditList.querySelectorAll(`.edit-row.${status}`).length;
+      const total = Array.from(els.deckEditList.querySelectorAll(`.edit-row.${status}`)).filter(typeMatches).length;
       count.textContent = total;
       // The tile takes the level's colour, and fades when nothing is there.
       item.classList.add(status);
       item.classList.toggle("is-empty", total === 0);
+      const picked = editFilter.statuses.has(status);
+      item.classList.toggle("picked", picked);
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.setAttribute("aria-pressed", String(picked));
     });
   }
 
@@ -2443,6 +2516,8 @@
     const deck = editingDeckId ? customDeckById(editingDeckId) : null;
     if (editingDeckId && !deck) editingDeckId = null;
     els.deckEditViewSeg.hidden = true;
+    els.deckEditTypes.hidden = true;
+    if (!deck) editFilter.deck = "";
     els.deckEditLegend.hidden = !deck;
     els.deckEditToolbar.hidden = !deck;
     if (deck) {
@@ -2476,7 +2551,7 @@
             const entry = deck.srs && deck.srs[card.front];
             const status = statusOfEntry(entry, Boolean(entry && entry.lastSeen));
             return `
-        <div class="edit-row status-${status}" data-index="${index}">
+        <div class="edit-row status-${status}" data-index="${index}" data-types="${(cardWordTypes(card).length ? cardWordTypes(card) : ["other"]).join(" ")}">
           <span class="edit-front">${escapeHtml(card.front)}</span>
           <span class="edit-main">
             <span class="edit-sub">${escapeHtml(cardSummary(card))}</span>
@@ -4669,6 +4744,13 @@
       .filter(Boolean);
   }
 
+  // The N2 deck's words are verbs and adjectives; the ending decides if the
+  // data can't.
+  function kanjiWordTypes(item) {
+    const types = wordTypes(item.word, item.wordReading).filter((t) => t === "verb" || t === "adjective");
+    return types.length ? types : [/[うくぐすつぬぶむる]$/.test(item.word) ? "verb" : "adjective"];
+  }
+
   // A custom card's types: its part-of-speech label if it has one, otherwise
   // looked up from its spelling and reading.
   function cardWordTypes(item) {
@@ -5836,9 +5918,7 @@
         const from = cards.length;
         add(item.word, "purple", "reading", "単語の読み方", item.wordReading, level("word"));
         add(item.word, "purple", "meaning", "Word meaning", item.wordMeaning, level("word"));
-        // These are verbs and adjectives; the ending decides if the data can't.
-        const types = wordTypes(item.word, item.wordReading).filter((t) => t === "verb" || t === "adjective");
-        mark(types.length ? types : [/[うくぐすつぬぶむる]$/.test(item.word) ? "verb" : "adjective"], from);
+        mark(kanjiWordTypes(item), from);
       }
       if (item.noun) {
         const from = cards.length;

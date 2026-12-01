@@ -4162,3 +4162,37 @@ button.edit-row {
 }
 .flash-tabs button.active { background: #f4f6fa; color: #14181f; }
 .flash-empty { margin: 0; text-align: center; font-size: 0.85rem; color: var(--text-dim); }
+
+/* 編集 filters: the legend tiles and word-type chips can be tapped */
+#deckEditLegend .legend-item { cursor: pointer; user-select: none; }
+#deckEditLegend.filtering .legend-item:not(.picked) { opacity: 0.4; }
+#deckEditLegend .legend-item.picked {
+  opacity: 1;
+  border-color: rgb(var(--status-rgb, 154, 160, 170));
+  background: rgb(var(--status-rgb, 154, 160, 170));
+  color: #14181f;
+}
+#deckEditLegend .legend-item.picked .legend-count { color: #14181f; }
+.edit-types {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.edit-type {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.edit-type i { font-style: normal; font-size: 0.72rem; opacity: 0.7; }
+.edit-type.on { background: var(--gold); border-color: var(--gold); color: #1c1c1c; }
