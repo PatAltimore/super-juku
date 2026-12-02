@@ -512,6 +512,10 @@
   // Single-kanji nouns deleted by hand (in a lesson's study screen):
   // { num: { at, removed } }. A removed noun is taken off its kanji
   // (kept as `removedNoun`) so every mode skips it, and put back on restore.
+  const DECK_RESETS_KEY = "kanjiFlashN2.deckResets.v1";
+  // When the N2 deck's progress was last reset: { n2: ms }. Synced, so other
+  // devices drop their older progress too (custom decks keep `resetAt`).
+  let deckResets = {};
   const NOUN_REMOVALS_KEY = "kanjiFlashN2.nounRemovals.v1";
   let nounRemovals = {};
   const NOUN_FIELDS = ["noun", "nounReading", "nounMeaning"];
@@ -1707,6 +1711,35 @@
   const kanaSwitchable = (deck, toKana) =>
     deck.cards.filter((card) => (toKana ? !card.original && kanaCard(card) : card.original)).length;
 
+  // 編集: starts a deck's lessons and reviews over. Every term goes back to
+  // not studied and its leech status is cleared; the terms already deleted stay
+  // deleted, and memos, added answers and the daily history are kept.
+  function resetDeckProgress(deckId) {
+    if (deckId === KANJI_DECK_ID) {
+      const isN2Key = (key) => /^[wn]?\d+$/.test(key);
+      Object.keys(stats.perCard).filter(isN2Key).forEach((key) => delete stats.perCard[key]);
+      saveStats();
+      // Everyone's counters for these terms, so they are not summed back in.
+      Object.values(syncCounts.devices).forEach((device) => {
+        Object.keys(device.perCard || {}).filter(isN2Key).forEach((key) => delete device.perCard[key]);
+      });
+      ownCounts();
+      saveSyncCounts();
+      Object.keys(leeches).filter((key) => key.startsWith("n2|")).forEach((key) => delete leeches[key]);
+      deckResets = { ...deckResets, n2: Date.now() };
+      saveJson(DECK_RESETS_KEY, deckResets);
+    } else {
+      const deck = customDeckById(deckId);
+      if (!deck) return;
+      deck.srs = {};
+      deck.resetAt = Date.now();
+      deck.updatedAt = new Date().toISOString();
+      Object.keys(leeches).filter((key) => key.startsWith(`${deck.id}|`)).forEach((key) => delete leeches[key]);
+      saveCustomDecks();
+    }
+    saveLeeches();
+  }
+
   // 編集: switches every term that can to kana, or every one back to kanji.
   // Returns what happened, for the status line.
   function switchAllKana(deck, toKana) {
@@ -2479,7 +2512,9 @@
     els.deckEditLegend.hidden = false;
     els.deckEditToolbar.hidden = view === "word";
     els.deckEditToolbar.querySelectorAll("[data-action]").forEach((btn) => {
-      btn.hidden = btn.dataset.action !== (view === "noun" ? "restore-nouns" : "restore-kanji");
+      btn.hidden =
+        btn.dataset.action !== (view === "noun" ? "restore-nouns" : "restore-kanji") &&
+        !(view === "kanji" && btn.dataset.action === "reset-progress");
     });
     const removedNouns = n2Kanji.filter((k) => k.removedNoun).length;
     els.deckEditViewSeg.hidden = false;
@@ -2973,6 +3008,18 @@
 
   els.deckEditToolbar.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-action]");
+    if (btn && btn.dataset.action === "reset-progress" && editingDeckId) {
+      const name = editingDeckId === KANJI_DECK_ID ? "N2漢字" : (customDeckById(editingDeckId) || {}).name;
+      const question =
+        `「${name}」のレッスンと復習の進捗をすべてリセットしますか？\n\nすべての用語が未学習に戻り、リーチも消えます。` +
+        `削除した用語は削除されたままで、メモと追加した答えは残ります。元に戻せません。`;
+      if (!window.confirm(question)) return;
+      resetDeckProgress(editingDeckId);
+      renderDeckEdit();
+      els.deckEditStatus.textContent = "進捗をリセットしました。";
+      els.deckEditStatus.hidden = false;
+      return;
+    }
     if (btn && btn.dataset.action === "restore-nouns" && editingDeckId === KANJI_DECK_ID) {
       Object.keys(nounRemovals).forEach((num) => {
         if (nounRemovals[num].removed) setNounRemoved(num, false);
@@ -4318,6 +4365,11 @@
   }
 
   const pickedParts = () => pendingParts().filter((unit) => lessonPartPicks.has(unit.key));
+  const byCommonnessUnits = (units) =>
+    units
+      .map((unit, index) => ({ unit, index, score: lessonCommonness(unit.item) }))
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map(({ unit }) => unit);
 
   // Sets one term's selection (rather than toggling it) and returns the state.
   function setLessonSelected(num, on) {
@@ -4454,9 +4506,26 @@
     ].map((g) => ({ ...g, options: g.options.filter((o) => o.n > 0 || lessonFilters[g.group].has(o.value)) }));
   }
 
+  // How common a term is, for ordering the chart: a custom card by its Common
+  // label (then its JLPT level, N5 first), a N2 kanji by how many JLPT words use
+  // it (data/n2-kanji.json). Higher is more common.
+  function lessonCommonness(item) {
+    if (!item.sections) return item.common || 0;
+    const tags = item.tags || {};
+    const base = tags.common === true ? 100 : tags.common === false ? 0 : 50;
+    return base + (tags.jlpt ? tags.jlpt * 5 : 0); // N5 (the easiest) counts most
+  }
+
+  // Most common first; terms that tie keep the deck's own order.
+  const byCommonness = (list) =>
+    list
+      .map((item, index) => ({ item, index, score: lessonCommonness(item) }))
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map(({ item }) => item);
+
   function renderTermChart() {
     const selected = new Set(todaysNums());
-    const pending = allKanji.filter(lessonPending);
+    const pending = byCommonness(allKanji.filter(lessonPending));
     const tagged = pending.some((item) => item.facets);
     const visible = pending.filter(matchesLessonFilters);
     const activeCount = Object.values(lessonFilters).reduce((n, set) => n + set.size, 0);
@@ -4487,11 +4556,13 @@
 
     // Words and nouns left over from kanji already learned, listed after the
     // kanji.
-    const leftovers = activeCount ? [] : pendingParts();
+    const leftovers = activeCount ? [] : byCommonnessUnits(pendingParts());
     els.lessonSubtitle.textContent = !pending.length && !leftovers.length
       ? `すべての${deckNoun()}のレッスンが完了しました。復習で定着させましょう。`
       : activeCount
       ? `${visible.length}件を表示中（全${pending.length}件）。タップして選択してください。`
+      : pending.length
+      ? "よく使われる順に並んでいます。"
       : "";
     els.lessonSubtitle.hidden = !els.lessonSubtitle.textContent;
     els.termChart.innerHTML = visible.length
@@ -7672,6 +7743,7 @@
       nounRemovals,
       leeches,
       mnemonics,
+      ...(deckResets.n2 ? { deckResets: { n2: deckResets.n2 } } : {}),
     };
   }
 
@@ -7735,6 +7807,8 @@
     nounRemovals = merged.nounRemovals || {};
     saveNounRemovals();
     applyNounRemovals();
+    deckResets = merged.deckResets || {};
+    saveJson(DECK_RESETS_KEY, deckResets);
     leeches = merged.leeches || {};
     saveLeeches();
     mnemonics = merged.mnemonics || {};
@@ -7957,6 +8031,7 @@
   alignDueTimesTo6am();
   kanjiRemovals = loadJson(KANJI_REMOVALS_KEY, {}) || {};
   nounRemovals = loadJson(NOUN_REMOVALS_KEY, {}) || {};
+  deckResets = loadJson(DECK_RESETS_KEY, {}) || {};
   leeches = loadJson(LEECHES_KEY, {}) || {};
   mnemonics = loadJson(MNEMONICS_KEY, {}) || {};
   applySettings();

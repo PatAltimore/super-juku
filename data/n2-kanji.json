@@ -6,7 +6,8 @@
     "onyomiRomaji": "tou",
     "kunyomi": "なかま、 むら",
     "kunyomiRomaji": "nakama, mura",
-    "meaning": "party, faction, clique"
+    "meaning": "party, faction, clique",
+    "common": 7
   },
   {
     "num": 21332,
@@ -15,7 +16,8 @@
     "onyomiRomaji": "kyou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "co-, cooperation"
+    "meaning": "co-, cooperation",
+    "common": 8
   },
   {
     "num": 32207,
@@ -27,7 +29,8 @@
     "meaning": "general, whole, all, full, total",
     "noun": "総",
     "nounReading": "ふさ",
-    "nounMeaning": "tuft (of hair / threads / etc.), fringe, tassel"
+    "nounMeaning": "tuft (of hair / threads / etc.), fringe, tassel",
+    "common": 5
   },
   {
     "num": 21306,
@@ -36,7 +39,8 @@
     "onyomiRomaji": "ku, ou, kou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "ward, district"
+    "meaning": "ward, district",
+    "common": 17
   },
   {
     "num": 38936,
@@ -48,7 +52,8 @@
     "meaning": "jurisdiction, dominion, territory, fief, reign",
     "noun": "領",
     "nounReading": "えり",
-    "nounMeaning": "collar, lapel, neckband"
+    "nounMeaning": "collar, lapel, neckband",
+    "common": 14
   },
   {
     "num": 30476,
@@ -57,7 +62,8 @@
     "onyomiRomaji": "ken",
     "kunyomi": "か(ける)",
     "kunyomiRomaji": "ka(keru)",
-    "meaning": "prefecture"
+    "meaning": "prefecture",
+    "common": 5
   },
   {
     "num": 35373,
@@ -69,7 +75,8 @@
     "meaning": "establishment, provision, prepare",
     "word": "設ける",
     "wordReading": "もうける",
-    "wordMeaning": "to prepare, to provide, to set up"
+    "wordMeaning": "to prepare, to provide, to set up",
+    "common": 14
   },
   {
     "num": 25913,
@@ -81,7 +88,8 @@
     "meaning": "reformation, change, modify, mend, renew",
     "word": "改める",
     "wordReading": "あらためる",
-    "wordMeaning": "to change, to alter, to revise"
+    "wordMeaning": "to change, to alter, to revise",
+    "common": 20
   },
   {
     "num": 24220,
@@ -90,7 +98,8 @@
     "onyomiRomaji": "fu",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "borough, urban prefecture, govt office, representative body, storehouse"
+    "meaning": "borough, urban prefecture, govt office, representative body, storehouse",
+    "common": 3
   },
   {
     "num": 26619,
@@ -99,7 +108,8 @@
     "onyomiRomaji": "sa",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "investigate"
+    "meaning": "investigate",
+    "common": 10
   },
   {
     "num": 22996,
@@ -111,7 +121,8 @@
     "meaning": "committee, entrust to, leave to, devote, discard",
     "word": "委ねる",
     "wordReading": "ゆだねる",
-    "wordMeaning": "to entrust (a matter) to, to leave to, to abandon oneself to (e.g. pleasure)"
+    "wordMeaning": "to entrust (a matter) to, to leave to, to abandon oneself to (e.g. pleasure)",
+    "common": 4
   },
   {
     "num": 36557,
@@ -123,7 +134,8 @@
     "meaning": "army, force, troops, war, battle",
     "noun": "軍",
     "nounReading": "いくさ",
-    "nounMeaning": "war, battle, campaign"
+    "nounMeaning": "war, battle, campaign",
+    "common": 11
   },
   {
     "num": 22243,
@@ -132,7 +144,8 @@
     "onyomiRomaji": "dan, ton",
     "kunyomi": "かたまり、 まる(い)",
     "kunyomiRomaji": "katamari, maru(i)",
-    "meaning": "group, association"
+    "meaning": "group, association",
+    "common": 18
   },
   {
     "num": 21508,
@@ -144,7 +157,8 @@
     "meaning": "each, every, either",
     "noun": "各",
     "nounReading": "おのおの",
-    "nounMeaning": "each"
+    "nounMeaning": "each",
+    "common": 8
   },
   {
     "num": 23798,
@@ -156,7 +170,8 @@
     "meaning": "island",
     "noun": "島",
     "nounReading": "しま",
-    "nounMeaning": "island, one's turf"
+    "nounMeaning": "island, one's turf",
+    "common": 8
   },
   {
     "num": 38761,
@@ -168,7 +183,8 @@
     "meaning": "leather, skin, reform, become serious",
     "noun": "革",
     "nounReading": "かわ",
-    "nounMeaning": "leather"
+    "nounMeaning": "leather",
+    "common": 8
   },
   {
     "num": 26449,
@@ -180,7 +196,8 @@
     "meaning": "village, town",
     "noun": "村",
     "nounReading": "むら",
-    "nounMeaning": "village"
+    "nounMeaning": "village",
+    "common": 8
   },
   {
     "num": 21218,
@@ -192,7 +209,8 @@
     "meaning": "forces, energy, military strength",
     "noun": "勢",
     "nounReading": "いきおい",
-    "nounMeaning": "force, vigor, vigour"
+    "nounMeaning": "force, vigor, vigour",
+    "common": 15
   },
   {
     "num": 28187,
@@ -204,7 +222,8 @@
     "meaning": "dwindle, decrease, reduce, decline, curtail",
     "word": "減る",
     "wordReading": "へる",
-    "wordMeaning": "to decrease (in size or number), to diminish, to abate"
+    "wordMeaning": "to decrease (in size or number), to diminish, to abate",
+    "common": 16
   },
   {
     "num": 20877,
@@ -213,7 +232,8 @@
     "onyomiRomaji": "sai, sa",
     "kunyomi": "ふたた(び)",
     "kunyomiRomaji": "futata(bi)",
-    "meaning": "again, twice, second time"
+    "meaning": "again, twice, second time",
+    "common": 17
   },
   {
     "num": 31246,
@@ -222,7 +242,8 @@
     "onyomiRomaji": "zei",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "tax, duty"
+    "meaning": "tax, duty",
+    "common": 14
   },
   {
     "num": 21942,
@@ -234,7 +255,8 @@
     "meaning": "camp, perform, build, conduct (business)",
     "word": "営む",
     "wordReading": "いとなむ",
-    "wordMeaning": "to run (a business), to operate, to conduct"
+    "wordMeaning": "to run (a business), to operate, to conduct",
+    "common": 8
   },
   {
     "num": 27604,
@@ -246,7 +268,8 @@
     "meaning": "compare, race, ratio, Philippines",
     "word": "比べる",
     "wordReading": "くらべる",
-    "wordMeaning": "to compare, to make a comparison (between), to compete (on)"
+    "wordMeaning": "to compare, to make a comparison (between), to compete (on)",
+    "common": 13
   },
   {
     "num": 38450,
@@ -258,7 +281,8 @@
     "meaning": "ward off, defend, protect, resist",
     "word": "防ぐ",
     "wordReading": "ふせぐ",
-    "wordMeaning": "to defend against, to protect against, to prevent"
+    "wordMeaning": "to defend against, to protect against, to prevent",
+    "common": 19
   },
   {
     "num": 35036,
@@ -270,7 +294,8 @@
     "meaning": "supplement, supply, make good, offset, compensate",
     "word": "補う",
     "wordReading": "おぎなう",
-    "wordMeaning": "to supplement, to make up for, to compensate for"
+    "wordMeaning": "to supplement, to make up for, to compensate for",
+    "common": 11
   },
   {
     "num": 22659,
@@ -282,7 +307,8 @@
     "meaning": "boundary, border, region",
     "noun": "境",
     "nounReading": "さかい",
-    "nounMeaning": "border, boundary, turning point"
+    "nounMeaning": "border, boundary, turning point",
+    "common": 13
   },
   {
     "num": 23566,
@@ -294,7 +320,8 @@
     "meaning": "guidance, leading, conduct, usher",
     "word": "導く",
     "wordReading": "みちびく",
-    "wordMeaning": "to guide, to lead, to show the way"
+    "wordMeaning": "to guide, to lead, to show the way",
+    "common": 7
   },
   {
     "num": 21103,
@@ -303,7 +330,8 @@
     "onyomiRomaji": "fuku",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "vice-, assistant, aide, duplicate, copy"
+    "meaning": "vice-, assistant, aide, duplicate, copy",
+    "common": 2
   },
   {
     "num": 31639,
@@ -312,7 +340,8 @@
     "onyomiRomaji": "san",
     "kunyomi": "そろ",
     "kunyomiRomaji": "soro",
-    "meaning": "calculate, divining, number, abacus, probability"
+    "meaning": "calculate, divining, number, abacus, probability",
+    "common": 23
   },
   {
     "num": 36664,
@@ -321,7 +350,8 @@
     "onyomiRomaji": "yu, shu",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "transport, send, be inferior"
+    "meaning": "transport, send, be inferior",
+    "common": 13
   },
   {
     "num": 36848,
@@ -333,7 +363,8 @@
     "meaning": "mention, state, speak, relate",
     "word": "述べる",
     "wordReading": "のべる",
-    "wordMeaning": "to state, to express, to say"
+    "wordMeaning": "to state, to express, to say",
+    "common": 7
   },
   {
     "num": 32218,
@@ -342,7 +373,8 @@
     "onyomiRomaji": "sen",
     "kunyomi": "すじ",
     "kunyomiRomaji": "suji",
-    "meaning": "line, track"
+    "meaning": "line, track",
+    "common": 31
   },
   {
     "num": 36786,
@@ -351,7 +383,8 @@
     "onyomiRomaji": "nou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "agriculture, farmers"
+    "meaning": "agriculture, farmers",
+    "common": 19
   },
   {
     "num": 24030,
@@ -360,7 +393,8 @@
     "onyomiRomaji": "shuu, su",
     "kunyomi": "す",
     "kunyomiRomaji": "su",
-    "meaning": "state, province"
+    "meaning": "state, province",
+    "common": 3
   },
   {
     "num": 27494,
@@ -369,7 +403,8 @@
     "onyomiRomaji": "bu, mu",
     "kunyomi": "たけ、 たけ(し)",
     "kunyomiRomaji": "take, take(shi)",
-    "meaning": "warrior, military, chivalry, arms"
+    "meaning": "warrior, military, chivalry, arms",
+    "common": 7
   },
   {
     "num": 35937,
@@ -381,7 +416,8 @@
     "meaning": "elephant, pattern after, imitate, image, shape",
     "word": "象る",
     "wordReading": "かたどる",
-    "wordMeaning": "to model (something) on, to be modelled on, to be made in the shape of"
+    "wordMeaning": "to model (something) on, to be modelled on, to be made in the shape of",
+    "common": 17
   },
   {
     "num": 22495,
@@ -390,7 +426,8 @@
     "onyomiRomaji": "iki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "range, region, limits, stage, level"
+    "meaning": "range, region, limits, stage, level",
+    "common": 9
   },
   {
     "num": 38989,
@@ -402,7 +439,8 @@
     "meaning": "forehead, tablet, plaque, framed picture, sum",
     "noun": "額",
     "nounReading": "ひたい",
-    "nounMeaning": "forehead, brow"
+    "nounMeaning": "forehead, brow",
+    "common": 10
   },
   {
     "num": 27431,
@@ -411,7 +449,8 @@
     "onyomiRomaji": "ou",
     "kunyomi": "うた(う)、 は(く)",
     "kunyomiRomaji": "uta(u), ha(ku)",
-    "meaning": "Europe"
+    "meaning": "Europe",
+    "common": 2
   },
   {
     "num": 25285,
@@ -423,7 +462,8 @@
     "meaning": "shouldering, carry, raise, bear",
     "word": "担ぐ",
     "wordReading": "かつぐ",
-    "wordMeaning": "to shoulder, to carry on one's shoulder, to nominate for a position"
+    "wordMeaning": "to shoulder, to carry on one's shoulder, to nominate for a position",
+    "common": 9
   },
   {
     "num": 28310,
@@ -435,7 +475,8 @@
     "meaning": "semi-, correspond to, proportionate to, conform, imitate",
     "word": "準じる",
     "wordReading": "じゅんじる",
-    "wordMeaning": "to follow (a rule / precedent / etc.), to be based on, to apply correspondingly"
+    "wordMeaning": "to follow (a rule / precedent / etc.), to be based on, to apply correspondingly",
+    "common": 16
   },
   {
     "num": 36062,
@@ -447,7 +488,8 @@
     "meaning": "prize, reward, praise",
     "word": "賞める",
     "wordReading": "ほめる",
-    "wordMeaning": "to praise, to commend, to compliment"
+    "wordMeaning": "to praise, to commend, to compliment",
+    "common": 11
   },
   {
     "num": 36794,
@@ -456,7 +498,8 @@
     "onyomiRomaji": "hen",
     "kunyomi": "あた(り)、 ほと(り)、 べ",
     "kunyomiRomaji": "ata(ri), hoto(ri), be",
-    "meaning": "environs, boundary, border, vicinity"
+    "meaning": "environs, boundary, border, vicinity",
+    "common": 13
   },
   {
     "num": 36896,
@@ -468,7 +511,8 @@
     "meaning": "create, make, structure, physique",
     "word": "造る",
     "wordReading": "つくる",
-    "wordMeaning": "to make, to produce, to manufacture"
+    "wordMeaning": "to make, to produce, to manufacture",
+    "common": 17
   },
   {
     "num": 34987,
@@ -480,7 +524,8 @@
     "meaning": "incur, cover, veil, brood over, shelter",
     "word": "被る",
     "wordReading": "こうむる",
-    "wordMeaning": "to suffer, to receive (kindness / rebuke / support), to sustain (damage)"
+    "wordMeaning": "to suffer, to receive (kindness / rebuke / support), to sustain (damage)",
+    "common": 8
   },
   {
     "num": 25216,
@@ -492,7 +537,8 @@
     "meaning": "skill, art, craft, ability, feat",
     "noun": "技",
     "nounReading": "わざ",
-    "nounMeaning": "technique, art, skill"
+    "nounMeaning": "technique, art, skill",
+    "common": 16
   },
   {
     "num": 20302,
@@ -504,7 +550,8 @@
     "meaning": "lower, short, humble",
     "word": "低い",
     "wordReading": "ひくい",
-    "wordMeaning": "low (rank / degree / value / content / quality / etc.), low (position), close to the ground"
+    "wordMeaning": "low (rank / degree / value / content / quality / etc.), low (position), close to the ground",
+    "common": 10
   },
   {
     "num": 24489,
@@ -513,7 +560,8 @@
     "onyomiRomaji": "fuku",
     "kunyomi": "また",
     "kunyomiRomaji": "mata",
-    "meaning": "restore, return to, revert, resume"
+    "meaning": "restore, return to, revert, resume",
+    "common": 12
   },
   {
     "num": 31227,
@@ -525,7 +573,8 @@
     "meaning": "shift, move, change, drift, catch (cold, fire)",
     "word": "移る",
     "wordReading": "うつる",
-    "wordMeaning": "to move (to another place or state), to be transferred, to spread (of a fire / smell / etc.)"
+    "wordMeaning": "to move (to another place or state), to be transferred, to spread (of a fire / smell / etc.)",
+    "common": 15
   },
   {
     "num": 20491,
@@ -534,7 +583,8 @@
     "onyomiRomaji": "ko, ka",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "individual, counter for articles"
+    "meaning": "individual, counter for articles",
+    "common": 11
   },
   {
     "num": 38272,
@@ -546,7 +596,8 @@
     "meaning": "gate, counter for cannons",
     "noun": "門",
     "nounReading": "と",
-    "nounMeaning": "door (esp. Japanese-style), shutter, window shutter"
+    "nounMeaning": "door (esp. Japanese-style), shutter, window shutter",
+    "common": 9
   },
   {
     "num": 35506,
@@ -559,7 +610,8 @@
     "word": "課する",
     "wordReading": "かする",
     "wordMeaning": "to impose (a tax, fine, etc.), to levy, to assign (e.g. homework)",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 15
   },
   {
     "num": 33075,
@@ -568,7 +620,8 @@
     "onyomiRomaji": "nou, dou",
     "kunyomi": "のうずる",
     "kunyomiRomaji": "nouzuru",
-    "meaning": "brain, memory"
+    "meaning": "brain, memory",
+    "common": 4
   },
   {
     "num": 26997,
@@ -580,7 +633,8 @@
     "meaning": "extreme, pole, extremely, very, highly",
     "word": "極める",
     "wordReading": "きわめる",
-    "wordMeaning": "to carry to extremes, to go to the end of something, to reach the limits of something"
+    "wordMeaning": "to carry to extremes, to go to the end of something, to reach the limits of something",
+    "common": 17
   },
   {
     "num": 21547,
@@ -592,7 +646,8 @@
     "meaning": "contain, include, hold in the mouth, bear in mind, understand",
     "word": "含む",
     "wordReading": "ふくむ",
-    "wordMeaning": "to contain, to comprise, to have"
+    "wordMeaning": "to contain, to comprise, to have",
+    "common": 6
   },
   {
     "num": 34101,
@@ -604,7 +659,8 @@
     "meaning": "storehouse, hide, own, have, possess",
     "noun": "蔵",
     "nounReading": "くら",
-    "nounMeaning": "warehouse, storehouse, cellar"
+    "nounMeaning": "warehouse, storehouse, cellar",
+    "common": 11
   },
   {
     "num": 37327,
@@ -616,7 +672,8 @@
     "meaning": "quantity, measure, weight, amount, consider",
     "word": "量る",
     "wordReading": "はかる",
-    "wordMeaning": "to measure, to weigh, to survey"
+    "wordMeaning": "to measure, to weigh, to survey",
+    "common": 14
   },
   {
     "num": 22411,
@@ -628,7 +685,8 @@
     "meaning": "mould, type, model",
     "noun": "型",
     "nounReading": "かた",
-    "nounMeaning": "type, style, model"
+    "nounMeaning": "type, style, model",
+    "common": 7
   },
   {
     "num": 27841,
@@ -637,7 +695,8 @@
     "onyomiRomaji": "kyou",
     "kunyomi": "まし(て)、 いわ(んや)、 おもむき",
     "kunyomiRomaji": "mashi(te), iwa(n'ya), omomuki",
-    "meaning": "condition, situation"
+    "meaning": "condition, situation",
+    "common": 6
   },
   {
     "num": 37341,
@@ -649,7 +708,8 @@
     "meaning": "needle, pin, staple, stinger",
     "noun": "針",
     "nounReading": "はり",
-    "nounMeaning": "needle, pin, hook"
+    "nounMeaning": "needle, pin, hook",
+    "common": 9
   },
   {
     "num": 23554,
@@ -658,7 +718,8 @@
     "onyomiRomaji": "sen",
     "kunyomi": "もっぱ(ら)",
     "kunyomiRomaji": "moppa(ra)",
-    "meaning": "specialty, exclusive, mainly, solely"
+    "meaning": "specialty, exclusive, mainly, solely",
+    "common": 8
   },
   {
     "num": 35895,
@@ -673,7 +734,8 @@
     "wordMeaning": "to reach an extreme, to reach a limit, to terminate",
     "noun": "谷",
     "nounReading": "たに",
-    "nounMeaning": "valley, ravine, gorge"
+    "nounMeaning": "valley, ravine, gorge",
+    "common": 3
   },
   {
     "num": 21490,
@@ -682,7 +744,8 @@
     "onyomiRomaji": "shi",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "history, chronicle"
+    "meaning": "history, chronicle",
+    "common": 5
   },
   {
     "num": 38542,
@@ -691,7 +754,8 @@
     "onyomiRomaji": "kai",
     "kunyomi": "きざはし",
     "kunyomiRomaji": "kizahashi",
-    "meaning": "storey, stair, counter for storeys of a building"
+    "meaning": "storey, stair, counter for storeys of a building",
+    "common": 14
   },
   {
     "num": 31649,
@@ -703,7 +767,8 @@
     "meaning": "pipe, tube, wind instrument, drunken talk, control",
     "noun": "管",
     "nounReading": "くだ",
-    "nounMeaning": "pipe, tube, bobbin (in a shuttle or spinning wheel)"
+    "nounMeaning": "pipe, tube, bobbin (in a shuttle or spinning wheel)",
+    "common": 9
   },
   {
     "num": 20853,
@@ -712,7 +777,8 @@
     "onyomiRomaji": "hei, hyou",
     "kunyomi": "つわもの",
     "kunyomiRomaji": "tsuwamono",
-    "meaning": "soldier, private, troops, army, warfare"
+    "meaning": "soldier, private, troops, army, warfare",
+    "common": 4
   },
   {
     "num": 25509,
@@ -724,7 +790,8 @@
     "meaning": "touch, contact, adjoin, piece together",
     "word": "接ぐ",
     "wordReading": "つぐ",
-    "wordMeaning": "to join, to piece together, to set (bones)"
+    "wordMeaning": "to join, to piece together, to set (bones)",
+    "common": 19
   },
   {
     "num": 32048,
@@ -736,7 +803,8 @@
     "meaning": "dainty, get thin, taper, slender, narrow",
     "word": "細い",
     "wordReading": "ほそい",
-    "wordMeaning": "thin, slender, fine"
+    "wordMeaning": "thin, slender, fine",
+    "common": 15
   },
   {
     "num": 21177,
@@ -748,7 +816,8 @@
     "meaning": "merit, efficacy, efficiency, benefit",
     "word": "効く",
     "wordReading": "きく",
-    "wordMeaning": "to be effective, to take effect, to be good (for)"
+    "wordMeaning": "to be effective, to take effect, to be good (for)",
+    "common": 14
   },
   {
     "num": 20024,
@@ -763,7 +832,8 @@
     "wordMeaning": "to make round, to roll up, to curl up",
     "noun": "丸",
     "nounReading": "まる",
-    "nounMeaning": "circle, entirety, whole"
+    "nounMeaning": "circle, entirety, whole",
+    "common": 15
   },
   {
     "num": 28286,
@@ -772,7 +842,8 @@
     "onyomiRomaji": "wan",
     "kunyomi": "いりえ",
     "kunyomiRomaji": "irie",
-    "meaning": "gulf, bay, inlet"
+    "meaning": "gulf, bay, inlet",
+    "common": 3
   },
   {
     "num": 37682,
@@ -784,7 +855,8 @@
     "meaning": "record",
     "word": "録る",
     "wordReading": "とる",
-    "wordMeaning": "to take (a photograph), to record (audio or video), to film"
+    "wordMeaning": "to take (a photograph), to record (audio or video), to film",
+    "common": 8
   },
   {
     "num": 30465,
@@ -796,7 +868,8 @@
     "meaning": "government ministry, conserve, omit",
     "word": "省みる",
     "wordReading": "かえりみる",
-    "wordMeaning": "to reflect on (oneself / past conduct / etc.), to contemplate, to examine"
+    "wordMeaning": "to reflect on (oneself / past conduct / etc.), to contemplate, to examine",
+    "common": 8
   },
   {
     "num": 26087,
@@ -808,7 +881,8 @@
     "meaning": "old times, old things, old friend, former, ex-",
     "word": "旧い",
     "wordReading": "ふるい",
-    "wordMeaning": "old, aged, ancient"
+    "wordMeaning": "old, aged, ancient",
+    "common": 6
   },
   {
     "num": 27211,
@@ -820,7 +894,8 @@
     "meaning": "bridge",
     "noun": "橋",
     "nounReading": "はし",
-    "nounMeaning": "bridge"
+    "nounMeaning": "bridge",
+    "common": 9
   },
   {
     "num": 23736,
@@ -832,7 +907,8 @@
     "meaning": "beach",
     "noun": "岸",
     "nounReading": "きし",
-    "nounMeaning": "bank, coast, shore"
+    "nounMeaning": "bank, coast, shore",
+    "common": 8
   },
   {
     "num": 21608,
@@ -841,7 +917,8 @@
     "onyomiRomaji": "shuu",
     "kunyomi": "まわ(り)",
     "kunyomiRomaji": "mawa(ri)",
-    "meaning": "circumference, circuit, lap"
+    "meaning": "circumference, circuit, lap",
+    "common": 13
   },
   {
     "num": 26448,
@@ -850,7 +927,8 @@
     "onyomiRomaji": "zai",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "lumber, log, timber, wood, materials"
+    "meaning": "lumber, log, timber, wood, materials",
+    "common": 11
   },
   {
     "num": 25144,
@@ -862,7 +940,8 @@
     "meaning": "door, counter for houses, door radical (no. 63)",
     "noun": "戸",
     "nounReading": "と",
-    "nounMeaning": "door (esp. Japanese-style), shutter, window shutter"
+    "nounMeaning": "door (esp. Japanese-style), shutter, window shutter",
+    "common": 16
   },
   {
     "num": 22830,
@@ -871,7 +950,8 @@
     "onyomiRomaji": "ou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "center, middle"
+    "meaning": "center, middle",
+    "common": 3
   },
   {
     "num": 21048,
@@ -880,7 +960,8 @@
     "onyomiRomaji": "ken",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "ticket"
+    "meaning": "ticket",
+    "common": 8
   },
   {
     "num": 32232,
@@ -892,7 +973,8 @@
     "meaning": "compilation, knit, plait, braid, twist",
     "word": "編む",
     "wordReading": "あむ",
-    "wordMeaning": "to knit, to plait, to braid"
+    "wordMeaning": "to knit, to plait, to braid",
+    "common": 10
   },
   {
     "num": 25436,
@@ -904,7 +986,8 @@
     "meaning": "search, look for, locate",
     "word": "捜す",
     "wordReading": "さがす",
-    "wordMeaning": "to search for, to look for, to hunt for"
+    "wordMeaning": "to search for, to look for, to hunt for",
+    "common": 4
   },
   {
     "num": 31481,
@@ -916,7 +999,8 @@
     "meaning": "bamboo",
     "noun": "竹",
     "nounReading": "たけ",
-    "nounMeaning": "bamboo (any grass of subfamily Bambusoideae), middle (of a three-tier ranking system)"
+    "nounMeaning": "bamboo (any grass of subfamily Bambusoideae), middle (of a three-tier ranking system)",
+    "common": 2
   },
   {
     "num": 36229,
@@ -928,7 +1012,8 @@
     "meaning": "transcend, super-, ultra-",
     "word": "超える",
     "wordReading": "こえる",
-    "wordMeaning": "to cross over, to cross, to pass through"
+    "wordMeaning": "to cross over, to cross, to pass through",
+    "common": 7
   },
   {
     "num": 20006,
@@ -943,7 +1028,8 @@
     "wordMeaning": "to line up, to set up, to arrange in a line",
     "noun": "並",
     "nounReading": "なみ",
-    "nounMeaning": "average, medium, common"
+    "nounMeaning": "average, medium, common",
+    "common": 19
   },
   {
     "num": 30274,
@@ -952,7 +1038,8 @@
     "onyomiRomaji": "ryou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "heal, cure"
+    "meaning": "heal, cure",
+    "common": 5
   },
   {
     "num": 25505,
@@ -964,7 +1051,8 @@
     "meaning": "pick, take, fetch, take up",
     "word": "採る",
     "wordReading": "とる",
-    "wordMeaning": "to adopt (a method / proposal / etc.), to decide on, to pick (e.g. flowers)"
+    "wordMeaning": "to adopt (a method / proposal / etc.), to decide on, to pick (e.g. flowers)",
+    "common": 10
   },
   {
     "num": 26862,
@@ -976,7 +1064,8 @@
     "meaning": "forest, woods",
     "noun": "森",
     "nounReading": "もり",
-    "nounMeaning": "forest, shrine grove"
+    "nounMeaning": "forest, shrine grove",
+    "common": 6
   },
   {
     "num": 31478,
@@ -988,7 +1077,8 @@
     "meaning": "emulate, compete with, bid, sell at auction, bout",
     "word": "競う",
     "wordReading": "きそう",
-    "wordMeaning": "to compete, to contend, to vie"
+    "wordMeaning": "to compete, to contend, to vie",
+    "common": 9
   },
   {
     "num": 20171,
@@ -997,7 +1087,8 @@
     "onyomiRomaji": "kai",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "jammed in, shellfish, mediate, concern oneself with"
+    "meaning": "jammed in, shellfish, mediate, concern oneself with",
+    "common": 10
   },
   {
     "num": 26681,
@@ -1013,7 +1104,8 @@
     "word": "根ざす",
     "wordReading": "ねざす",
     "wordMeaning": "to come from, to have roots in",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 17
   },
   {
     "num": 36009,
@@ -1022,7 +1114,8 @@
     "onyomiRomaji": "han",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "marketing, sell, trade"
+    "meaning": "marketing, sell, trade",
+    "common": 3
   },
   {
     "num": 27508,
@@ -1031,7 +1124,8 @@
     "onyomiRomaji": "reki, rekki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "curriculum, continuation, passage of time"
+    "meaning": "curriculum, continuation, passage of time",
+    "common": 7
   },
   {
     "num": 23558,
@@ -1040,7 +1134,8 @@
     "onyomiRomaji": "shou, sou",
     "kunyomi": "まさ(に)、 はた、 まさ、 ひきい(る)、 もって",
     "kunyomiRomaji": "masa(ni), hata, masa, hikii(ru), motte",
-    "meaning": "leader, commander, general, admiral, or"
+    "meaning": "leader, commander, general, admiral, or",
+    "common": 6
   },
   {
     "num": 24133,
@@ -1052,7 +1147,8 @@
     "meaning": "hanging scroll, width",
     "noun": "幅",
     "nounReading": "はば",
-    "nounMeaning": "width, breadth, freedom (e.g. of thought)"
+    "nounMeaning": "width, breadth, freedom (e.g. of thought)",
+    "common": 4
   },
   {
     "num": 33324,
@@ -1061,7 +1157,8 @@
     "onyomiRomaji": "han",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "carrier, carry, all, general, sort"
+    "meaning": "carrier, carry, all, general, sort",
+    "common": 5
   },
   {
     "num": 36031,
@@ -1070,7 +1167,8 @@
     "onyomiRomaji": "bou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "trade, exchange"
+    "meaning": "trade, exchange",
+    "common": 4
   },
   {
     "num": 35611,
@@ -1079,7 +1177,8 @@
     "onyomiRomaji": "kou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "lecture, club, association"
+    "meaning": "lecture, club, association",
+    "common": 18
   },
   {
     "num": 26519,
@@ -1091,7 +1190,8 @@
     "meaning": "grove, forest",
     "noun": "林",
     "nounReading": "はやし",
-    "nounMeaning": "wood, woods, forest"
+    "nounMeaning": "wood, woods, forest",
+    "common": 9
   },
   {
     "num": 35013,
@@ -1103,7 +1203,8 @@
     "meaning": "attire, dress, pretend, disguise, profess",
     "word": "装う",
     "wordReading": "よそおう",
-    "wordMeaning": "to dress (oneself in), to attire oneself in, to adorn"
+    "wordMeaning": "to dress (oneself in), to attire oneself in, to adorn",
+    "common": 14
   },
   {
     "num": 35576,
@@ -1112,7 +1213,8 @@
     "onyomiRomaji": "sho",
     "kunyomi": "もろ",
     "kunyomiRomaji": "moro",
-    "meaning": "various, many, several, together"
+    "meaning": "various, many, several, together",
+    "common": 3
   },
   {
     "num": 21127,
@@ -1121,7 +1223,8 @@
     "onyomiRomaji": "geki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "drama, play"
+    "meaning": "drama, play",
+    "common": 13
   },
   {
     "num": 27827,
@@ -1133,7 +1236,8 @@
     "meaning": "river",
     "noun": "河",
     "nounReading": "かわ",
-    "nounMeaning": "river, stream"
+    "nounMeaning": "river, stream",
+    "common": 8
   },
   {
     "num": 33322,
@@ -1142,7 +1246,8 @@
     "onyomiRomaji": "kou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "navigate, sail, cruise, fly"
+    "meaning": "navigate, sail, cruise, fly",
+    "common": 4
   },
   {
     "num": 37444,
@@ -1151,7 +1256,8 @@
     "onyomiRomaji": "tetsu",
     "kunyomi": "くろがね",
     "kunyomiRomaji": "kurogane",
-    "meaning": "iron"
+    "meaning": "iron",
+    "common": 21
   },
   {
     "num": 20816,
@@ -1163,7 +1269,8 @@
     "meaning": "newborn babe, child, young of animals",
     "noun": "児",
     "nounReading": "こ",
-    "nounMeaning": "child, kid, teenager"
+    "nounMeaning": "child, kid, teenager",
+    "common": 9
   },
   {
     "num": 31105,
@@ -1176,7 +1283,8 @@
     "word": "禁じる",
     "wordReading": "きんじる",
     "wordMeaning": "to forbid, to ban, to prohibit",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 9
   },
   {
     "num": 21360,
@@ -1191,7 +1299,8 @@
     "wordMeaning": "to leave (a mark / trace / etc.), to print, to stamp",
     "noun": "印",
     "nounReading": "しるし",
-    "nounMeaning": "mark, sign, symbol"
+    "nounMeaning": "mark, sign, symbol",
+    "common": 16
   },
   {
     "num": 36870,
@@ -1203,7 +1312,8 @@
     "meaning": "inverted, reverse, opposite, wicked",
     "word": "逆らう",
     "wordReading": "さからう",
-    "wordMeaning": "to go against, to oppose, to disobey"
+    "wordMeaning": "to go against, to oppose, to disobey",
+    "common": 14
   },
   {
     "num": 25563,
@@ -1215,7 +1325,8 @@
     "meaning": "interchange, period, change, convert, replace",
     "word": "換える",
     "wordReading": "かえる",
-    "wordMeaning": "to replace, to convert, to change"
+    "wordMeaning": "to replace, to convert, to change",
+    "common": 17
   },
   {
     "num": 20037,
@@ -1227,7 +1338,8 @@
     "meaning": "long time, old story",
     "word": "久しい",
     "wordReading": "ひさしい",
-    "wordMeaning": "long (time that has passed), old (story)"
+    "wordMeaning": "long (time that has passed), old (story)",
+    "common": 9
   },
   {
     "num": 30701,
@@ -1239,7 +1351,8 @@
     "meaning": "short, brevity, fault, defect, weak point",
     "word": "短い",
     "wordReading": "みじかい",
-    "wordMeaning": "short, brief"
+    "wordMeaning": "short, brief",
+    "common": 18
   },
   {
     "num": 27833,
@@ -1251,7 +1364,8 @@
     "meaning": "oil, fat",
     "noun": "油",
     "nounReading": "あぶら",
-    "nounMeaning": "oil"
+    "nounMeaning": "oil",
+    "common": 14
   },
   {
     "num": 26292,
@@ -1263,7 +1377,8 @@
     "meaning": "outburst, rave, fret, force, violence",
     "word": "暴く",
     "wordReading": "あばく",
-    "wordMeaning": "to disclose, to divulge, to expose"
+    "wordMeaning": "to disclose, to divulge, to expose",
+    "common": 8
   },
   {
     "num": 36650,
@@ -1275,7 +1390,8 @@
     "meaning": "wheel, ring, circle, link, loop",
     "noun": "輪",
     "nounReading": "わ",
-    "nounMeaning": "ring, circle, loop"
+    "nounMeaning": "ring, circle, loop",
+    "common": 12
   },
   {
     "num": 21344,
@@ -1287,7 +1403,8 @@
     "meaning": "fortune-telling, divining, forecasting, occupy, hold",
     "word": "占める",
     "wordReading": "しめる",
-    "wordMeaning": "to account for, to make up, to take up"
+    "wordMeaning": "to account for, to make up, to take up",
+    "common": 7
   },
   {
     "num": 26893,
@@ -1299,7 +1416,8 @@
     "meaning": "plant",
     "word": "植える",
     "wordReading": "うえる",
-    "wordMeaning": "to plant, to grow, to raise"
+    "wordMeaning": "to plant, to grow, to raise",
+    "common": 13
   },
   {
     "num": 28165,
@@ -1311,7 +1429,8 @@
     "meaning": "pure, purify, cleanse, exorcise, Manchu dynasty",
     "word": "清い",
     "wordReading": "きよい",
-    "wordMeaning": "clean, clear, pure"
+    "wordMeaning": "clean, clear, pure",
+    "common": 16
   },
   {
     "num": 20493,
@@ -1320,7 +1439,8 @@
     "onyomiRomaji": "bai",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "double, twice, times, fold"
+    "meaning": "double, twice, times, fold",
+    "common": 5
   },
   {
     "num": 22343,
@@ -1332,7 +1452,8 @@
     "meaning": "level, average",
     "word": "均す",
     "wordReading": "ならす",
-    "wordMeaning": "to make even, to make smooth, to make level"
+    "wordMeaning": "to make even, to make smooth, to make level",
+    "common": 5
   },
   {
     "num": 20740,
@@ -1341,7 +1462,8 @@
     "onyomiRomaji": "oku",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "hundred million, 10**8"
+    "meaning": "hundred million, 10**8",
+    "common": 4
   },
   {
     "num": 22311,
@@ -1353,7 +1475,8 @@
     "meaning": "pressure, push, overwhelm, oppress, dominate",
     "word": "圧す",
     "wordReading": "おす",
-    "wordMeaning": "to push, to thrust, to shove"
+    "wordMeaning": "to push, to thrust, to shove",
+    "common": 9
   },
   {
     "num": 33464,
@@ -1362,7 +1485,8 @@
     "onyomiRomaji": "gei, un",
     "kunyomi": "う(える)、 のり、 わざ",
     "kunyomiRomaji": "u(eru), nori, waza",
-    "meaning": "technique, art, craft, performance, acting"
+    "meaning": "technique, art, craft, performance, acting",
+    "common": 13
   },
   {
     "num": 32626,
@@ -1371,7 +1495,8 @@
     "onyomiRomaji": "sho",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "signature, govt office, police station"
+    "meaning": "signature, govt office, police station",
+    "common": 6
   },
   {
     "num": 20280,
@@ -1383,7 +1508,8 @@
     "meaning": "expand, stretch, extend, lengthen, increase",
     "word": "伸びる",
     "wordReading": "のびる",
-    "wordMeaning": "to stretch, to extend, to lengthen"
+    "wordMeaning": "to stretch, to extend, to lengthen",
+    "common": 8
   },
   {
     "num": 20572,
@@ -1395,7 +1521,8 @@
     "meaning": "halt, stopping",
     "word": "停める",
     "wordReading": "とめる",
-    "wordMeaning": "to stop, to turn off, to park"
+    "wordMeaning": "to stop, to turn off, to park",
+    "common": 11
   },
   {
     "num": 29190,
@@ -1407,7 +1534,8 @@
     "meaning": "bomb, burst open, pop, split",
     "word": "爆ぜる",
     "wordReading": "はぜる",
-    "wordMeaning": "to burst open, to pop, to split"
+    "wordMeaning": "to burst open, to pop, to split",
+    "common": 6
   },
   {
     "num": 38520,
@@ -1419,7 +1547,8 @@
     "meaning": "land, six",
     "noun": "陸",
     "nounReading": "おか",
-    "nounMeaning": "land, shore"
+    "nounMeaning": "land, shore",
+    "common": 9
   },
   {
     "num": 29577,
@@ -1431,7 +1560,8 @@
     "meaning": "jewel, ball",
     "noun": "玉",
     "nounReading": "たま",
-    "nounMeaning": "ball, sphere, globe"
+    "nounMeaning": "ball, sphere, globe",
+    "common": 4
   },
   {
     "num": 27874,
@@ -1443,7 +1573,8 @@
     "meaning": "waves, billows, Poland",
     "noun": "波",
     "nounReading": "なみ",
-    "nounMeaning": "wave, billow, ripple"
+    "nounMeaning": "wave, billow, ripple",
+    "common": 7
   },
   {
     "num": 24111,
@@ -1458,7 +1589,8 @@
     "wordMeaning": "to wear (a sword / decoration / etc.), to carry, to bear",
     "noun": "帯",
     "nounReading": "おび",
-    "nounMeaning": "obi (kimono sash)"
+    "nounMeaning": "obi (kimono sash)",
+    "common": 19
   },
   {
     "num": 24310,
@@ -1470,7 +1602,8 @@
     "meaning": "prolong, stretching",
     "word": "延びる",
     "wordReading": "のびる",
-    "wordMeaning": "to stretch, to extend, to lengthen"
+    "wordMeaning": "to stretch, to extend, to lengthen",
+    "common": 11
   },
   {
     "num": 32701,
@@ -1482,7 +1615,8 @@
     "meaning": "feathers, counter for birds, rabbits",
     "noun": "羽",
     "nounReading": "はね",
-    "nounMeaning": "feather, plume, down"
+    "nounMeaning": "feather, plume, down",
+    "common": 5
   },
   {
     "num": 22266,
@@ -1494,7 +1628,8 @@
     "meaning": "harden, set, clot, curdle",
     "word": "固める",
     "wordReading": "かためる",
-    "wordMeaning": "to harden, to freeze, to strengthen"
+    "wordMeaning": "to harden, to freeze, to strengthen",
+    "common": 11
   },
   {
     "num": 21063,
@@ -1506,7 +1641,8 @@
     "meaning": "rule, law, follow, based on, model after",
     "word": "則る",
     "wordReading": "のっとる",
-    "wordMeaning": "to follow (a rule / precedent / style / etc.), to conform to, to be in accordance with"
+    "wordMeaning": "to follow (a rule / precedent / style / etc.), to conform to, to be in accordance with",
+    "common": 9
   },
   {
     "num": 20081,
@@ -1518,7 +1654,8 @@
     "meaning": "riot, war, disorder, disturb",
     "word": "乱れる",
     "wordReading": "みだれる",
-    "wordMeaning": "to be disordered, to be disarranged, to be disarrayed"
+    "wordMeaning": "to be disordered, to be disarranged, to be disarrayed",
+    "common": 9
   },
   {
     "num": 26222,
@@ -1527,7 +1664,8 @@
     "onyomiRomaji": "fu",
     "kunyomi": "あまね(く)、 あまねし",
     "kunyomiRomaji": "amane(ku), amaneshi",
-    "meaning": "universal, wide(ly), generally, Prussia"
+    "meaning": "universal, wide(ly), generally, Prussia",
+    "common": 10
   },
   {
     "num": 28204,
@@ -1539,7 +1677,8 @@
     "meaning": "fathom, plan, scheme, measure",
     "word": "測る",
     "wordReading": "はかる",
-    "wordMeaning": "to measure, to weigh, to survey"
+    "wordMeaning": "to measure, to weigh, to survey",
+    "common": 12
   },
   {
     "num": 35914,
@@ -1552,7 +1691,8 @@
     "word": "豊か",
     "wordReading": "ゆたか",
     "wordMeaning": "abundant, plentiful, rich",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 7
   },
   {
     "num": 21402,
@@ -1564,7 +1704,8 @@
     "meaning": "thick, heavy, rich, kind, cordial",
     "word": "厚い",
     "wordReading": "あつい",
-    "wordMeaning": "thick, deep, heavy"
+    "wordMeaning": "thick, deep, heavy",
+    "common": 7
   },
   {
     "num": 40802,
@@ -1576,7 +1717,8 @@
     "meaning": "age",
     "noun": "齢",
     "nounReading": "よわい",
-    "nounMeaning": "(one's) age"
+    "nounMeaning": "(one's) age",
+    "common": 3
   },
   {
     "num": 22258,
@@ -1588,7 +1730,8 @@
     "meaning": "surround, besiege, store, paling, enclosure",
     "word": "囲む",
     "wordReading": "かこむ",
-    "wordMeaning": "to surround, to encircle, to enclose"
+    "wordMeaning": "to surround, to encircle, to enclose",
+    "common": 12
   },
   {
     "num": 21330,
@@ -1600,7 +1743,8 @@
     "meaning": "graduate, soldier, private, die",
     "word": "卒する",
     "wordReading": "そっする",
-    "wordMeaning": "to die, to pass away"
+    "wordMeaning": "to die, to pass away",
+    "common": 7
   },
   {
     "num": 30053,
@@ -1613,7 +1757,8 @@
     "word": "略す",
     "wordReading": "りゃくす",
     "wordMeaning": "to abbreviate, to abridge, to omit",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 11
   },
   {
     "num": 25215,
@@ -1625,7 +1770,8 @@
     "meaning": "acquiesce, hear, listen to, be informed, receive",
     "word": "承る",
     "wordReading": "うけたまわる",
-    "wordMeaning": "to hear, to be told, to know"
+    "wordMeaning": "to hear, to be told, to know",
+    "common": 11
   },
   {
     "num": 38918,
@@ -1634,7 +1780,8 @@
     "onyomiRomaji": "jun",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "obey, order, turn, right, docility"
+    "meaning": "obey, order, turn, right, docility",
+    "common": 17
   },
   {
     "num": 23721,
@@ -1646,7 +1793,8 @@
     "meaning": "boulder, rock, cliff",
     "noun": "岩",
     "nounReading": "いわ",
-    "nounMeaning": "rock, boulder, crag"
+    "nounMeaning": "rock, boulder, crag",
+    "common": 6
   },
   {
     "num": 32244,
@@ -1658,7 +1806,8 @@
     "meaning": "practice, gloss, train, drill, polish",
     "word": "練る",
     "wordReading": "ねる",
-    "wordMeaning": "to knead, to polish (a plan / etc.), to refine"
+    "wordMeaning": "to knead, to polish (a plan / etc.), to refine",
+    "common": 10
   },
   {
     "num": 36605,
@@ -1670,7 +1819,8 @@
     "meaning": "lightly, trifling, unimportant",
     "word": "軽い",
     "wordReading": "かるい",
-    "wordMeaning": "light (i.e. not heavy), light (i.e. of foot), effortless"
+    "wordMeaning": "light (i.e. not heavy), light (i.e. of foot), effortless",
+    "common": 11
   },
   {
     "num": 20102,
@@ -1679,7 +1829,8 @@
     "onyomiRomaji": "ryou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "complete, finish"
+    "meaning": "complete, finish",
+    "common": 9
   },
   {
     "num": 24193,
@@ -1688,7 +1839,8 @@
     "onyomiRomaji": "chou, tei",
     "kunyomi": "やくしょ",
     "kunyomiRomaji": "yakusho",
-    "meaning": "government office"
+    "meaning": "government office",
+    "common": 5
   },
   {
     "num": 22478,
@@ -1700,7 +1852,8 @@
     "meaning": "castle",
     "noun": "城",
     "nounReading": "しろ",
-    "nounMeaning": "castle"
+    "nounMeaning": "castle",
+    "common": 4
   },
   {
     "num": 24739,
@@ -1712,7 +1865,8 @@
     "meaning": "afflicted, disease, suffer from, be ill",
     "word": "患う",
     "wordReading": "わずらう",
-    "wordMeaning": "to be ill, to suffer from"
+    "wordMeaning": "to be ill, to suffer from",
+    "common": 3
   },
   {
     "num": 23652,
@@ -1721,7 +1875,8 @@
     "onyomiRomaji": "sou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "stratum, social class, layer, story, floor"
+    "meaning": "stratum, social class, layer, story, floor",
+    "common": 8
   },
   {
     "num": 29256,
@@ -1730,7 +1885,8 @@
     "onyomiRomaji": "han",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "printing block, printing plate, edition, impression, label"
+    "meaning": "printing block, printing plate, edition, impression, label",
+    "common": 7
   },
   {
     "num": 20196,
@@ -1739,7 +1895,8 @@
     "onyomiRomaji": "rei",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "orders, laws, command, decree, good"
+    "meaning": "orders, laws, command, decree, good",
+    "common": 5
   },
   {
     "num": 35282,
@@ -1751,7 +1908,8 @@
     "meaning": "angle, corner, square, horn, antlers",
     "noun": "角",
     "nounReading": "かど",
-    "nounMeaning": "corner, edge, (street) corner"
+    "nounMeaning": "corner, edge, (street) corner",
+    "common": 30
   },
   {
     "num": 32097,
@@ -1763,7 +1921,8 @@
     "meaning": "entwine, coil around, get caught in",
     "word": "絡む",
     "wordReading": "からむ",
-    "wordMeaning": "to twine, to get tangled, to get entangled"
+    "wordMeaning": "to twine, to get tangled, to get entangled",
+    "common": 5
   },
   {
     "num": 25613,
@@ -1775,7 +1934,8 @@
     "meaning": "damage, loss, disadvantage, hurt, injure",
     "word": "損なう",
     "wordReading": "そこなう",
-    "wordMeaning": "to harm, to hurt, to injure"
+    "wordMeaning": "to harm, to hurt, to injure",
+    "common": 11
   },
   {
     "num": 21215,
@@ -1787,7 +1947,8 @@
     "meaning": "recruit, campaign, gather (contributions), enlist, grow violent",
     "word": "募る",
     "wordReading": "つのる",
-    "wordMeaning": "to become stronger, to grow in intensity, to grow violent"
+    "wordMeaning": "to become stronger, to grow in intensity, to grow violent",
+    "common": 6
   },
   {
     "num": 35023,
@@ -1799,7 +1960,8 @@
     "meaning": "back, amidst, in, reverse, inside",
     "noun": "裏",
     "nounReading": "うら",
-    "nounMeaning": "opposite side, bottom, other side"
+    "nounMeaning": "opposite side, bottom, other side",
+    "common": 12
   },
   {
     "num": 20175,
@@ -1811,7 +1973,8 @@
     "meaning": "Buddha, the dead, France",
     "noun": "仏",
     "nounReading": "ほとけ",
-    "nounMeaning": "Buddha, Shakyamuni, Buddhist image"
+    "nounMeaning": "Buddha, Shakyamuni, Buddhist image",
+    "common": 5
   },
   {
     "num": 32318,
@@ -1820,7 +1983,8 @@
     "onyomiRomaji": "seki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "exploits, achievements, unreeling cocoons"
+    "meaning": "exploits, achievements, unreeling cocoons",
+    "common": 9
   },
   {
     "num": 31689,
@@ -1832,7 +1996,8 @@
     "meaning": "fabricate, build, construct",
     "word": "築く",
     "wordReading": "きずく",
-    "wordMeaning": "to build, to construct, to erect"
+    "wordMeaning": "to build, to construct, to erect",
+    "common": 5
   },
   {
     "num": 36008,
@@ -1844,7 +2009,8 @@
     "meaning": "freight, goods, property",
     "noun": "貨",
     "nounReading": "たから",
-    "nounMeaning": "treasure"
+    "nounMeaning": "treasure",
+    "common": 10
   },
   {
     "num": 28151,
@@ -1856,7 +2022,8 @@
     "meaning": "mix, blend, confuse",
     "word": "混じる",
     "wordReading": "まじる",
-    "wordMeaning": "to be mixed, to be blended with, to be combined"
+    "wordMeaning": "to be mixed, to be blended with, to be combined",
+    "common": 18
   },
   {
     "num": 26119,
@@ -1868,7 +2035,8 @@
     "meaning": "rise up",
     "word": "昇る",
     "wordReading": "のぼる",
-    "wordMeaning": "to ascend, to go up, to climb"
+    "wordMeaning": "to ascend, to go up, to climb",
+    "common": 5
   },
   {
     "num": 27744,
@@ -1880,7 +2048,8 @@
     "meaning": "pond, cistern, pool, reservoir",
     "noun": "池",
     "nounReading": "いけ",
-    "nounMeaning": "pond"
+    "nounMeaning": "pond",
+    "common": 9
   },
   {
     "num": 34880,
@@ -1892,7 +2061,8 @@
     "meaning": "blood",
     "noun": "血",
     "nounReading": "ち",
-    "nounMeaning": "blood, ancestry, lineage"
+    "nounMeaning": "blood, ancestry, lineage",
+    "common": 13
   },
   {
     "num": 28201,
@@ -1904,7 +2074,8 @@
     "meaning": "warm",
     "word": "温かい",
     "wordReading": "あたたかい",
-    "wordMeaning": "warm, mild, (pleasantly) hot"
+    "wordMeaning": "warm, mild, (pleasantly) hot",
+    "common": 26
   },
   {
     "num": 23395,
@@ -1913,7 +2084,8 @@
     "onyomiRomaji": "ki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "seasons"
+    "meaning": "seasons",
+    "common": 7
   },
   {
     "num": 26143,
@@ -1925,7 +2097,8 @@
     "meaning": "star, spot, dot, mark",
     "noun": "星",
     "nounReading": "ほし",
-    "nounMeaning": "star (usu. excluding the Sun), planet (usu. excluding Earth), heavenly body"
+    "nounMeaning": "star (usu. excluding the Sun), planet (usu. excluding Earth), heavenly body",
+    "common": 10
   },
   {
     "num": 27704,
@@ -1937,7 +2110,8 @@
     "meaning": "eternity, long, lengthy",
     "word": "永い",
     "wordReading": "ながい",
-    "wordMeaning": "long (distance / length), long (time), protracted"
+    "wordMeaning": "long (distance / length), long (time), protracted",
+    "common": 8
   },
   {
     "num": 33879,
@@ -1949,7 +2123,8 @@
     "meaning": "renowned, publish, write, remarkable, phenomenal",
     "word": "著す",
     "wordReading": "あらわす",
-    "wordMeaning": "to write, to publish"
+    "wordMeaning": "to write, to publish",
+    "common": 9
   },
   {
     "num": 35468,
@@ -1958,7 +2133,8 @@
     "onyomiRomaji": "shi",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "document, records"
+    "meaning": "document, records",
+    "common": 5
   },
   {
     "num": 24235,
@@ -1970,7 +2146,8 @@
     "meaning": "warehouse, storehouse",
     "noun": "庫",
     "nounReading": "くら",
-    "nounMeaning": "warehouse, storehouse, cellar"
+    "nounMeaning": "warehouse, storehouse, cellar",
+    "common": 14
   },
   {
     "num": 21002,
@@ -1979,7 +2156,8 @@
     "onyomiRomaji": "kan",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "publish, carve, engrave"
+    "meaning": "publish, carve, engrave",
+    "common": 5
   },
   {
     "num": 20687,
@@ -1988,7 +2166,8 @@
     "onyomiRomaji": "zou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "statue, picture, image, figure, portrait"
+    "meaning": "statue, picture, image, figure, portrait",
+    "common": 7
   },
   {
     "num": 39321,
@@ -2003,7 +2182,8 @@
     "wordMeaning": "to smell sweet, to be fragrant",
     "noun": "香",
     "nounReading": "かおり",
-    "nounMeaning": "aroma, fragrance, scent"
+    "nounMeaning": "aroma, fragrance, scent",
+    "common": 6
   },
   {
     "num": 22338,
@@ -2015,7 +2195,8 @@
     "meaning": "slope, incline, hill",
     "noun": "坂",
     "nounReading": "さか",
-    "nounMeaning": "slope, incline, hill"
+    "nounMeaning": "slope, incline, hill",
+    "common": 4
   },
   {
     "num": 24213,
@@ -2027,7 +2208,8 @@
     "meaning": "bottom, sole, depth, bottom price, base",
     "noun": "底",
     "nounReading": "そこ",
-    "nounMeaning": "bottom, sole, bed (of a river)"
+    "nounMeaning": "bottom, sole, bed (of a river)",
+    "common": 8
   },
   {
     "num": 24067,
@@ -2042,7 +2224,8 @@
     "wordMeaning": "to spread out (e.g. a futon), to lay out, to lay down (e.g. a cushion)",
     "noun": "布",
     "nounReading": "ぬの",
-    "nounMeaning": "cloth, fabric, material"
+    "nounMeaning": "cloth, fabric, material",
+    "common": 22
   },
   {
     "num": 23546,
@@ -2054,7 +2237,8 @@
     "meaning": "Buddhist temple",
     "noun": "寺",
     "nounReading": "てら",
-    "nounMeaning": "temple (Buddhist)"
+    "nounMeaning": "temple (Buddhist)",
+    "common": 6
   },
   {
     "num": 23431,
@@ -2063,7 +2247,8 @@
     "onyomiRomaji": "u",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "eaves, roof, house, heaven"
+    "meaning": "eaves, roof, house, heaven",
+    "common": 3
   },
   {
     "num": 24040,
@@ -2072,7 +2257,8 @@
     "onyomiRomaji": "kyo",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "gigantic, big, large, great"
+    "meaning": "gigantic, big, large, great",
+    "common": 4
   },
   {
     "num": 38663,
@@ -2084,7 +2270,8 @@
     "meaning": "quake, shake, tremble, quiver, shiver",
     "word": "震う",
     "wordReading": "ふるう",
-    "wordMeaning": "to shiver, to shake, to quake"
+    "wordMeaning": "to shiver, to shake, to quake",
+    "common": 8
   },
   {
     "num": 24076,
@@ -2096,7 +2283,8 @@
     "meaning": "hope, beg, request, pray, beseech",
     "word": "希う",
     "wordReading": "こいねがう",
-    "wordMeaning": "to beg, to request, to beseech"
+    "wordMeaning": "to beg, to request, to beseech",
+    "common": 3
   },
   {
     "num": 35302,
@@ -2108,7 +2296,8 @@
     "meaning": "contact, touch, feel, hit, proclaim",
     "word": "触れる",
     "wordReading": "ふれる",
-    "wordMeaning": "to touch, to feel, to touch (with)"
+    "wordMeaning": "to touch, to feel, to touch (with)",
+    "common": 10
   },
   {
     "num": 20381,
@@ -2120,7 +2309,8 @@
     "meaning": "reliant, depend on, consequently, therefore, due to",
     "word": "依る",
     "wordReading": "よる",
-    "wordMeaning": "to be due to, to be caused by, to depend on"
+    "wordMeaning": "to be due to, to be caused by, to depend on",
+    "common": 7
   },
   {
     "num": 31821,
@@ -2129,7 +2319,8 @@
     "onyomiRomaji": "seki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "enroll, domiciliary register, membership"
+    "meaning": "enroll, domiciliary register, membership",
+    "common": 5
   },
   {
     "num": 27738,
@@ -2141,7 +2332,8 @@
     "meaning": "dirty, pollute, disgrace, rape, defile",
     "word": "汚す",
     "wordReading": "けがす",
-    "wordMeaning": "to pollute, to contaminate, to soil"
+    "wordMeaning": "to pollute, to contaminate, to soil",
+    "common": 18
   },
   {
     "num": 26522,
@@ -2150,7 +2342,8 @@
     "onyomiRomaji": "mai, bai",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "sheet of..., counter for flat thin objects or sheets"
+    "meaning": "sheet of..., counter for flat thin objects or sheets",
+    "common": 3
   },
   {
     "num": 35079,
@@ -2159,7 +2352,8 @@
     "onyomiRomaji": "fuku",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "duplicate, double, compound, multiple"
+    "meaning": "duplicate, double, compound, multiple",
+    "common": 10
   },
   {
     "num": 37109,
@@ -2168,7 +2362,8 @@
     "onyomiRomaji": "yuu",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "mail, stagecoach stop"
+    "meaning": "mail, stagecoach stop",
+    "common": 10
   },
   {
     "num": 20210,
@@ -2180,7 +2375,8 @@
     "meaning": "go-between, relationship",
     "noun": "仲",
     "nounReading": "なか",
-    "nounMeaning": "relation, relationship"
+    "nounMeaning": "relation, relationship",
+    "common": 11
   },
   {
     "num": 26628,
@@ -2192,7 +2388,8 @@
     "meaning": "flourish, prosperity, honor, glory, splendor",
     "word": "栄える",
     "wordReading": "さかえる",
-    "wordMeaning": "to prosper, to flourish, to thrive"
+    "wordMeaning": "to prosper, to flourish, to thrive",
+    "common": 5
   },
   {
     "num": 26413,
@@ -2204,7 +2401,8 @@
     "meaning": "tag, paper money, counter for bonds, placard, bid",
     "noun": "札",
     "nounReading": "ふだ",
-    "nounMeaning": "ticket, token, check"
+    "nounMeaning": "ticket, token, check",
+    "common": 6
   },
   {
     "num": 26495,
@@ -2216,7 +2414,8 @@
     "meaning": "plank, board, plate, stage",
     "noun": "板",
     "nounReading": "いた",
-    "nounMeaning": "board, plank, sheet (of metal)"
+    "nounMeaning": "board, plank, sheet (of metal)",
+    "common": 8
   },
   {
     "num": 39592,
@@ -2228,7 +2427,8 @@
     "meaning": "skeleton, bone, remains, frame",
     "noun": "骨",
     "nounReading": "ほね",
-    "nounMeaning": "bone, frame"
+    "nounMeaning": "bone, frame",
+    "common": 9
   },
   {
     "num": 20670,
@@ -2240,7 +2440,8 @@
     "meaning": "lean, incline, tilt, trend, wane",
     "word": "傾く",
     "wordReading": "かたむく",
-    "wordMeaning": "to incline toward, to slant, to lurch"
+    "wordMeaning": "to incline toward, to slant, to lurch",
+    "common": 9
   },
   {
     "num": 23626,
@@ -2255,7 +2456,8 @@
     "wordMeaning": "to deliver, to forward, to send",
     "noun": "届",
     "nounReading": "とどけ",
-    "nounMeaning": "report, notification, registration"
+    "nounMeaning": "report, notification, registration",
+    "common": 8
   },
   {
     "num": 24059,
@@ -2270,7 +2472,8 @@
     "wordMeaning": "to wind, to coil, to roll",
     "noun": "巻",
     "nounReading": "まき",
-    "nounMeaning": "roll (e.g. of cloth), winding (e.g. watch)"
+    "nounMeaning": "roll (e.g. of cloth), winding (e.g. watch)",
+    "common": 6
   },
   {
     "num": 29123,
@@ -2282,7 +2485,8 @@
     "meaning": "burn, blaze, glow",
     "word": "燃える",
     "wordReading": "もえる",
-    "wordMeaning": "to burn, to get fired up"
+    "wordMeaning": "to burn, to get fired up",
+    "common": 7
   },
   {
     "num": 36321,
@@ -2294,7 +2498,8 @@
     "meaning": "tracks, mark, print, impression",
     "noun": "跡",
     "nounReading": "あと",
-    "nounMeaning": "trace, tracks, mark"
+    "nounMeaning": "trace, tracks, mark",
+    "common": 9
   },
   {
     "num": 21253,
@@ -2306,7 +2511,8 @@
     "meaning": "wrap, pack up, cover, conceal",
     "word": "包む",
     "wordReading": "つつむ",
-    "wordMeaning": "to wrap up, to pack, to bundle"
+    "wordMeaning": "to wrap up, to pack, to bundle",
+    "common": 15
   },
   {
     "num": 39376,
@@ -2315,7 +2521,8 @@
     "onyomiRomaji": "chuu",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "stop-over, reside in, resident"
+    "meaning": "stop-over, reside in, resident",
+    "common": 7
   },
   {
     "num": 24369,
@@ -2327,7 +2534,8 @@
     "meaning": "weak, frail",
     "word": "弱い",
     "wordReading": "よわい",
-    "wordMeaning": "weak, frail, delicate"
+    "wordMeaning": "weak, frail, delicate",
+    "common": 13
   },
   {
     "num": 32057,
@@ -2336,7 +2544,8 @@
     "onyomiRomaji": "shou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "introduce, inherit, help"
+    "meaning": "introduce, inherit, help",
+    "common": 4
   },
   {
     "num": 38599,
@@ -2348,7 +2557,8 @@
     "meaning": "employ, hire",
     "word": "雇う",
     "wordReading": "やとう",
-    "wordMeaning": "to employ, to hire, to take on"
+    "wordMeaning": "to employ, to hire, to take on",
+    "common": 4
   },
   {
     "num": 26367,
@@ -2360,7 +2570,8 @@
     "meaning": "exchange, spare, substitute, per-",
     "word": "替える",
     "wordReading": "かえる",
-    "wordMeaning": "to replace, to convert, to change"
+    "wordMeaning": "to replace, to convert, to change",
+    "common": 18
   },
   {
     "num": 38928,
@@ -2372,7 +2583,8 @@
     "meaning": "deposit, custody, leave with, entrust to",
     "word": "預ける",
     "wordReading": "あずける",
-    "wordMeaning": "to leave (in someone's keeping), to put (in someone's care), to place (in someone's custody)"
+    "wordMeaning": "to leave (in someone's keeping), to put (in someone's care), to place (in someone's custody)",
+    "common": 6
   },
   {
     "num": 28988,
@@ -2384,7 +2596,8 @@
     "meaning": "bake, burning",
     "word": "焼く",
     "wordReading": "やく",
-    "wordMeaning": "to burn, to roast, to broil"
+    "wordMeaning": "to burn, to roast, to broil",
+    "common": 11
   },
   {
     "num": 31777,
@@ -2396,7 +2609,8 @@
     "meaning": "simplicity, brevity",
     "noun": "簡",
     "nounReading": "ふだ",
-    "nounMeaning": "ticket, token, check"
+    "nounMeaning": "ticket, token, check",
+    "common": 7
   },
   {
     "num": 31456,
@@ -2405,7 +2619,8 @@
     "onyomiRomaji": "shou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "badge, chapter, composition, poem, design"
+    "meaning": "badge, chapter, composition, poem, design",
+    "common": 8
   },
   {
     "num": 33235,
@@ -2414,7 +2629,8 @@
     "onyomiRomaji": "zou",
     "kunyomi": "はらわた",
     "kunyomiRomaji": "harawata",
-    "meaning": "entrails, viscera, bowels"
+    "meaning": "entrails, viscera, bowels",
+    "common": 4
   },
   {
     "num": 24459,
@@ -2423,7 +2639,8 @@
     "onyomiRomaji": "ritsu, richi, retsu",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "rhythm, law, regulation, gauge, control"
+    "meaning": "rhythm, law, regulation, gauge, control",
+    "common": 7
   },
   {
     "num": 36104,
@@ -2435,7 +2652,8 @@
     "meaning": "presents, send, give to, award to, confer on",
     "word": "贈る",
     "wordReading": "おくる",
-    "wordMeaning": "to give (as a gift), to present, to confer"
+    "wordMeaning": "to give (as a gift), to present, to confer",
+    "common": 8
   },
   {
     "num": 29031,
@@ -2447,7 +2665,8 @@
     "meaning": "illuminate, shine, compare, bashful",
     "word": "照る",
     "wordReading": "てる",
-    "wordMeaning": "to shine"
+    "wordMeaning": "to shine",
+    "common": 10
   },
   {
     "num": 34180,
@@ -2459,7 +2678,8 @@
     "meaning": "dilute, thin, weak (tea), pampas grass",
     "word": "薄い",
     "wordReading": "うすい",
-    "wordMeaning": "thin (of an object), pale, light"
+    "wordMeaning": "thin (of an object), pale, light",
+    "common": 10
   },
   {
     "num": 32676,
@@ -2471,7 +2691,8 @@
     "meaning": "flock, group, crowd, herd, swarm",
     "word": "群れる",
     "wordReading": "むれる",
-    "wordMeaning": "to crowd, to flock, to swarm"
+    "wordMeaning": "to crowd, to flock, to swarm",
+    "common": 5
   },
   {
     "num": 31186,
@@ -2480,7 +2701,8 @@
     "onyomiRomaji": "byou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "second (1/60 minute)"
+    "meaning": "second (1/60 minute)",
+    "common": 3
   },
   {
     "num": 22885,
@@ -2495,7 +2717,8 @@
     "wordMeaning": "to lie deep in, to extend far back",
     "noun": "奥",
     "nounReading": "おく",
-    "nounMeaning": "inner part, interior, back (of a drawer / one's throat / etc.)"
+    "nounMeaning": "inner part, interior, back (of a drawer / one's throat / etc.)",
+    "common": 8
   },
   {
     "num": 35440,
@@ -2507,7 +2730,8 @@
     "meaning": "packed, close, pressed, reprove, rebuke",
     "word": "詰める",
     "wordReading": "つめる",
-    "wordMeaning": "to stuff into, to jam, to cram"
+    "wordMeaning": "to stuff into, to jam, to cram",
+    "common": 12
   },
   {
     "num": 21452,
@@ -2516,7 +2740,8 @@
     "onyomiRomaji": "sou",
     "kunyomi": "ふた、 たぐい、 ならぶ、 ふたつ",
     "kunyomiRomaji": "futa, tagui, narabu, futatsu",
-    "meaning": "pair, set, comparison, counter for pairs"
+    "meaning": "pair, set, comparison, counter for pairs",
+    "common": 3
   },
   {
     "num": 21050,
@@ -2531,7 +2756,8 @@
     "wordMeaning": "to pierce, to stab, to prick",
     "noun": "刺",
     "nounReading": "とげ",
-    "nounMeaning": "thorn, spine, prickle"
+    "nounMeaning": "thorn, spine, prickle",
+    "common": 13
   },
   {
     "num": 32020,
@@ -2540,7 +2766,8 @@
     "onyomiRomaji": "jun",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "genuine, purity, innocence, net (profit)"
+    "meaning": "genuine, purity, innocence, net (profit)",
+    "common": 8
   },
   {
     "num": 32716,
@@ -2549,7 +2776,8 @@
     "onyomiRomaji": "yoku",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "the following, next"
+    "meaning": "the following, next",
+    "common": 0
   },
   {
     "num": 24555,
@@ -2561,7 +2789,8 @@
     "meaning": "cheerful, pleasant, agreeable, comfortable",
     "word": "快い",
     "wordReading": "こころよい",
-    "wordMeaning": "pleasant, agreeable, comfortable"
+    "wordMeaning": "pleasant, agreeable, comfortable",
+    "common": 11
   },
   {
     "num": 29255,
@@ -2570,7 +2799,8 @@
     "onyomiRomaji": "hen",
     "kunyomi": "かた、 かた",
     "kunyomiRomaji": "kata, kata",
-    "meaning": "one-sided, leaf, sheet, right-side kata radical (no. 91)"
+    "meaning": "one-sided, leaf, sheet, right-side kata radical (no. 91)",
+    "common": 18
   },
   {
     "num": 25964,
@@ -2582,7 +2812,8 @@
     "meaning": "awe, respect, honor, revere",
     "word": "敬う",
     "wordReading": "うやまう",
-    "wordMeaning": "to show respect for, to revere, to honour"
+    "wordMeaning": "to show respect for, to revere, to honour",
+    "common": 11
   },
   {
     "num": 24745,
@@ -2594,7 +2825,8 @@
     "meaning": "trouble, worry, in pain, distress, illness",
     "word": "悩む",
     "wordReading": "なやむ",
-    "wordMeaning": "to be worried, to be troubled"
+    "wordMeaning": "to be worried, to be troubled",
+    "common": 6
   },
   {
     "num": 27849,
@@ -2606,7 +2838,8 @@
     "meaning": "spring, fountain",
     "noun": "泉",
     "nounReading": "いずみ",
-    "nounMeaning": "spring, fountain"
+    "nounMeaning": "spring, fountain",
+    "common": 5
   },
   {
     "num": 30382,
@@ -2618,7 +2851,8 @@
     "meaning": "pelt, skin, hide, leather, skin radical (no. 107)",
     "noun": "皮",
     "nounReading": "かわ",
-    "nounMeaning": "skin, hide, pelt"
+    "nounMeaning": "skin, hide, pelt",
+    "common": 9
   },
   {
     "num": 28417,
@@ -2630,7 +2864,8 @@
     "meaning": "fishing, fishery",
     "word": "漁る",
     "wordReading": "あさる",
-    "wordMeaning": "to look for, to search for, to hunt for"
+    "wordMeaning": "to look for, to search for, to hunt for",
+    "common": 6
   },
   {
     "num": 33618,
@@ -2642,7 +2877,8 @@
     "meaning": "laid waste, rough, rude, wild",
     "word": "荒らす",
     "wordReading": "あらす",
-    "wordMeaning": "to lay waste, to devastate, to damage"
+    "wordMeaning": "to lay waste, to devastate, to damage",
+    "common": 5
   },
   {
     "num": 36015,
@@ -2654,7 +2890,8 @@
     "meaning": "savings, store, lay in, keep, wear mustache",
     "word": "貯める",
     "wordReading": "ためる",
-    "wordMeaning": "to save up (money)"
+    "wordMeaning": "to save up (money)",
+    "common": 6
   },
   {
     "num": 30828,
@@ -2666,7 +2903,8 @@
     "meaning": "stiff, hard",
     "word": "硬い",
     "wordReading": "かたい",
-    "wordMeaning": "hard, solid, tough"
+    "wordMeaning": "hard, solid, tough",
+    "common": 8
   },
   {
     "num": 22475,
@@ -2678,7 +2916,8 @@
     "meaning": "bury, be filled up, embedded",
     "word": "埋める",
     "wordReading": "うめる",
-    "wordMeaning": "to bury (e.g. in the ground), to fill up (e.g. audience fills a hall), to cause to be packed"
+    "wordMeaning": "to bury (e.g. in the ground), to fill up (e.g. audience fills a hall), to cause to be packed",
+    "common": 5
   },
   {
     "num": 26609,
@@ -2690,7 +2929,8 @@
     "meaning": "pillar, post, cylinder, support",
     "noun": "柱",
     "nounReading": "はしら",
-    "nounMeaning": "pillar, post, support"
+    "nounMeaning": "pillar, post, support",
+    "common": 3
   },
   {
     "num": 31085,
@@ -2705,7 +2945,8 @@
     "wordMeaning": "to deify, to enshrine, to pray",
     "noun": "祭",
     "nounReading": "まつり",
-    "nounMeaning": "festival, feast, matsuri"
+    "nounMeaning": "festival, feast, matsuri",
+    "common": 11
   },
   {
     "num": 34955,
@@ -2717,7 +2958,8 @@
     "meaning": "sack, bag, pouch",
     "noun": "袋",
     "nounReading": "ふくろ",
-    "nounMeaning": "bag, sack, pouch"
+    "nounMeaning": "bag, sack, pouch",
+    "common": 9
   },
   {
     "num": 31558,
@@ -2729,7 +2971,8 @@
     "meaning": "writing brush, writing, painting brush, handwriting",
     "noun": "筆",
     "nounReading": "ふで",
-    "nounMeaning": "writing brush, paintbrush, pen"
+    "nounMeaning": "writing brush, paintbrush, pen",
+    "common": 21
   },
   {
     "num": 35347,
@@ -2744,7 +2987,8 @@
     "wordMeaning": "to teach, to instruct, to tell",
     "noun": "訓",
     "nounReading": "くん",
-    "nounMeaning": "native Japanese reading of a Chinese character, precept, lesson"
+    "nounMeaning": "native Japanese reading of a Chinese character, precept, lesson",
+    "common": 7
   },
   {
     "num": 28020,
@@ -2756,7 +3000,8 @@
     "meaning": "bathe, be favored with, bask in",
     "word": "浴びる",
     "wordReading": "あびる",
-    "wordMeaning": "to dash over oneself (e.g. water), to take (e.g. shower), to bask in (e.g. the sun)"
+    "wordMeaning": "to dash over oneself (e.g. water), to take (e.g. shower), to bask in (e.g. the sun)",
+    "common": 9
   },
   {
     "num": 31461,
@@ -2765,7 +3010,8 @@
     "onyomiRomaji": "dou",
     "kunyomi": "わらべ",
     "kunyomiRomaji": "warabe",
-    "meaning": "juvenile, child"
+    "meaning": "juvenile, child",
+    "common": 4
   },
   {
     "num": 23453,
@@ -2777,7 +3023,8 @@
     "meaning": "treasure, wealth, valuables",
     "noun": "宝",
     "nounReading": "たから",
-    "nounMeaning": "treasure"
+    "nounMeaning": "treasure",
+    "common": 8
   },
   {
     "num": 23553,
@@ -2790,7 +3037,8 @@
     "word": "封じる",
     "wordReading": "ふうじる",
     "wordMeaning": "to seal (e.g. a letter), to prevent, to block",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 9
   },
   {
     "num": 33016,
@@ -2802,7 +3050,8 @@
     "meaning": "bosom, breast, chest, heart, feelings",
     "noun": "胸",
     "nounReading": "むね",
-    "nounMeaning": "chest, breast, breasts"
+    "nounMeaning": "chest, breast, breasts",
+    "common": 3
   },
   {
     "num": 30722,
@@ -2814,7 +3063,8 @@
     "meaning": "sand",
     "noun": "砂",
     "nounReading": "すな",
-    "nounMeaning": "sand, grit, fine gravel"
+    "nounMeaning": "sand, grit, fine gravel",
+    "common": 13
   },
   {
     "num": 22633,
@@ -2826,7 +3076,8 @@
     "meaning": "salt",
     "noun": "塩",
     "nounReading": "しお",
-    "nounMeaning": "salt, common salt, table salt"
+    "nounMeaning": "salt, common salt, table salt",
+    "common": 10
   },
   {
     "num": 36066,
@@ -2838,7 +3089,8 @@
     "meaning": "intelligent, wise, wisdom, cleverness",
     "word": "賢い",
     "wordReading": "かしこい",
-    "wordMeaning": "wise, clever, smart"
+    "wordMeaning": "wise, clever, smart",
+    "common": 4
   },
   {
     "num": 33109,
@@ -2850,7 +3102,8 @@
     "meaning": "arm, ability, talent",
     "noun": "腕",
     "nounReading": "うで",
-    "nounMeaning": "arm, ability, skill"
+    "nounMeaning": "arm, ability, skill",
+    "common": 5
   },
   {
     "num": 20806,
@@ -2862,7 +3115,8 @@
     "meaning": "portent, 10**12, trillion, sign, omen",
     "word": "兆す",
     "wordReading": "きざす",
-    "wordMeaning": "to show signs, to have symptoms, to give indications (of)"
+    "wordMeaning": "to show signs, to have symptoms, to give indications (of)",
+    "common": 1
   },
   {
     "num": 24202,
@@ -2874,7 +3128,8 @@
     "meaning": "bed, counter for beds, floor, padding, tatami",
     "noun": "床",
     "nounReading": "とこ",
-    "nounMeaning": "bed, bedding, sickbed"
+    "nounMeaning": "bed, bedding, sickbed",
+    "common": 10
   },
   {
     "num": 27611,
@@ -2886,7 +3141,8 @@
     "meaning": "fur, hair, feather, down",
     "noun": "毛",
     "nounReading": "け",
-    "nounMeaning": "hair, fur, wool"
+    "nounMeaning": "hair, fur, wool",
+    "common": 16
   },
   {
     "num": 32209,
@@ -2898,7 +3154,8 @@
     "meaning": "green",
     "noun": "緑",
     "nounReading": "みどり",
-    "nounMeaning": "green, greenery, verdure"
+    "nounMeaning": "green, greenery, verdure",
+    "common": 5
   },
   {
     "num": 23562,
@@ -2910,7 +3167,8 @@
     "meaning": "revered, valuable, precious, noble, exalted",
     "word": "尊い",
     "wordReading": "たっとい",
-    "wordMeaning": "precious, valuable, priceless"
+    "wordMeaning": "precious, valuable, priceless",
+    "common": 9
   },
   {
     "num": 31069,
@@ -2922,7 +3180,8 @@
     "meaning": "celebrate, congratulate",
     "word": "祝う",
     "wordReading": "いわう",
-    "wordMeaning": "to celebrate, to congratulate, to observe (a festival)"
+    "wordMeaning": "to celebrate, to congratulate, to observe (a festival)",
+    "common": 13
   },
   {
     "num": 26580,
@@ -2934,7 +3193,8 @@
     "meaning": "tender, weakness, gentleness, softness",
     "word": "柔らかい",
     "wordReading": "やわらかい",
-    "wordMeaning": "soft, tender, supple"
+    "wordMeaning": "soft, tender, supple",
+    "common": 9
   },
   {
     "num": 27583,
@@ -2943,7 +3203,8 @@
     "onyomiRomaji": "den, ten",
     "kunyomi": "との、 どの",
     "kunyomiRomaji": "tono, dono",
-    "meaning": "Mr., hall, mansion, palace, temple"
+    "meaning": "Mr., hall, mansion, palace, temple",
+    "common": 5
   },
   {
     "num": 28611,
@@ -2955,7 +3216,8 @@
     "meaning": "concentrated, thick, dark, undiluted",
     "word": "濃い",
     "wordReading": "こい",
-    "wordMeaning": "deep (colour), dark, strong (flavour / smell / etc.)"
+    "wordMeaning": "deep (colour), dark, strong (flavour / smell / etc.)",
+    "common": 5
   },
   {
     "num": 28082,
@@ -2964,7 +3226,8 @@
     "onyomiRomaji": "eki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "fluid, liquid, juice, sap, secretion"
+    "meaning": "fluid, liquid, juice, sap, secretion",
+    "common": 6
   },
   {
     "num": 34915,
@@ -2976,7 +3239,8 @@
     "meaning": "garment, clothes, dressing",
     "noun": "衣",
     "nounReading": "ころも",
-    "nounMeaning": "clothes, garment, gown"
+    "nounMeaning": "clothes, garment, gown",
+    "common": 10
   },
   {
     "num": 32937,
@@ -2988,7 +3252,8 @@
     "meaning": "shoulder",
     "noun": "肩",
     "nounReading": "かた",
-    "nounMeaning": "shoulder"
+    "nounMeaning": "shoulder",
+    "common": 3
   },
   {
     "num": 38646,
@@ -3000,7 +3265,8 @@
     "meaning": "zero, spill, overflow, nothing, cipher",
     "word": "零す",
     "wordReading": "こぼす",
-    "wordMeaning": "to spill, to drop, to shed (tears)"
+    "wordMeaning": "to spill, to drop, to shed (tears)",
+    "common": 10
   },
   {
     "num": 24188,
@@ -3012,7 +3278,8 @@
     "meaning": "infancy, childhood",
     "word": "幼い",
     "wordReading": "おさない",
-    "wordMeaning": "very young, little, childish"
+    "wordMeaning": "very young, little, childish",
+    "common": 9
   },
   {
     "num": 33655,
@@ -3024,7 +3291,8 @@
     "meaning": "baggage, shoulder-pole load, bear (a burden), shoulder (a gun), load",
     "noun": "荷",
     "nounReading": "に",
-    "nounMeaning": "load, baggage, cargo"
+    "nounMeaning": "load, baggage, cargo",
+    "common": 7
   },
   {
     "num": 27850,
@@ -3036,7 +3304,8 @@
     "meaning": "overnight stay, put up at, ride at anchor",
     "word": "泊まる",
     "wordReading": "とまる",
-    "wordMeaning": "to stay at (e.g. hotel), to be docked, to be berthed"
+    "wordMeaning": "to stay at (e.g. hotel), to be docked, to be berthed",
+    "common": 10
   },
   {
     "num": 40644,
@@ -3045,7 +3314,8 @@
     "onyomiRomaji": "kou, ou",
     "kunyomi": "き、 こ",
     "kunyomiRomaji": "ki, ko",
-    "meaning": "yellow"
+    "meaning": "yellow",
+    "common": 12
   },
   {
     "num": 29976,
@@ -3057,7 +3327,8 @@
     "meaning": "sweet, coax, pamper, be content, sugary",
     "word": "甘い",
     "wordReading": "あまい",
-    "wordMeaning": "sweet-tasting, sweet, sugary"
+    "wordMeaning": "sweet-tasting, sweet, sugary",
+    "common": 10
   },
   {
     "num": 33251,
@@ -3066,7 +3337,8 @@
     "onyomiRomaji": "shin, jin",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "retainer, subject"
+    "meaning": "retainer, subject",
+    "common": 5
   },
   {
     "num": 27973,
@@ -3078,7 +3350,8 @@
     "meaning": "shallow, superficial, frivolous, wretched, shameful",
     "word": "浅い",
     "wordReading": "あさい",
-    "wordMeaning": "shallow, superficial, slight (wound)"
+    "wordMeaning": "shallow, superficial, slight (wound)",
+    "common": 5
   },
   {
     "num": 25475,
@@ -3090,7 +3363,8 @@
     "meaning": "sweep, brush",
     "word": "掃く",
     "wordReading": "はく",
-    "wordMeaning": "to sweep, to brush, to clean"
+    "wordMeaning": "to sweep, to brush, to clean",
+    "common": 9
   },
   {
     "num": 38642,
@@ -3102,7 +3376,8 @@
     "meaning": "cloud",
     "noun": "雲",
     "nounReading": "くも",
-    "nounMeaning": "cloud"
+    "nounMeaning": "cloud",
+    "common": 4
   },
   {
     "num": 25496,
@@ -3114,7 +3389,8 @@
     "meaning": "dig, delve, excavate",
     "word": "掘る",
     "wordReading": "ほる",
-    "wordMeaning": "to dig, to excavate, to hollow"
+    "wordMeaning": "to dig, to excavate, to hollow",
+    "common": 4
   },
   {
     "num": 25448,
@@ -3126,7 +3402,8 @@
     "meaning": "discard, throw away, abandon, resign, reject",
     "word": "捨てる",
     "wordReading": "すてる",
-    "wordMeaning": "to throw away, to cast away, to dump"
+    "wordMeaning": "to throw away, to cast away, to dump",
+    "common": 6
   },
   {
     "num": 36575,
@@ -3138,7 +3415,8 @@
     "meaning": "soft",
     "word": "軟らかい",
     "wordReading": "やわらかい",
-    "wordMeaning": "soft, tender, supple"
+    "wordMeaning": "soft, tender, supple",
+    "common": 3
   },
   {
     "num": 27784,
@@ -3150,7 +3428,8 @@
     "meaning": "sink, be submerged, subside, be depressed, aloes",
     "word": "沈む",
     "wordReading": "しずむ",
-    "wordMeaning": "to sink, to go under, to submerge"
+    "wordMeaning": "to sink, to go under, to submerge",
+    "common": 7
   },
   {
     "num": 20941,
@@ -3162,7 +3441,8 @@
     "meaning": "frozen, congeal, refrigerate",
     "word": "凍る",
     "wordReading": "こおる",
-    "wordMeaning": "to freeze, to become frozen, to freeze over"
+    "wordMeaning": "to freeze, to become frozen, to freeze over",
+    "common": 7
   },
   {
     "num": 20083,
@@ -3174,7 +3454,8 @@
     "meaning": "milk, breasts",
     "noun": "乳",
     "nounReading": "ちち",
-    "nounMeaning": "milk, breast"
+    "nounMeaning": "milk, breast",
+    "common": 6
   },
   {
     "num": 24651,
@@ -3189,7 +3470,8 @@
     "wordMeaning": "to love",
     "noun": "恋",
     "nounReading": "こい",
-    "nounMeaning": "(romantic) love"
+    "nounMeaning": "(romantic) love",
+    "common": 12
   },
   {
     "num": 32005,
@@ -3204,7 +3486,8 @@
     "wordMeaning": "red, crimson, scarlet",
     "noun": "紅",
     "nounReading": "くれない",
-    "nounMeaning": "deep red, crimson, rouge"
+    "nounMeaning": "deep red, crimson, rouge",
+    "common": 11
   },
   {
     "num": 37066,
@@ -3213,7 +3496,8 @@
     "onyomiRomaji": "kou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "outskirts, suburbs, rural area"
+    "meaning": "outskirts, suburbs, rural area",
+    "common": 5
   },
   {
     "num": 33136,
@@ -3225,7 +3509,8 @@
     "meaning": "loins, hips, waist, low wainscoting",
     "noun": "腰",
     "nounReading": "こし",
-    "nounMeaning": "lower back, waist, hips"
+    "nounMeaning": "lower back, waist, hips",
+    "common": 7
   },
   {
     "num": 28845,
@@ -3237,7 +3522,8 @@
     "meaning": "charcoal, coal",
     "noun": "炭",
     "nounReading": "すみ",
-    "nounMeaning": "charcoal, charred remains"
+    "nounMeaning": "charcoal, charred remains",
+    "common": 6
   },
   {
     "num": 36362,
@@ -3249,7 +3535,8 @@
     "meaning": "jump, dance, leap, skip",
     "word": "踊る",
     "wordReading": "おどる",
-    "wordMeaning": "to dance (orig. a hopping dance), to be manipulated, to dance to someone's tune"
+    "wordMeaning": "to dance (orig. a hopping dance), to be manipulated, to dance to someone's tune",
+    "common": 8
   },
   {
     "num": 20874,
@@ -3258,7 +3545,8 @@
     "onyomiRomaji": "satsu, saku",
     "kunyomi": "ふみ",
     "kunyomiRomaji": "fumi",
-    "meaning": "tome, counter for books, volume"
+    "meaning": "tome, counter for books, volume",
+    "common": 1
   },
   {
     "num": 21191,
@@ -3270,7 +3558,8 @@
     "meaning": "courage, cheer up, be in high spirits, bravery, heroism",
     "word": "勇む",
     "wordReading": "いさむ",
-    "wordMeaning": "to be in high spirits, to be encouraged, to be lively"
+    "wordMeaning": "to be in high spirits, to be encouraged, to be lively",
+    "common": 6
   },
   {
     "num": 26800,
@@ -3279,7 +3568,8 @@
     "onyomiRomaji": "kai",
     "kunyomi": "かせ",
     "kunyomiRomaji": "kase",
-    "meaning": "contraption, fetter, machine, instrument"
+    "meaning": "contraption, fetter, machine, instrument",
+    "common": 5
   },
   {
     "num": 33756,
@@ -3291,7 +3581,8 @@
     "meaning": "vegetable, side dish, greens",
     "noun": "菜",
     "nounReading": "な",
-    "nounMeaning": "greens, vegetables, rape (Brassica napus)"
+    "nounMeaning": "greens, vegetables, rape (Brassica napus)",
+    "common": 6
   },
   {
     "num": 29645,
@@ -3303,7 +3594,8 @@
     "meaning": "rare, curious, strange",
     "word": "珍しい",
     "wordReading": "めずらしい",
-    "wordMeaning": "rare, uncommon, unusual"
+    "wordMeaning": "rare, uncommon, unusual",
+    "common": 4
   },
   {
     "num": 21365,
@@ -3315,7 +3607,8 @@
     "meaning": "egg, ovum, spawn, roe",
     "noun": "卵",
     "nounReading": "たまご",
-    "nounMeaning": "eggs, egg, spawn"
+    "nounMeaning": "eggs, egg, spawn",
+    "common": 5
   },
   {
     "num": 28246,
@@ -3327,7 +3620,8 @@
     "meaning": "lake",
     "noun": "湖",
     "nounReading": "みずうみ",
-    "nounMeaning": "lake"
+    "nounMeaning": "lake",
+    "common": 4
   },
   {
     "num": 21931,
@@ -3339,7 +3633,8 @@
     "meaning": "consume, eat, drink, smoke, receive (a blow)",
     "word": "喫む",
     "wordReading": "のむ",
-    "wordMeaning": "to smoke (tobacco)"
+    "wordMeaning": "to smoke (tobacco)",
+    "common": 6
   },
   {
     "num": 24178,
@@ -3351,7 +3646,8 @@
     "meaning": "dry, parch, ebb, recede, interfere",
     "word": "干す",
     "wordReading": "ほす",
-    "wordMeaning": "to air, to dry, to desiccate"
+    "wordMeaning": "to air, to dry, to desiccate",
+    "common": 6
   },
   {
     "num": 34411,
@@ -3363,7 +3659,8 @@
     "meaning": "insect, bug, temper",
     "noun": "虫",
     "nounReading": "むし",
-    "nounMeaning": "insect, bug, cricket"
+    "nounMeaning": "insect, bug, cricket",
+    "common": 8
   },
   {
     "num": 21047,
@@ -3375,7 +3672,8 @@
     "meaning": "printing, print, brush",
     "word": "刷る",
     "wordReading": "する",
-    "wordMeaning": "to print"
+    "wordMeaning": "to print",
+    "common": 6
   },
   {
     "num": 28271,
@@ -3387,7 +3685,8 @@
     "meaning": "hot water, bath, hot spring",
     "noun": "湯",
     "nounReading": "ゆ",
-    "nounMeaning": "hot water, hot bath, hot spring"
+    "nounMeaning": "hot water, hot bath, hot spring",
+    "common": 10
   },
   {
     "num": 28342,
@@ -3399,7 +3698,8 @@
     "meaning": "melt, dissolve, thaw",
     "word": "溶ける",
     "wordReading": "とける",
-    "wordMeaning": "to melt, to liquefy, to soften (e.g. through heat)"
+    "wordMeaning": "to melt, to liquefy, to soften (e.g. through heat)",
+    "common": 11
   },
   {
     "num": 37489,
@@ -3408,7 +3708,8 @@
     "onyomiRomaji": "kou",
     "kunyomi": "あらがね",
     "kunyomiRomaji": "aragane",
-    "meaning": "mineral, ore"
+    "meaning": "mineral, ore",
+    "common": 6
   },
   {
     "num": 28057,
@@ -3424,7 +3725,8 @@
     "word": "涙ぐましい",
     "wordReading": "なみだぐましい",
     "wordMeaning": "touching, moving",
-    "wordAdded": true
+    "wordAdded": true,
+    "common": 3
   },
   {
     "num": 21305,
@@ -3436,7 +3738,8 @@
     "meaning": "equal, head, counter for small animals, roll of cloth",
     "noun": "匹",
     "nounReading": "ひき",
-    "nounMeaning": "roll of cloth"
+    "nounMeaning": "roll of cloth",
+    "common": 2
   },
   {
     "num": 23403,
@@ -3448,7 +3751,8 @@
     "meaning": "grandchild, descendants",
     "noun": "孫",
     "nounReading": "まご",
-    "nounMeaning": "grandchild"
+    "nounMeaning": "grandchild",
+    "common": 5
   },
   {
     "num": 37613,
@@ -3460,7 +3764,8 @@
     "meaning": "pointed, sharpness, edge, weapon, sharp",
     "word": "鋭い",
     "wordReading": "するどい",
-    "wordMeaning": "sharp (knife / claws / etc.), pointed, sharp (pain / tone / etc.)"
+    "wordMeaning": "sharp (knife / claws / etc.), pointed, sharp (pain / tone / etc.)",
+    "common": 3
   },
   {
     "num": 26525,
@@ -3472,7 +3777,8 @@
     "meaning": "bough, branch, twig, limb, counter for branches",
     "noun": "枝",
     "nounReading": "えだ",
-    "nounMeaning": "branch, bough, limb"
+    "nounMeaning": "branch, bough, limb",
+    "common": 4
   },
   {
     "num": 22615,
@@ -3484,7 +3790,8 @@
     "meaning": "paint, plaster, daub, smear, coating",
     "word": "塗る",
     "wordReading": "ぬる",
-    "wordMeaning": "to paint, to spread, to plaster"
+    "wordMeaning": "to paint, to spread, to plaster",
+    "common": 4
   },
   {
     "num": 36562,
@@ -3496,7 +3803,8 @@
     "meaning": "flats, counter for houses, eaves",
     "noun": "軒",
     "nounReading": "のき",
-    "nounMeaning": "eaves"
+    "nounMeaning": "eaves",
+    "common": 7
   },
   {
     "num": 27602,
@@ -3505,7 +3813,8 @@
     "onyomiRomaji": "doku",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "poison, virus, venom, germ, harm"
+    "meaning": "poison, virus, venom, germ, harm",
+    "common": 9
   },
   {
     "num": 21483,
@@ -3517,7 +3826,8 @@
     "meaning": "shout, exclaim, yell",
     "word": "叫ぶ",
     "wordReading": "さけぶ",
-    "wordMeaning": "to shout, to cry (out), to scream"
+    "wordMeaning": "to shout, to cry (out), to scream",
+    "common": 4
   },
   {
     "num": 25309,
@@ -3529,7 +3839,8 @@
     "meaning": "worship, adore, pray to",
     "word": "拝む",
     "wordReading": "おがむ",
-    "wordMeaning": "to assume the posture of praying, to pay one's respects, to beg"
+    "wordMeaning": "to assume the posture of praying, to pay one's respects, to beg",
+    "common": 9
   },
   {
     "num": 27703,
@@ -3544,7 +3855,8 @@
     "wordMeaning": "to freeze, to become frozen, to freeze over",
     "noun": "氷",
     "nounReading": "こおり",
-    "nounMeaning": "ice"
+    "nounMeaning": "ice",
+    "common": 3
   },
   {
     "num": 20094,
@@ -3556,7 +3868,8 @@
     "meaning": "drought, dry, desiccate, drink up, heaven",
     "word": "乾く",
     "wordReading": "かわく",
-    "wordMeaning": "to get dry"
+    "wordMeaning": "to get dry",
+    "common": 14
   },
   {
     "num": 26834,
@@ -3565,7 +3878,8 @@
     "onyomiRomaji": "bou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "rod, stick, cane, pole, club"
+    "meaning": "rod, stick, cane, pole, club",
+    "common": 8
   },
   {
     "num": 31048,
@@ -3577,7 +3891,8 @@
     "meaning": "pray, wish",
     "word": "祈る",
     "wordReading": "いのる",
-    "wordMeaning": "to pray, to say a prayer, to say grace"
+    "wordMeaning": "to pray, to say a prayer, to say grace",
+    "common": 5
   },
   {
     "num": 25342,
@@ -3589,7 +3904,8 @@
     "meaning": "pick up, gather, find, go on foot, ten",
     "word": "拾う",
     "wordReading": "ひろう",
-    "wordMeaning": "to pick up, to gather"
+    "wordMeaning": "to pick up, to gather",
+    "common": 4
   },
   {
     "num": 31881,
@@ -3601,7 +3917,8 @@
     "meaning": "flour, powder, dust",
     "noun": "粉",
     "nounReading": "こな",
-    "nounMeaning": "flour, meal, powder"
+    "nounMeaning": "flour, meal, powder",
+    "common": 6
   },
   {
     "num": 31992,
@@ -3613,7 +3930,8 @@
     "meaning": "thread",
     "noun": "糸",
     "nounReading": "いと",
-    "nounMeaning": "thread, yarn, string"
+    "nounMeaning": "thread, yarn, string",
+    "common": 6
   },
   {
     "num": 32191,
@@ -3625,7 +3943,8 @@
     "meaning": "cotton",
     "noun": "綿",
     "nounReading": "わた",
-    "nounMeaning": "cotton plant (Gossypium spp.), batting, wadding"
+    "nounMeaning": "cotton plant (Gossypium spp.), batting, wadding",
+    "common": 11
   },
   {
     "num": 27735,
@@ -3637,7 +3956,8 @@
     "meaning": "sweat, perspire",
     "noun": "汗",
     "nounReading": "あせ",
-    "nounMeaning": "sweat, perspiration, moisture"
+    "nounMeaning": "sweat, perspiration, moisture",
+    "common": 3
   },
   {
     "num": 37509,
@@ -3649,7 +3969,8 @@
     "meaning": "copper",
     "noun": "銅",
     "nounReading": "あかがね",
-    "nounMeaning": "copper (Cu), bronze (medal)"
+    "nounMeaning": "copper (Cu), bronze (medal)",
+    "common": 3
   },
   {
     "num": 28287,
@@ -3661,7 +3982,8 @@
     "meaning": "damp, wet, moist",
     "word": "湿る",
     "wordReading": "しめる",
-    "wordMeaning": "to become damp, to become moist, to become wet"
+    "wordMeaning": "to become damp, to become moist, to become wet",
+    "common": 9
   },
   {
     "num": 29942,
@@ -3673,7 +3995,8 @@
     "meaning": "bottle, vial, jar, jug, vat",
     "noun": "瓶",
     "nounReading": "かめ",
-    "nounMeaning": "earthenware pot"
+    "nounMeaning": "earthenware pot",
+    "common": 11
   },
   {
     "num": 21682,
@@ -3685,7 +4008,8 @@
     "meaning": "blossom, bloom",
     "word": "咲く",
     "wordReading": "さく",
-    "wordMeaning": "to bloom, to flower, to blossom"
+    "wordMeaning": "to bloom, to flower, to blossom",
+    "common": 5
   },
   {
     "num": 21484,
@@ -3697,7 +4021,8 @@
     "meaning": "seduce, call, send for, wear, put on",
     "word": "召す",
     "wordReading": "めす",
-    "wordMeaning": "to call, to summon, to send for"
+    "wordMeaning": "to call, to summon, to send for",
+    "common": 5
   },
   {
     "num": 32566,
@@ -3706,7 +4031,8 @@
     "onyomiRomaji": "kan",
     "kunyomi": "かま",
     "kunyomiRomaji": "kama",
-    "meaning": "tin can, container, jar radical (no. 121)"
+    "meaning": "tin can, container, jar radical (no. 121)",
+    "common": 7
   },
   {
     "num": 38587,
@@ -3715,7 +4041,8 @@
     "onyomiRomaji": "seki",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "vessels, counter for ships, fish, birds, arrows"
+    "meaning": "vessels, counter for ships, fish, birds, arrows",
+    "common": 0
   },
   {
     "num": 33026,
@@ -3727,7 +4054,8 @@
     "meaning": "fat, grease, tallow, lard, rosin",
     "noun": "脂",
     "nounReading": "あぶら",
-    "nounMeaning": "fat, tallow, lard"
+    "nounMeaning": "fat, tallow, lard",
+    "common": 3
   },
   {
     "num": 33976,
@@ -3739,7 +4067,8 @@
     "meaning": "steam, heat, sultry, foment, get musty",
     "word": "蒸す",
     "wordReading": "むす",
-    "wordMeaning": "to steam (food / towel / etc.), to be hot and humid, to be sultry"
+    "wordMeaning": "to steam (food / towel / etc.), to be hot and humid, to be sultry",
+    "common": 11
   },
   {
     "num": 32908,
@@ -3751,7 +4080,8 @@
     "meaning": "texture, skin, body, grain",
     "noun": "肌",
     "nounReading": "はだ",
-    "nounMeaning": "skin"
+    "nounMeaning": "skin",
+    "common": 5
   },
   {
     "num": 32789,
@@ -3763,7 +4093,8 @@
     "meaning": "till, plow, cultivate",
     "word": "耕す",
     "wordReading": "たがやす",
-    "wordMeaning": "to till, to plow, to plough"
+    "wordMeaning": "to till, to plow, to plough",
+    "common": 6
   },
   {
     "num": 37389,
@@ -3775,7 +4106,8 @@
     "meaning": "dull, slow, foolish, blunt",
     "word": "鈍い",
     "wordReading": "にぶい",
-    "wordMeaning": "dull (e.g. a knife), blunt, thickheaded"
+    "wordMeaning": "dull (e.g. a knife), blunt, thickheaded",
+    "common": 6
   },
   {
     "num": 27877,
@@ -3790,7 +4122,8 @@
     "wordMeaning": "to cling to (e.g. old customs), to adhere to, to stick to",
     "noun": "泥",
     "nounReading": "どろ",
-    "nounMeaning": "mud, (wet) dirt, thief"
+    "nounMeaning": "mud, (wet) dirt, thief",
+    "common": 7
   },
   {
     "num": 38533,
@@ -3802,7 +4135,8 @@
     "meaning": "corner, nook",
     "noun": "隅",
     "nounReading": "すみ",
-    "nounMeaning": "corner, nook, recess"
+    "nounMeaning": "corner, nook, recess",
+    "common": 4
   },
   {
     "num": 28783,
@@ -3817,7 +4151,8 @@
     "wordMeaning": "to light (a candle / lamp / etc.), to turn on (a light)",
     "noun": "灯",
     "nounReading": "ひ",
-    "nounMeaning": "light, lamp"
+    "nounMeaning": "light, lamp",
+    "common": 14
   },
   {
     "num": 36763,
@@ -3829,7 +4164,8 @@
     "meaning": "spicy, bitter, hot, acrid",
     "word": "辛い",
     "wordReading": "からい",
-    "wordMeaning": "spicy, hot, salty"
+    "wordMeaning": "spicy, hot, salty",
+    "common": 13
   },
   {
     "num": 30952,
@@ -3841,7 +4177,8 @@
     "meaning": "grind, polish, scour, improve, brush (teeth)",
     "word": "磨く",
     "wordReading": "みがく",
-    "wordMeaning": "to polish, to shine, to burnish"
+    "wordMeaning": "to polish, to shine, to burnish",
+    "common": 8
   },
   {
     "num": 40614,
@@ -3853,7 +4190,8 @@
     "meaning": "barley, wheat",
     "noun": "麦",
     "nounReading": "むぎ",
-    "nounMeaning": "wheat, barley, oat (oats)"
+    "nounMeaning": "wheat, barley, oat (oats)",
+    "common": 5
   },
   {
     "num": 22995,
@@ -3862,7 +4200,8 @@
     "onyomiRomaji": "sei, shou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "surname"
+    "meaning": "surname",
+    "common": 3
   },
   {
     "num": 31570,
@@ -3874,7 +4213,8 @@
     "meaning": "cylinder, pipe, tube, gun barrel, sleeve",
     "noun": "筒",
     "nounReading": "つつ",
-    "nounMeaning": "pipe, tube, cylinder"
+    "nounMeaning": "pipe, tube, cylinder",
+    "common": 8
   },
   {
     "num": 40763,
@@ -3886,7 +4226,8 @@
     "meaning": "nose, snout",
     "noun": "鼻",
     "nounReading": "はな",
-    "nounMeaning": "nose"
+    "nounMeaning": "nose",
+    "common": 6
   },
   {
     "num": 31890,
@@ -3898,7 +4239,8 @@
     "meaning": "grains, drop, counter for tiny particles",
     "noun": "粒",
     "nounReading": "つぶ",
-    "nounMeaning": "grain, bead, drop"
+    "nounMeaning": "grain, bead, drop",
+    "common": 2
   },
   {
     "num": 35422,
@@ -3910,7 +4252,8 @@
     "meaning": "part of speech, words, poetry",
     "noun": "詞",
     "nounReading": "ことば",
-    "nounMeaning": "language, dialect, word"
+    "nounMeaning": "language, dialect, word",
+    "common": 19
   },
   {
     "num": 32963,
@@ -3919,7 +4262,8 @@
     "onyomiRomaji": "i",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "stomach, paunch, crop, craw"
+    "meaning": "stomach, paunch, crop, craw",
+    "common": 3
   },
   {
     "num": 30067,
@@ -3934,7 +4278,8 @@
     "wordMeaning": "to fold (clothes / umbrella), to close (a shop / business)",
     "noun": "畳",
     "nounReading": "たたみ",
-    "nounMeaning": "tatami mat, Japanese straw floor coverings"
+    "nounMeaning": "tatami mat, Japanese straw floor coverings",
+    "common": 7
   },
   {
     "num": 26426,
@@ -3946,7 +4291,8 @@
     "meaning": "desk, table",
     "noun": "机",
     "nounReading": "つくえ",
-    "nounMeaning": "desk"
+    "nounMeaning": "desk",
+    "common": 5
   },
   {
     "num": 33178,
@@ -3958,7 +4304,8 @@
     "meaning": "skin, body, grain, texture, disposition",
     "noun": "膚",
     "nounReading": "はだ",
-    "nounMeaning": "skin"
+    "nounMeaning": "skin",
+    "common": 2
   },
   {
     "num": 28655,
@@ -3970,7 +4317,8 @@
     "meaning": "laundry, wash, pour on, rinse",
     "word": "濯ぐ",
     "wordReading": "すすぐ",
-    "wordMeaning": "to rinse, to wash out, to have one's revenge"
+    "wordMeaning": "to rinse, to wash out, to have one's revenge",
+    "common": 6
   },
   {
     "num": 22612,
@@ -3979,7 +4327,8 @@
     "onyomiRomaji": "tou",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "pagoda, tower, steeple"
+    "meaning": "pagoda, tower, steeple",
+    "common": 3
   },
   {
     "num": 27832,
@@ -3991,7 +4340,8 @@
     "meaning": "seethe, boil, ferment, uproar, breed",
     "word": "沸く",
     "wordReading": "わく",
-    "wordMeaning": "to grow hot (e.g. water), to boil, to get excited (at)"
+    "wordMeaning": "to grow hot (e.g. water), to boil, to get excited (at)",
+    "common": 9
   },
   {
     "num": 28784,
@@ -4003,7 +4353,8 @@
     "meaning": "ashes, puckery juice, cremate",
     "noun": "灰",
     "nounReading": "はい",
-    "nounMeaning": "ash, ashes"
+    "nounMeaning": "ash, ashes",
+    "common": 11
   },
   {
     "num": 33747,
@@ -4012,7 +4363,8 @@
     "onyomiRomaji": "ka",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "candy, cakes, fruit"
+    "meaning": "candy, cakes, fruit",
+    "common": 8
   },
   {
     "num": 24125,
@@ -4021,7 +4373,8 @@
     "onyomiRomaji": "bou, mou",
     "kunyomi": "ずきん、 おお(う)",
     "kunyomiRomaji": "zukin, oo(u)",
-    "meaning": "cap, headgear"
+    "meaning": "cap, headgear",
+    "common": 5
   },
   {
     "num": 26543,
@@ -4033,7 +4386,8 @@
     "meaning": "wither, die, dry up, be seasoned",
     "word": "枯れる",
     "wordReading": "かれる",
-    "wordMeaning": "to wither (of a plant), to be blasted, to die"
+    "wordMeaning": "to wither (of a plant), to be blasted, to die",
+    "common": 2
   },
   {
     "num": 28092,
@@ -4045,7 +4399,8 @@
     "meaning": "refreshing, nice and cool",
     "word": "涼しい",
     "wordReading": "すずしい",
-    "wordMeaning": "cool, refreshing, clear (e.g. eyes)"
+    "wordMeaning": "cool, refreshing, clear (e.g. eyes)",
+    "common": 7
   },
   {
     "num": 33311,
@@ -4057,7 +4412,8 @@
     "meaning": "boat, ship",
     "noun": "舟",
     "nounReading": "ふね",
-    "nounMeaning": "ship, boat, watercraft"
+    "nounMeaning": "ship, boat, watercraft",
+    "common": 4
   },
   {
     "num": 35997,
@@ -4069,7 +4425,8 @@
     "meaning": "shellfish",
     "noun": "貝",
     "nounReading": "かい",
-    "nounMeaning": "shellfish, seashell, shell"
+    "nounMeaning": "shellfish, seashell, shell",
+    "common": 3
   },
   {
     "num": 31526,
@@ -4078,7 +4435,8 @@
     "onyomiRomaji": "fu",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "token, sign, mark, tally, charm"
+    "meaning": "token, sign, mark, tally, charm",
+    "common": 7
   },
   {
     "num": 24974,
@@ -4090,7 +4448,8 @@
     "meaning": "hate, detest",
     "word": "憎む",
     "wordReading": "にくむ",
-    "wordMeaning": "to hate, to detest"
+    "wordMeaning": "to hate, to detest",
+    "common": 8
   },
   {
     "num": 30399,
@@ -4102,7 +4461,8 @@
     "meaning": "dish, a helping, plate",
     "noun": "皿",
     "nounReading": "さら",
-    "nounMeaning": "plate, dish, platter"
+    "nounMeaning": "plate, dish, platter",
+    "common": 13
   },
   {
     "num": 32943,
@@ -4111,7 +4471,8 @@
     "onyomiRomaji": "kou",
     "kunyomi": "がえんじ(る)",
     "kunyomiRomaji": "gaenji(ru)",
-    "meaning": "agreement, consent, comply with"
+    "meaning": "agreement, consent, comply with",
+    "common": 2
   },
   {
     "num": 29157,
@@ -4123,7 +4484,8 @@
     "meaning": "parch, dry up",
     "word": "燥ぐ",
     "wordReading": "はしゃぐ",
-    "wordMeaning": "to make merry, to frolic, to be in high spirits"
+    "wordMeaning": "to make merry, to frolic, to be in high spirits",
+    "common": 2
   },
   {
     "num": 30044,
@@ -4132,7 +4494,8 @@
     "onyomiRomaji": "chiku",
     "kunyomi": "",
     "kunyomiRomaji": "",
-    "meaning": "livestock, domestic fowl and animals"
+    "meaning": "livestock, domestic fowl and animals",
+    "common": 5
   },
   {
     "num": 25375,
@@ -4144,7 +4507,8 @@
     "meaning": "pinch, between",
     "word": "挟む",
     "wordReading": "はさむ",
-    "wordMeaning": "to hold between (e.g. one's fingers / chopsticks), to grip (from both sides), to put between"
+    "wordMeaning": "to hold between (e.g. one's fingers / chopsticks), to grip (from both sides), to put between",
+    "common": 4
   },
   {
     "num": 26311,
@@ -4156,7 +4520,8 @@
     "meaning": "cloudy weather, cloud up",
     "word": "曇る",
     "wordReading": "くもる",
-    "wordMeaning": "to get cloudy, to cloud over, to become overcast"
+    "wordMeaning": "to get cloudy, to cloud over, to become overcast",
+    "common": 13
   },
   {
     "num": 28404,
@@ -4171,7 +4536,8 @@
     "wordMeaning": "to drip, to drop, to trickle",
     "noun": "滴",
     "nounReading": "しずく",
-    "nounMeaning": "drop (e.g. of water), drip"
+    "nounMeaning": "drop (e.g. of water), drip",
+    "common": 2
   },
   {
     "num": 20282,
@@ -4183,6 +4549,7 @@
     "meaning": "pay respects, visit, ask, inquire, question",
     "word": "伺う",
     "wordReading": "うかがう",
-    "wordMeaning": "to call on someone, to call at a place, to pay a visit"
+    "wordMeaning": "to call on someone, to call at a place, to pay a visit",
+    "common": 4
   }
 ]

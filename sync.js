@@ -258,13 +258,23 @@
     const ua = a.updatedAt || "";
     const ub = b.updatedAt || "";
     const base = ua > ub ? a : ub > ua ? b : JSON.stringify(a) >= JSON.stringify(b) ? a : b;
+    // A deck whose progress was reset later than the other copy's keeps only
+    // its own schedule: the other's is from before the reset.
+    const ra = num(a.resetAt);
+    const rb = num(b.resetAt);
     const srs = {};
-    new Set([...Object.keys(a.srs || {}), ...Object.keys(b.srs || {})]).forEach((front) => {
-      const ea = a.srs && a.srs[front];
-      const eb = b.srs && b.srs[front];
-      srs[front] = ea && eb ? newerSrs(ea, eb) : ea || eb;
-    });
-    return { ...base, srs, updatedAt: ua > ub ? ua : ub };
+    if (ra !== rb) {
+      Object.assign(srs, (ra > rb ? a : b).srs || {});
+    } else {
+      new Set([...Object.keys(a.srs || {}), ...Object.keys(b.srs || {})]).forEach((front) => {
+        const ea = a.srs && a.srs[front];
+        const eb = b.srs && b.srs[front];
+        srs[front] = ea && eb ? newerSrs(ea, eb) : ea || eb;
+      });
+    }
+    const merged = { ...base, srs, updatedAt: ua > ub ? ua : ub };
+    if (Math.max(ra, rb)) merged.resetAt = Math.max(ra, rb);
+    return merged;
   }
 
   // Decks are matched by id. A deck deleted on one device stays deleted unless
@@ -317,7 +327,32 @@
    * mergeState() is symmetric, idempotent and order-independent, so any number
    * of devices converge however they exchange state.
    */
+  // Progress of the N2 kanji deck was reset at deckResets.n2 on some device: a
+  // copy of the state from before then has its N2 progress dropped.
+  const isN2Key = (key) => /^[wn]?\d+$/.test(key);
+
+  function withoutN2Progress(state) {
+    const counts = normalizeCounts(state.counts);
+    Object.keys(counts.devices).forEach((id) => {
+      const perCard = counts.devices[id].perCard || {};
+      Object.keys(perCard).filter(isN2Key).forEach((key) => delete perCard[key]);
+    });
+    const srs = {};
+    Object.keys(state.srs || {}).forEach((key) => {
+      if (!isN2Key(key)) srs[key] = state.srs[key];
+    });
+    const leeches = {};
+    Object.keys(state.leeches || {}).forEach((key) => {
+      if (!key.startsWith("n2|")) leeches[key] = state.leeches[key];
+    });
+    return { ...state, counts, srs, leeches };
+  }
+
   function mergeState(local, remote) {
+    const localReset = num(local.deckResets && local.deckResets.n2);
+    const remoteReset = num(remote.deckResets && remote.deckResets.n2);
+    if (localReset < remoteReset) local = withoutN2Progress(local);
+    else if (remoteReset < localReset) remote = withoutN2Progress(remote);
     const decks = mergeCustomDecks(
       local.customDecks,
       remote.customDecks,
@@ -336,9 +371,24 @@
       deletedDecks: decks.deleted,
       kanjiRemovals: mergeKanjiRemovals(local.kanjiRemovals, remote.kanjiRemovals),
       nounRemovals: mergeKanjiRemovals(local.nounRemovals, remote.nounRemovals),
-      leeches: mergeLeeches(local.leeches, remote.leeches),
+      leeches: dropResetLeeches(mergeLeeches(local.leeches, remote.leeches), decks.decks, Math.max(localReset, remoteReset)),
       mnemonics: mergeMnemonics(local.mnemonics, remote.mnemonics),
+      ...(Math.max(localReset, remoteReset) ? { deckResets: { n2: Math.max(localReset, remoteReset) } } : {}),
     };
+  }
+
+  // Leeches noted before their deck's progress was reset are dropped.
+  function dropResetLeeches(leeches, decks, n2Reset) {
+    const resetAt = { n2: n2Reset };
+    decks.forEach((deck) => {
+      if (num(deck.resetAt)) resetAt[deck.id] = num(deck.resetAt);
+    });
+    const out = {};
+    Object.keys(leeches).forEach((key) => {
+      const owner = key.slice(0, key.indexOf("|"));
+      if (num(leeches[key].at) >= num(resetAt[owner])) out[key] = leeches[key];
+    });
+    return out;
   }
 
   // ------------------------------------------------------------ transport
