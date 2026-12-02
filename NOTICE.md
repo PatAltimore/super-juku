@@ -60,6 +60,17 @@ the Electronic Dictionary Research and Development Group, through
 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Built by
 `tools/build-word-forms.py`.
 
+## Word commonness
+
+The order of terms in レッスン and 編集 (`data/word-commonness.json`) comes from
+how often each word occurs in
+[iveskins/japanese-subtitles-word-frequency-list](https://github.com/iveskins/japanese-subtitles-word-frequency-list)
+(MIT licence, Copyright (c) 2019 Chris Kempson), a word frequency list built from 12,277 Japanese drama, anime and
+film subtitle files ([Matchoo95/JP-Subtitles](https://github.com/Matchoo95/JP-Subtitles)),
+and, for a word the list lacks, from its JLPT level and JMdict's common marking.
+Built by `tools/build-word-commonness.py`. Subtitles lean towards spoken and
+dramatic vocabulary, so this is a guide to commonness, not an exact ranking.
+
 ## JLPT N5-N3 kanji lists
 
 The kanji counted as N5 to N2 (`data/jlpt-kanji.json`, used to write harder

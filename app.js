@@ -2525,7 +2525,7 @@
     if (view !== "noun" || removedNouns === 0) els.deckEditRestoreNounsBtn.hidden = true;
     if (view === "noun" && removedNouns === 0) els.deckEditToolbar.hidden = true;
     els.deckEditRestoreNounsBtn.textContent = `削除した名詞を戻す（${removedNouns}）`;
-    const terms = visibleKanji().filter((item) => view === "kanji" || item[view]);
+    const terms = byCommonness(visibleKanji().filter((item) => view === "kanji" || item[view]));
     els.deckEditRestoreBtn.disabled = removedCount === 0;
     els.deckEditRestoreBtn.textContent = removedCount ? `削除した漢字を戻す（${removedCount}）` : "削除した漢字はありません";
     els.deckEditTitle.textContent = "N2漢字";
@@ -2581,8 +2581,9 @@
     }
     els.deckEditTitle.textContent = deck.name;
     els.deckEditList.innerHTML = deck.cards.length
-      ? deck.cards
-          .map((card, index) => {
+      ? // Most common first; each row keeps its place in the deck for its buttons.
+        byCommonness(deck.cards.map((card, index) => ({ card, index })), ({ card }) => lessonCommonness(card))
+          .map(({ card, index }) => {
             const entry = deck.srs && deck.srs[card.front];
             const status = statusOfEntry(entry, Boolean(entry && entry.lastSeen));
             return `
@@ -4506,20 +4507,34 @@
     ].map((g) => ({ ...g, options: g.options.filter((o) => o.n > 0 || lessonFilters[g.group].has(o.value)) }));
   }
 
-  // How common a term is, for ordering the chart: a custom card by its Common
-  // label (then its JLPT level, N5 first), a N2 kanji by how many JLPT words use
-  // it (data/n2-kanji.json). Higher is more common.
+  // How common a term is, for ordering レッスン and 編集 (higher is more
+  // common). A word of the JLPT lists has a score in data/word-commonness.json
+  // (how often it occurs in subtitles); another custom card falls back on its
+  // labels (JLPT level, Common); a N2 kanji uses how many JLPT words are written
+  // with it (data/n2-kanji.json).
+  let wordCommonness = {};
+
   function lessonCommonness(item) {
     if (!item.sections) return item.common || 0;
+    const reading = [...(item.removedReading || []), ...item.sections].find((s) => kindOfLabel(s.label) === "reading");
+    const written = item.original || item.front;
+    const readings = String(reading ? reading.value : written)
+      .split(/[、,，;；・\/／]/)
+      .map((r) => r.replace(/[(（][^)）]*[)）]/g, "").trim())
+      .filter(Boolean);
+    for (const r of readings) {
+      const score = wordCommonness[`${written}|${r}`];
+      if (score !== undefined) return score;
+    }
     const tags = item.tags || {};
-    const base = tags.common === true ? 100 : tags.common === false ? 0 : 50;
-    return base + (tags.jlpt ? tags.jlpt * 5 : 0); // N5 (the easiest) counts most
+    // Below any counted word: its JLPT level (N5 easiest) and Common label.
+    return (tags.jlpt ? tags.jlpt * 10 : 0) + (tags.common === true ? 5 : 0);
   }
 
   // Most common first; terms that tie keep the deck's own order.
-  const byCommonness = (list) =>
+  const byCommonness = (list, score = lessonCommonness) =>
     list
-      .map((item, index) => ({ item, index, score: lessonCommonness(item) }))
+      .map((item, index) => ({ item, index, score: score(item) }))
       .sort((a, b) => b.score - a.score || a.index - b.index)
       .map(({ item }) => item);
 
@@ -8036,6 +8051,15 @@
   mnemonics = loadJson(MNEMONICS_KEY, {}) || {};
   applySettings();
   dailyMinutes = settings.defaultDailyMinutes;
+
+  fetch("data/word-commonness.json")
+    .then((res) => res.json())
+    .then((data) => {
+      wordCommonness = data;
+    })
+    .catch(() => {
+      /* without it terms are ordered by their labels */
+    });
 
   fetch("data/word-forms.json")
     .then((res) => res.json())
