@@ -4200,3 +4200,8 @@ button.edit-row {
 /* grammar patterns in the 用語を追加 results */
 .term-result-grammar { border-left: 4px solid #8a6cf0; padding-left: 8px; }
 .tag-grammar { border-color: #8a6cf0; color: #a98fff; }
+
+/* 編集: a deck of your own is renamed by its title */
+.screen-title.renamable { cursor: pointer; text-align: center; overflow-wrap: anywhere; border-radius: 8px; padding: 2px 8px; }
+.screen-title.renamable::after { content: " \270E"; opacity: 0.55; font-size: 0.85em; }
+.screen-title.renamable:hover { text-decoration: underline; text-underline-offset: 4px; }

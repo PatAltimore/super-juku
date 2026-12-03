@@ -2675,7 +2675,37 @@
     els.deckEditList.scrollTop = 0;
   });
 
+  // The title of one of your own decks is a button that renames it.
+  const renamableDeck = () =>
+    editingDeckId && editingDeckId !== KANJI_DECK_ID ? customDeckById(editingDeckId) : null;
+
+  function markTitleRenamable() {
+    const title = els.deckEditTitle;
+    const renamable = Boolean(renamableDeck());
+    title.classList.toggle("renamable", renamable);
+    if (renamable) {
+      title.setAttribute("role", "button");
+      title.setAttribute("tabindex", "0");
+      title.title = "クリックして名前を変更";
+    } else {
+      ["role", "tabindex", "title"].forEach((name) => title.removeAttribute(name));
+    }
+  }
+
+  function renameEditingDeck() {
+    const deck = renamableDeck();
+    if (deck) renameDeck(deck);
+  }
+
+  els.deckEditTitle.addEventListener("click", renameEditingDeck);
+  els.deckEditTitle.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    renameEditingDeck();
+  });
+
   function renderDeckEdit() {
+    markTitleRenamable();
     els.deckEditNewBtn.hidden = Boolean(editingDeckId);
     if (editingDeckId === KANJI_DECK_ID) {
       renderKanjiEdit();
@@ -3365,6 +3395,34 @@
   function findDeckByName(name) {
     const wanted = name.trim().toLowerCase();
     return wanted ? customDecks.find((d) => d.name.trim().toLowerCase() === wanted) || null : null;
+  }
+
+  // 編集: gives a deck of your own a new name. Its terms and progress are kept
+  // (they go by the deck's id).
+  function renameDeck(deck) {
+    const entered = window.prompt("デッキの新しい名前", deck.name);
+    if (entered === null) return;
+    const name = entered.replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!name || name === deck.name) return;
+    const other = findDeckByName(name);
+    if ((other && other !== deck) || name === "N2漢字") {
+      window.alert(`「${name}」という名前のデッキはすでにあります。`);
+      return;
+    }
+    // Two kinds of name change how a deck behaves; say so first.
+    const gainsKana = KANA_DECK_NAME.test(name.normalize("NFKC")) && !KANA_DECK_NAME.test(deck.name.normalize("NFKC"));
+    if (
+      gainsKana &&
+      !window.confirm(`「${name}」はN5〜N3の単語デッキの名前です。次に開いたとき、N1以上の漢字を含む用語はかな表記になります。変更しますか？`)
+    ) {
+      return;
+    }
+    deck.name = name;
+    deck.updatedAt = new Date().toISOString();
+    saveCustomDecks();
+    renderDeckEdit();
+    els.deckEditStatus.textContent = `デッキ名を「${name}」に変更しました。`;
+    els.deckEditStatus.hidden = false;
   }
 
   // The cards of an upload that the deck does not have yet (by front text).
