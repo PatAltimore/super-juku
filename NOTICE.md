@@ -60,6 +60,16 @@ the Electronic Dictionary Research and Development Group, through
 under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Built by
 `tools/build-word-forms.py`.
 
+## Grammar decks
+
+The patterns, meanings, formations, explanations and example sentences of the
+N3文法 and N2文法 decks (`data/grammar.json`) come from
+[hanabira.org](https://hanabira.org)
+([tristcoil/hanabira.org-japanese-content](https://github.com/tristcoil/hanabira.org-japanese-content)),
+licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+Built by `tools/build-grammar.py`, which drops the romaji. There is no official
+JLPT grammar list, so the levels are the source's estimate.
+
 ## Word commonness
 
 The order of terms in レッスン and 編集 (`data/word-commonness.json`) comes from

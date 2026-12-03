@@ -289,7 +289,8 @@
   // ---------- decks and questions ----------
 
   let n2Deck = null;
-  const customDecks = (loadJson(CUSTOM_DECKS_KEY, []) || []).filter((d) => d && Array.isArray(d.cards));
+  // Grammar decks are flip cards, not typed answers.
+  const customDecks = (loadJson(CUSTOM_DECKS_KEY, []) || []).filter((d) => d && Array.isArray(d.cards) && !d.grammar);
   // Leeches (リーチ), across all decks: { "n2|<num>" or "<deckId>|<front>": { leech, ... } }.
   const leeches = loadJson(LEECHES_KEY, {}) || {};
   // N2 kanji removed in 編集: { num: { removed } }.

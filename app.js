@@ -648,6 +648,8 @@
         front: card.front,
         deckId: deck.id,
         sections: card.sections,
+        grammar: Boolean(card.grammar),
+        grammarRef: card.grammarRef,
         original: card.original,
         removedReading: card.removedReading,
         tags: card.tags || null,
@@ -1802,6 +1804,130 @@
     });
   }
 
+  // ---------- grammar decks (N3文法, N2文法) ----------
+  // Built into the app from data/grammar.json as ordinary decks with a fixed id,
+  // so levels, 復習, リーチ, 編集, reset and sync work as for any deck. Their
+  // cards are not typed: they are flipped and marked right or wrong. Only the
+  // meaning and formation are saved with a card; explanations and examples are
+  // read from the data file.
+  const GRAMMAR_DECKS = [
+    ["grammar-n3", "N3文法", "N3"],
+    ["grammar-n2", "N2文法", "N2"],
+  ];
+  const GRAMMAR_CREATED = "2026-12-03T00:00:00.000Z";
+  const grammarData = new Map(); // deck id -> Map(front -> entry)
+
+  function addGrammarDecks(data) {
+    const deleted = loadJson(DECK_TOMBSTONES_KEY, {});
+    let added = false;
+    GRAMMAR_DECKS.forEach(([id, name, level]) => {
+      const entries = data[level] || [];
+      grammarData.set(id, new Map(entries.map((e) => [e.front, e])));
+      if (!entries.length || deleted[id] || customDecks.some((deck) => deck.id === id)) return;
+      customDecks.push({
+        id,
+        name,
+        grammar: level,
+        columns: ["Meaning", "接続"],
+        cards: entries.map((e) => ({
+          front: e.front,
+          grammar: true,
+          sections: [
+            { label: "Meaning", value: e.meaning },
+            ...(e.formation ? [{ label: "接続", value: e.formation }] : []),
+          ],
+        })),
+        answers: {},
+        srs: {},
+        createdAt: GRAMMAR_CREATED,
+        updatedAt: GRAMMAR_CREATED,
+      });
+      added = true;
+    });
+    if (added) saveCustomDecks();
+  }
+
+  const grammarEntry = (item) => (grammarData.get(item.grammarRef || item.deckId) || new Map()).get(item.front) || null;
+  const isGrammarTerm = (item) => Boolean(item.grammar || item.grammarRef);
+
+  // A grammar pattern as a flashcard: meaning, formation and one example.
+  function grammarFlashCard(item) {
+    const entry = grammarEntry(item);
+    const example = entry && entry.examples[0];
+    return {
+      front: item.front,
+      reading: [],
+      meaning: [...item.sections.map((s) => s.value), example && example.jp, example && example.en].filter(Boolean),
+    };
+  }
+
+  // A grammar lesson quiz, 復習 or リーチ review: flip each card and mark it. A
+  // missed card comes round again; each is graded once, by its first mark.
+  function startGrammarQuiz(items, kind) {
+    if (!items.length) return;
+    const cards = shuffle(items).map((item) => ({ ...grammarFlashCard(item), item }));
+    startFlash(cards, `custom:${items[0].deckId}`);
+    flashSession.grade = { kind, items, seen: 0, right: 0, wrong: 0, done: new Set(), missed: new Map() };
+  }
+
+  function gradeGrammarAnswer(session, card, right) {
+    const grade = session.grade;
+    const reviewing = grade.kind === "review" || grade.kind === "leech";
+    if (!grade.done.has(card.front)) {
+      grade.done.add(card.front);
+      grade.seen++;
+      if (right) grade.right++;
+      else grade.wrong++;
+      if (grade.kind !== "leech") {
+        if (grade.kind === "review") noteLeechAnswer(leechKey(card.item), right, right);
+        gradeItemSrs(card.item, right);
+      }
+    }
+    if (right) {
+      if (reviewing) addReviewPoint();
+      return;
+    }
+    if (reviewing) addReviewMiss(grade.missed, `custom:${card.item.deckId}`, `${card.front}|`);
+    session.cards = session.cards.slice();
+    session.cards.splice(Math.min(session.cards.length, session.index + 1 + REQUEUE_GAP), 0, card);
+  }
+
+  // The end of a grammar quiz goes through the same results (and, in a lesson,
+  // on to the next batch) as a typed one.
+  function finishGrammarQuiz() {
+    const grade = flashSession.grade;
+    flashSession = null;
+    lessonTermState = new Map();
+    savedMainSession = null;
+    lessonSession = {
+      kind: grade.kind,
+      date: dateKey(new Date()),
+      cards: grade.items,
+      seen: grade.seen,
+      right: grade.right,
+      wrong: grade.wrong,
+      missed: grade.missed,
+      missedTerms: new Set(),
+      mistakes: [],
+    };
+    mode = "lesson-type";
+    finishLesson();
+  }
+
+  function leaveGrammarQuiz() {
+    const grade = flashSession.grade;
+    flashSession = null;
+    keepReviewMisses(grade.missed);
+    lessonRun = null;
+    if (grade.kind === "lesson") {
+      renderLessons();
+      showScreen("lessons");
+    } else {
+      renderCustomDecksList();
+      showScreen("customDecks");
+    }
+  }
+
   function buildCustomDeckCards(rows) {
     if (!rows.length) return { columns: [], cards: [], answers: {} };
     if (isLostHeaderPair(rows[0][1], rows[0][2])) rows = [["Front", "Reading", "Meaning"], ...rows];
@@ -2097,7 +2223,7 @@
   }
 
   function customQuestionCount(cards) {
-    return cards.reduce((n, card) => n + card.sections.length, 0);
+    return cards.reduce((n, card) => n + (card.grammar ? 1 : card.sections.length), 0); // grammar: one flip
   }
 
   // Each deck has its own リーチ review, started from the button on its row. The
@@ -2183,7 +2309,14 @@
   // meaning and one for the readings of each.
 
   function deckCardItem(deck, card) {
-    return { deckId: deck.id, front: card.front, kanji: card.front, sections: card.sections };
+    return {
+      deckId: deck.id,
+      front: card.front,
+      kanji: card.front,
+      sections: card.sections,
+      grammar: Boolean(card.grammar),
+      grammarRef: card.grammarRef,
+    };
   }
 
   function noteFieldsFor(item) {
@@ -2807,14 +2940,91 @@
     return found.join(", ");
   }
 
-  function renderTermResults() {
+  // Grammar patterns matching a search, from the built-in grammar data: by the
+  // pattern for a Japanese query (ignoring ～, A, B and punctuation), by the
+  // meaning for an English one.
+  const MAX_GRAMMAR_RESULTS = 8;
+  let grammarResultsList = []; // [{ deckId, level, entry }]
+
+  function grammarMatches(query) {
+    const text = query.trim();
+    if (!text) return [];
+    const japanese = isKanaOrKanji(text);
+    const bare = (s) => s.replace(/[〜～~\sＡＢAB。、，.…?？!！()（）\d]/g, "");
+    const wanted = japanese ? bare(text) : text.toLowerCase();
+    if (wanted.length < (japanese ? 2 : 3)) return [];
+    const word = japanese ? null : new RegExp(`\\b${wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
+    const found = [];
+    GRAMMAR_DECKS.forEach(([deckId, , level]) => {
+      (grammarData.get(deckId) || new Map()).forEach((entry) => {
+        let rank = null;
+        if (japanese) {
+          const front = bare(entry.front);
+          if (front === wanted) rank = 0;
+          else if (front.includes(wanted)) rank = 1;
+          else if (front.length >= 2 && wanted.includes(front)) rank = 2;
+        } else if (word.test(entry.meaning.toLowerCase())) {
+          rank = 3;
+        }
+        if (rank !== null) found.push({ deckId, level, entry, rank });
+      });
+    });
+    return found.sort((a, b) => a.rank - b.rank || a.entry.front.length - b.entry.front.length).slice(0, MAX_GRAMMAR_RESULTS);
+  }
+
+  function grammarResultsHtml(deck) {
+    return grammarResultsList
+      .map(({ level, entry }, index) => {
+        const added = deck.cards.some((c) => c.front === entry.front);
+        return `
+        <div class="term-result term-result-grammar">
+          <span class="term-result-text">
+            <span class="term-result-front">${escapeHtml(entry.front)}</span>
+            <span class="term-result-meaning">${escapeHtml(entry.meaning)}</span>
+            ${entry.formation ? `<span class="term-result-reading">接続：${escapeHtml(entry.formation)}</span>` : ""}
+            <span class="edit-tags"><span class="tag tag-grammar">文法 ${level}</span></span>
+          </span>
+          <button class="secondary-btn term-result-add" type="button" data-grammar="${index}"${added ? " disabled" : ""}>${added ? "追加済み" : "追加"}</button>
+        </div>`;
+      })
+      .join("");
+  }
+
+  // A pattern added to a deck of your own. In an ordinary deck it is typed like
+  // any card, so its meaning is cut down to the short quoted translations; the
+  // formation, explanation and examples stay on its lesson screens.
+  function addGrammarToDeck(deck, found) {
+    const { deckId, entry } = found;
+    if (deck.cards.some((c) => c.front === entry.front)) return;
+    const columns = Array.isArray(deck.columns) ? deck.columns : (deck.columns = deckColumns(deck).slice());
+    let card;
+    if (deck.grammar) {
+      card = {
+        front: entry.front,
+        grammar: true,
+        grammarRef: deckId,
+        sections: [{ label: "Meaning", value: entry.meaning }, ...(entry.formation ? [{ label: "接続", value: entry.formation }] : [])],
+      };
+    } else {
+      let label = columns.find((c) => MEANING_LABEL_PATTERN.test(c));
+      if (!label) columns.push((label = "意味"));
+      const quoted = Array.from(entry.meaning.matchAll(/(?<![A-Za-z])'(.+?)'(?![A-Za-z])/g), (m) => m[1]);
+      card = { front: entry.front, grammarRef: deckId, sections: [{ label, value: quoted.join(", ") || entry.meaning }] };
+    }
+    deck.cards.push(card);
+    deck.updatedAt = new Date().toISOString();
+    saveCustomDecks();
+    renderDeckEdit();
+  }
+
+  function renderTermResults(note = "") {
     const deck = customDeckById(editingDeckId);
     if (!deck) return;
-    if (!termSearchResultsList.length) {
-      termSearchMessage("見つかりませんでした");
+    if (!termSearchResultsList.length && !grammarResultsList.length) {
+      termSearchMessage(note || "見つかりませんでした");
       return;
     }
-    els.termSearchResults.innerHTML = termSearchResultsList
+    const words = termSearchResultsList
       .map((word, index) => {
         const front = wordFront(word);
         const added = deck.cards.some((c) => c.front === front);
@@ -2831,11 +3041,17 @@
         </div>`;
       })
       .join("");
+    els.termSearchResults.innerHTML =
+      grammarResultsHtml(deck) + words + (note ? `<div class="term-search-status">${escapeHtml(note)}</div>` : "");
   }
 
   async function searchTerms(query) {
     const token = ++termSearchToken;
-    termSearchMessage("検索中…");
+    // Grammar is searched here, so it shows at once and without a network.
+    grammarResultsList = grammarMatches(query);
+    termSearchResultsList = [];
+    if (grammarResultsList.length) renderTermResults("検索中…");
+    else termSearchMessage("検索中…");
     try {
       const res = await fetch(TERM_SEARCH_URL, {
         method: "POST",
@@ -2852,7 +3068,7 @@
       renderTermResults();
     } catch (err) {
       if (token !== termSearchToken) return;
-      termSearchMessage("検索できませんでした。ネットワークを確認してください。");
+      renderTermResults("検索できませんでした。ネットワークを確認してください。");
     }
   }
 
@@ -2974,6 +3190,7 @@
 
   function openTermSearch() {
     termSearchResultsList = [];
+    grammarResultsList = [];
     termSearchToken++;
     els.termSearchInput.value = "";
     els.termSearchResults.innerHTML = "";
@@ -2996,6 +3213,12 @@
     const btn = event.target.closest(".term-result-add");
     const deck = customDeckById(editingDeckId);
     if (!btn || !deck || btn.disabled) return;
+    if (btn.dataset.grammar !== undefined) {
+      const found = grammarResultsList[Number(btn.dataset.grammar)];
+      if (found) addGrammarToDeck(deck, found);
+      renderTermResults();
+      return;
+    }
     const word = termSearchResultsList[Number(btn.dataset.index)];
     if (!word) return;
     addWordToDeck(deck, word);
@@ -3511,6 +3734,10 @@
       renderCustomDecksList();
       showScreen("customDecks");
       window.alert("このデッキには現在復習するカードがありません。");
+      return;
+    }
+    if (deck.grammar) {
+      startGrammarQuiz(due.map((card) => deckCardItem(deck, card)), "review");
       return;
     }
     startCustomTypeSession(deck, buildTypedQuestions(due, true), "review");
@@ -4211,6 +4438,7 @@
     customDecks.forEach((deck) => {
       entries.push({
         id: `custom:${deck.id}`,
+        grammar: Boolean(deck.grammar),
         name: deck.name,
         count: deck.cards.filter((card) => card.sections.length).length,
       });
@@ -4226,6 +4454,7 @@
     els.deckPickOptions.hidden = forMode === "lesson";
     els.includeRemovedToggle.checked = settings.marathonIncludeRemoved;
     els.deckPickList.innerHTML = deckPickEntries(forMode !== "lesson" && settings.marathonIncludeRemoved)
+      .filter((entry) => forMode === "lesson" || !entry.grammar) // すべて復習 is typed
       .map((entry) => {
         const usable = entry.count > 0;
         return `
@@ -4716,7 +4945,7 @@
     // The picked terms are studied in random order, not the order listed.
     cards = shuffle(cards);
     units = shuffle(units);
-    const size = cards[0] && cards[0].sections ? VOCAB_BATCH_SIZE : LESSON_BATCH_SIZE;
+    const size = cards[0] && cards[0].sections && !cards[0].grammar ? VOCAB_BATCH_SIZE : LESSON_BATCH_SIZE;
     const batches = [];
     for (let i = 0; i < cards.length; i += size) batches.push({ cards: cards.slice(i, i + size), units: null });
     for (let i = 0; i < units.length; i += LESSON_BATCH_SIZE) {
@@ -4857,6 +5086,12 @@
     }
     const rest = item.sections.filter((s) => kindOfLabel(s.label) !== "reading");
     const parts = (rest.length ? rest : item.sections).map((s) => [displayLabel(s.label, s.value), s.value]);
+    if (isGrammarTerm(item)) {
+      const entry = grammarEntry(item);
+      if (entry && entry.formation && !item.sections.some((s) => s.label === "接続")) parts.push(["接続", entry.formation]);
+      if (entry && entry.explanation) parts.push(["解説", entry.explanation]);
+      return parts;
+    }
     if (parts.length) parts[0] = [...parts[0], cardFormTagsHtml(item)];
     return parts;
   }
@@ -4972,6 +5207,16 @@
     if (tab === "meaning") return `<div class="study-blocks">${studyMeaningParts(item).map(block).join("")}</div>${mnemonicFieldHtml(item, tab)}`;
     if (tab === "readings") return `<div class="study-blocks study-blocks-row">${studyReadingParts(item).map(block).join("")}</div>${mnemonicFieldHtml(item, tab)}`;
     if (item.wordEntry) return exampleSentencesHtml(item.front);
+    if (isGrammarTerm(item)) {
+      const examples = (grammarEntry(item) || {}).examples || [];
+      if (!examples.length) return `<div class="study-status">例文がありません。</div>`;
+      return examples
+        .map(
+          (x) =>
+            `<div class="study-example"><div class="study-example-ja">${escapeHtml(x.jp)}</div><div class="study-example-en">${escapeHtml(x.en)}</div></div>`
+        )
+        .join("");
+    }
     if (!item.sections) return kanjiExamplesHtml(item);
     const cached = exampleCache.get(termText(item));
     if (!cached) return `<div class="study-status">読み込み中…</div>`;
@@ -4994,7 +5239,7 @@
     // readings are pink and its meanings purple.
     setQuestionTone(
       els.screenLessonStudy,
-      item.sections && isWordDeck(customDeckById(item.deckId))
+      item.sections && (item.grammar || isWordDeck(customDeckById(item.deckId)))
         ? "plain"
         : item.sections
         ? study.tab === "readings"
@@ -5044,6 +5289,7 @@
   // list for a kanji, and the sentences of the word that is open), then draws
   // the screen again if the player is still looking at it.
   function loadStudyExamples(item) {
+    if (isGrammarTerm(item)) return; // its examples come with the grammar data
     const query = termText(item);
     const shown = study;
     const refresh = () => {
@@ -5244,6 +5490,10 @@
   });
 
   function beginLesson(cards, kind, units = null) {
+    if (cards.length && cards[0].grammar) {
+      startGrammarQuiz(cards, kind);
+      return;
+    }
     savedMainSession = { queue, totalCount, masteredCount };
     const questions = buildLessonQuestions(cards, kind === "review" || kind === "leech", units);
     lessonSession = {
@@ -5954,6 +6204,12 @@
         const list = types.length ? types : ["other"];
         for (let i = first; i < cards.length; i++) if (!cards[i].types) cards[i].types = list;
       };
+      if (item.grammar) {
+        const entry = srsOf(item);
+        cards.push({ ...grammarFlashCard(item), level: statusOfEntry(entry, Boolean(entry && entry.lastSeen)), leech });
+        typed([]);
+        return;
+      }
       if (item.deckId) {
         const types = cardWordTypes(item);
         const entry = srsOf(item);
@@ -6188,6 +6444,7 @@
       s.wrong++;
       s.misses.push(card);
     }
+    if (s.grade) gradeGrammarAnswer(s, card, right);
     const drag = flashEl("flashDrag");
     drag.style.transition = "transform 0.22s ease-out, opacity 0.22s ease-out";
     drag.style.transform = `translateX(${right ? 130 : -130}%) rotate(${right ? 18 : -18}deg)`;
@@ -6203,6 +6460,7 @@
 
   function finishFlash() {
     const s = flashSession;
+    if (s.grade) return finishGrammarQuiz();
     recordFlashSession(s);
     showScreen("flashResults");
     flashEl("flashResultScore").textContent = `${s.right} / ${s.cards.length}`;
@@ -6274,6 +6532,7 @@
   });
 
   const leaveFlash = () => {
+    if (flashSession && flashSession.grade) return leaveGrammarQuiz();
     recordFlashSession(flashSession);
     flashSession = null;
     renderFlashDecks();
@@ -6797,6 +7056,7 @@
   // `part` limits a kanji to its own questions ("kanji"), its word's ("word")
   // or its noun's ("noun"); "all" asks everything.
   function availableQuestionTypes(item, part = "all") {
+    if (item.grammar) return ["s0"]; // one flip card
     if (item.sections) {
       return item.sections.map((s, i) => (s.value ? `s${i}` : null)).filter(Boolean);
     }
@@ -8051,6 +8311,16 @@
   mnemonics = loadJson(MNEMONICS_KEY, {}) || {};
   applySettings();
   dailyMinutes = settings.defaultDailyMinutes;
+
+  fetch("data/grammar.json")
+    .then((res) => res.json())
+    .then((data) => {
+      addGrammarDecks(data);
+      updateHomeInfo();
+    })
+    .catch(() => {
+      /* the grammar decks need the file */
+    });
 
   fetch("data/word-commonness.json")
     .then((res) => res.json())
