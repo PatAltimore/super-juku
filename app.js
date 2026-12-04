@@ -234,6 +234,8 @@
     typeSubmitBtn: document.getElementById("typeSubmitBtn"),
     typeFeedback: document.getElementById("typeFeedback"),
     typeMnemonic: document.getElementById("typeMnemonic"),
+    typeExamples: document.getElementById("typeExamples"),
+    customTypeExamples: document.getElementById("customTypeExamples"),
     customTypeMnemonic: document.getElementById("customTypeMnemonic"),
     typeFeedbackResult: document.getElementById("typeFeedbackResult"),
     typeOnyomi: document.getElementById("typeOnyomi"),
@@ -4029,6 +4031,7 @@
     els.customTypeFeedback.classList.toggle("quick", correct);
     els.customTypeFeedback.classList.remove("revealed");
     els.customTypeMnemonic.hidden = true;
+    els.customTypeExamples.hidden = true;
     updateCustomTypeFeedbackResult(correct, pendingCustomTypeRawAnswer, fuzzy);
     customTypeInfoRevealed = false;
     els.customTypeSections.innerHTML = sectionsToHtml(
@@ -6952,6 +6955,46 @@
     else (key === "a" ? missed.add : missed.typo).click();
   });
 
+  // X, once a grammar question is answered (before that it is a letter of the
+  // answer), shows the pattern's example sentences; X again hides them. After a
+  // right answer it also holds the screen until Enter.
+  function toggleGrammarExamples(item, box, feedback, infoRevealed) {
+    if (box.hidden) {
+      const examples = (grammarEntry(item) || {}).examples || [];
+      box.innerHTML = examples.length
+        ? examples
+            .map(
+              (x) =>
+                `<div class="study-example"><div class="study-example-ja">${escapeHtml(x.jp)}</div><div class="study-example-en">${escapeHtml(x.en)}</div></div>`
+            )
+            .join("")
+        : `<div class="study-status">例文がありません。</div>`;
+    }
+    box.hidden = !box.hidden;
+    feedback.classList.remove("quick");
+    feedback.classList.toggle("revealed", infoRevealed || !box.hidden);
+    if (!box.hidden) box.scrollIntoView({ block: "nearest" });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat) return;
+    if (event.key.toLowerCase() !== "x") return;
+    if (!els.screenType.hidden && !typeAnswering && queue[0] && isGrammarTerm(queue[0])) {
+      window.clearTimeout(typeAutoAdvanceTimer);
+      typeAutoAdvanceTimer = null;
+      toggleGrammarExamples(queue[0], els.typeExamples, els.typeFeedback, typeInfoRevealed);
+    } else if (!els.screenCustomType.hidden && !customTypeAnswering) {
+      const card = customTypeCards[customTypeIndex];
+      if (!card || !isGrammarTerm(card)) return;
+      window.clearTimeout(customTypeAutoAdvanceTimer);
+      customTypeAutoAdvanceTimer = null;
+      toggleGrammarExamples({ ...card, deckId: customTypeDeck.id }, els.customTypeExamples, els.customTypeFeedback, customTypeInfoRevealed);
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
+
   // The information under the term: everything (`full`), or after a miss just
   // the part that was asked.
   let typeInfoRevealed = false;
@@ -7063,7 +7106,7 @@
     const item = queue[0];
     if (!item) return;
     typeInfoRevealed = !typeInfoRevealed;
-    els.typeFeedback.classList.toggle("revealed", typeInfoRevealed);
+    els.typeFeedback.classList.toggle("revealed", typeInfoRevealed || !els.typeExamples.hidden);
     renderTypeInfo(item, currentQuestionType, typeInfoRevealed);
     refreshTypeMnemonic(); // an open mnemonic follows: both notes once revealed
   }
@@ -7072,7 +7115,7 @@
     const card = customTypeCards[customTypeIndex];
     if (!card) return;
     customTypeInfoRevealed = !customTypeInfoRevealed;
-    els.customTypeFeedback.classList.toggle("revealed", customTypeInfoRevealed);
+    els.customTypeFeedback.classList.toggle("revealed", customTypeInfoRevealed || !els.customTypeExamples.hidden);
     els.customTypeSections.innerHTML = sectionsToHtml(
       sectionsShown({ ...card, deckId: customTypeDeck.id }, customTypeInfoRevealed ? card.sections : [customTypeCurrentSection])
     );
@@ -7429,6 +7472,7 @@
     els.typeFeedback.classList.toggle("quick", correct);
     els.typeFeedback.classList.remove("revealed");
     els.typeMnemonic.hidden = true;
+    els.typeExamples.hidden = true;
     updateTypeFeedbackResult(correct, pendingTypeRawAnswer, fuzzy);
     els.typeLegacyRows.hidden = Boolean(item.sections);
     els.typeSections.hidden = !item.sections;

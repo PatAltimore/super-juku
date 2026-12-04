@@ -4205,3 +4205,6 @@ button.edit-row {
 .screen-title.renamable { cursor: pointer; text-align: center; overflow-wrap: anywhere; border-radius: 8px; padding: 2px 8px; }
 .screen-title.renamable::after { content: " \270E"; opacity: 0.55; font-size: 0.85em; }
 .screen-title.renamable:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* X after a grammar question: the pattern's example sentences */
+.grammar-examples { width: 100%; max-width: 640px; margin: 0 auto; padding: 4px 16px 12px; text-align: left; }
