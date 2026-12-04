@@ -67,7 +67,9 @@ N3文法 and N2文法 decks (`data/grammar.json`) come from
 [hanabira.org](https://hanabira.org)
 ([tristcoil/hanabira.org-japanese-content](https://github.com/tristcoil/hanabira.org-japanese-content)),
 licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
-Built by `tools/build-grammar.py`, which drops the romaji. There is no official
+Built by `tools/build-grammar.py`, which drops the romaji. The short translations
+accepted as typed answers (`data/grammar-answers.json`) were written for this app
+from those meanings. There is no official
 JLPT grammar list, so the levels are the source's estimate.
 
 ## Word commonness

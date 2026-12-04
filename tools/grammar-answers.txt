@@ -1,0 +1,323 @@
+1 in addition; besides; furthermore; on top of that; moreover
+2 while; before; during
+3 tried to; attempted to; was about to
+4 thanks to; because of
+5 half-done; partway through; in the middle of; half
+6 I wonder; maybe
+7 without doing; without
+8 from to; between; from through
+9 instead of; in place of
+10 since; only; just
+11 even though; despite; in spite of
+12 about; around; approximately; to the extent of
+13 at least; the least
+14 precisely; exactly; of all
+15 the act of; nominalizer; thing
+16 you should; should; it is important
+17 make it a rule to; always make sure to; make a point of
+18 supposed to; it has been decided; scheduled to
+19 it is true but; although it is
+20 don't have to; no need to; not necessary
+21 -ness; degree of
+22 even; if only; as long as
+23 have no choice but; no choice but to; only; nothing but
+24 not at all; not in the slightest
+25 without doing; without
+26 because of; due to; thanks to
+27 let me; please let me; allow me to
+28 for that purpose; because of that; in order to
+29 as a result; consequently
+30 and; also; and also
+31 or; either or
+32 only; nothing but
+33 but; however; even though
+34 freshly; just
+35 even if; no matter how
+36 when; just when; after; upon
+37 as soon as; the moment; the instant
+38 every time; whenever
+39 because; it's because; you see
+40 ended up doing; ended up; accidentally
+41 while; while you're at it; on the way
+42 what was it again; I forget; was it
+43 full of; full; filled with
+44 left as is; leave on; keep on
+45 in other words; that is to say; in short
+46 was planning to; meant to; intended to
+47 asked me to; told me to
+48 try doing; why don't you try; give it a try
+49 because; so; since
+50 only after; not until; for the first time after
+51 I want you to; want someone to
+52 even if; even though; although
+53 it would be nice if; I hope; I wish
+54 called; named; that is to say; like
+55 I heard; it means; apparently
+56 when it comes to; speaking of
+57 the reason is; because; you see
+58 that is to say; by that I mean; what I mean is
+59 rather than; more like; instead of
+60 even though; although; but; having said that
+61 as; just as; according to; as is
+62 do in advance; do beforehand; get something done ahead
+63 however; but; even though
+64 was just about to; almost; nearly
+65 by the way; speaking of
+66 if; suppose; assuming
+67 as; in the capacity of
+68 how very; how much
+69 no matter how much; no matter how; even if
+70 it's not impossible; it's not that I can't; can
+71 if not; unless; must; have to
+72 because; the reason is
+73 such as; things like; among others
+74 things like; something like; like
+75 in; at; on; regarding
+76 in place of; on behalf of; instead of
+77 for; considering
+78 even if; no matter; regardless of
+79 about; concerning; regarding
+80 for; to; from the perspective of
+81 due to; depending on; by; because of
+82 according to; based on
+83 toward; against; in contrast to; in response to
+84 compared to; compared with; in comparison with
+85 regarding; concerning; about; with respect to
+86 of; 's; possessive
+87 only; nothing but; always; just
+88 not only but also; not just
+89 should; supposed to; ought to; expected to
+90 if only; I wish
+91 the more the more
+92 not only but also; of course and
+93 I wish I had; I wish; should have
+94 pretend; act like; pretend to
+95 should; ought to; must
+96 about; to the extent; as much as
+97 may; I hope; I wish
+98 not at all; completely not
+99 until; up to; as far as
+100 as is; unchanged; still
+101 as if; just like; as though
+102 try; try doing; try to
+103 like; seems; looks like
+104 rarely; hardly ever; seldom
+105 rarely; hardly; seldom
+106 maybe; perhaps; might
+107 if; in case; if it had been
+108 even if
+109 if; in case; suppose
+110 won't even try to; show no sign of; not trying to
+111 I think I will; I'm thinking of; intend to; plan to
+112 so that; in order to; like; as
+113 so that; in the way; tend to
+114 like; as if; in order to; so that
+115 let's try to; let's make sure to
+116 became able to; started to; now can; came to
+117 tell someone to; tell to; ask to
+118 I heard; it seems; apparently
+119 was; were; has been; have been
+120 is ing; -ing; has been
+121 there's no way; can't be; impossible
+122 that's why; no wonder; it means
+123 it doesn't mean; it's not that; not necessarily
+124 can't; mustn't; can't afford to
+125 despite; considering; even though; for
+126 I heard; they said; apparently
+127 because; that's why; it's just that
+128 finish doing; finish completely; complete
+129 can't finish; unable to finish completely; can't completely
+130 not necessarily; not always
+131 in the middle of; while
+132 never; by no means; not at all
+133 or; either or; A or B
+134 moreover; besides; on top of that; what's more
+135 now then; well; so; now
+136 moreover; besides; furthermore
+137 therefore; consequently; so; thus
+138 in other words; namely; that is to say
+139 then; when; if
+140 speaking of which; by the way; now that you mention it
+141 therefore; so; because of that
+142 that is exactly; but actually; in other words
+143 and then; so; because of that
+144 even so; nevertheless; still; but
+145 even though; despite; but still; and yet
+146 if that's the case; in that case; then
+147 by the way; speaking of which; that aside
+148 but; however
+149 but; however; although; only
+150 however; provided that; but only if
+151 because; since; it's just that; after all
+152 by the way; incidentally
+153 that means; which means; so
+154 that is to say; in other words; the reason is
+155 moreover; besides; in addition; furthermore
+156 although; but; however; then again
+157 in short; in a nutshell; to sum up
+158 due to; regarding; per
+159 at; in; by; with
+160 knowing; since; because
+161 starting with; including; not only but also
+162 starting with; beginning with; including
+163 starting with; including; such as
+164 concerning; regarding; about; over
+165 concerning; regarding; pertaining to; surrounding
+166 based on; drawing from
+167 based on; using; utilizing
+168 without doing; without
+169 unless; without doing can't; can't without
+170 in the end; finally; after
+171 so much that; too much; excessively
+172 while; before; as long as
+173 worth doing; worth; worthwhile
+174 worth the effort; pay off; paid off
+175 in vain; despite efforts; fruitlessly
+176 halfway; in progress; partway; about to
+177 tend to; prone to; apt to
+178 as soon as; no sooner than; the moment
+179 might; could; may well
+180 can't; unable to; hard to
+181 as if; like; as though
+182 whether or not; whether to or not
+183 precisely because; exactly because
+184 judging from; just from; even from
+185 judging from; from the perspective of; considering
+186 just because; just because doesn't mean
+187 from to; between and; over
+188 now that; since; as long as
+189 from the standpoint of; in terms of; from the perspective of
+190 speaking from; in terms of; from the viewpoint of
+191 even though; despite
+192 because; since; due to; from the fact that
+193 to my; what is
+194 supposed to; it has been decided; scheduled to
+195 if only; as long as; provided that
+196 have no choice but to; can't help but; have to
+197 can't help but; can't resist
+198 unlikely; not likely; doesn't seem
+199 as soon as; no sooner than; just when
+200 since; after; ever since
+201 as expected of; no wonder; lives up to
+202 at least; it could be worse
+203 when; upon; just after
+204 as soon as; just when; the moment
+205 full of; covered with; covered in
+206 no way; impossible; can't possibly
+207 while; although
+208 gradually becoming; in the process of
+209 left as is; non-stop; keep on
+210 -ish; like; looks like
+211 can't keep on; can't afford to; unable to continue
+212 unbearable; can't stand; so I can't bear it
+213 not until; only after; unless first
+214 only when; precisely because; only after
+215 extremely; can't help but; so much
+216 can't stand; unbearably; extremely
+217 can't help but; overwhelmingly; extremely
+218 can't afford to only; can't just
+219 isn't it; aren't you; right
+220 must not; cannot; should not
+221 to the point of; even; so far as to
+222 it's natural; naturally; of course
+223 that's what is; that is common sense; naturally
+224 I wish there were a way; can't somehow; isn't there some way
+225 as; according to; just as
+226 such as; like; or something like that
+227 when; just about; in the middle of
+228 far from; not just; let alone; to say nothing of
+229 not the time for; far from; can't possibly
+230 if; suppose; assuming
+231 even if; even though; despite; although
+232 together with; along with; as well as
+233 not necessarily; not always
+234 it's not impossible; it's not that I can't; can
+235 it's not impossible; not that I can't
+236 can't help but; can't refrain from
+237 while; as
+238 at the time of; on; upon; when
+239 in; at; on; regarding
+240 regardless of; irrespective of; whether or not
+241 when it comes to; in terms of
+242 as; in accordance with; with
+243 from the perspective of; if I were; for
+244 either way; in any case; whether or; be it
+245 whenever; each time; whether or
+246 as; along with; while
+247 along with; as a result of; as
+248 nothing but; none other than; nothing other than
+249 despite; in spite of; even though
+250 by; through; due to
+251 over; throughout; across
+252 before; prior to; preceding
+253 contrary to; against; in spite of
+254 based on; according to; depending on
+255 toward; against; in contrast to; in response to
+256 in response to; living up to; meeting
+257 in accordance with; depending on; in response to
+258 it's obvious; it must be; no doubt; definitely
+259 along; in accordance with; following
+260 merely; only; just; nothing more than
+261 concerning; in connection with; regarding; related to
+262 only; limited to; exclusive to
+263 at the time of; upon; when
+264 must; have to; need to
+265 not only but also; as well as
+266 it's understandable; no wonder; it's only natural
+267 on the basis of; in terms of; from the standpoint of; on paper
+268 under
+269 not only but also
+270 just; only; always; keep on
+271 simply because; just because; due to; on account of
+272 it's not necessarily true that; just because doesn't mean
+273 as for; setting aside; aside from
+274 might be okay but; let alone; still acceptable but
+275 not to mention; of course; let alone
+276 leaving aside; excluding; without
+277 should not; ought not to; shouldn't
+278 probably not; I will not; won't
+279 until; to; going so far as to
+280 as is; unchanged; as
+281 without worrying about; without hesitating; regardless of
+282 definitely not; no way; no chance
+283 there's something about; really
+284 it's normal that; should; ought to
+285 because; since; due to
+286 should not; must not
+287 if only; if it were possible; if I could
+288 although; but; even though
+289 both and; not only but also
+290 as good as; virtually; practically
+291 things like; and so on; and
+292 there's no way to; impossible to; can't
+293 have no choice but; no other choice
+294 there's no way; impossible; can't be
+295 it means; no wonder; that's why
+296 not necessarily; it doesn't mean
+297 can't; must not; can't afford to
+298 taking the opportunity of; triggered by; as a result of
+299 as; in the capacity of; taking as
+300 centered on; focusing on; around
+301 regardless of; irrespective of
+302 with; filled with; with feeling
+303 through; throughout; during
+304 relying on; depending on
+305 while; on the other hand; meanwhile
+306 more and more; keeps on; steadily
+307 after; upon; on the basis of
+308 in addition to; besides; not only but also; on top of
+309 now that; since; once
+310 since; as long as; now that
+311 since; ever since; after
+312 completely; thoroughly; to the end
+313 on the other hand; while; on the one hand
+314 aimed at; intended for; for
+315 there is a risk; there is a fear; may; might
+316 when; in case of; on the occasion of
+317 after; as a result of; at the end of
+318 as soon as; depending on
+319 depending on; based on
+320 it depends on; as soon as
+321 slightly; a bit; a touch of; tending to
+322 as long as; while; to the extent that
+323 when; while; on the occasion of
