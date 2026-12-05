@@ -3728,6 +3728,13 @@
       els.customCompleteStat.textContent = `${shown}枚を復習しました`;
     }
     els.customStudyAgainBtn.textContent = mode === "quiz" ? "次のラウンド" : "もう一度学習";
+    if (mode === "review" && deck.grammar) {
+      const left = getDueCustomCards(deck).filter((c) => c.sections.length).length;
+      if (left) {
+        els.customCompleteStat.textContent += ` · 残り${left}枚`;
+        els.customStudyAgainBtn.textContent = `次の${Math.min(left, GRAMMAR_REVIEW_SIZE)}枚`;
+      }
+    }
     els.customHomeBtn.hidden = mode !== "review";
     if (mode === "review") keepReviewMisses(customReviewMisses);
     showScreen("customComplete");
@@ -3776,6 +3783,8 @@
 
   // Typed-answer review of just this deck's due cards (cards with no answer
   // data can't be typed against, so they're skipped).
+  const GRAMMAR_REVIEW_SIZE = 10;
+
   function startCustomDeckReview(deck) {
     const due = getDueCustomCards(deck).filter((c) => c.sections.length);
     if (!due.length) {
@@ -3784,7 +3793,9 @@
       window.alert("このデッキには現在復習するカードがありません。");
       return;
     }
-    startCustomTypeSession(deck, buildTypedQuestions(due, true), "review");
+    // A 文法 deck is reviewed a bunch at a time; the end screen offers the next.
+    const cards = deck.grammar ? shuffle(due).slice(0, GRAMMAR_REVIEW_SIZE) : due;
+    startCustomTypeSession(deck, buildTypedQuestions(cards, true), "review");
   }
 
   function renderCustomStudy() {
