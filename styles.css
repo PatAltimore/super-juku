@@ -4208,3 +4208,27 @@ button.edit-row {
 
 /* X after a grammar question: the pattern's example sentences */
 .grammar-examples { width: 100%; max-width: 640px; margin: 0 auto; padding: 4px 16px 12px; text-align: left; }
+
+/* ---------- deck categories: a dropdown per kind of deck ---------- */
+.deck-group { flex-shrink: 0; }
+.deck-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.deck-group-head::-webkit-details-marker { display: none; }
+.deck-group-head::before { content: "\25B8"; width: 1em; color: var(--text-dim); }
+.deck-group[open] > .deck-group-head::before { content: "\25BE"; }
+.deck-group-name { font-size: 1.15rem; font-weight: 700; }
+.deck-group-count { font-size: 0.85rem; color: var(--text-dim); }
+.deck-group-due { margin-left: auto; font-size: 0.85rem; color: var(--text-dim); }
+.deck-group-due.has-due { color: var(--text); font-weight: 700; }
+.deck-group-body { display: flex; flex-direction: column; gap: 12px; padding: 12px 0 4px 12px; }

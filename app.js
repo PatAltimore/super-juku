@@ -509,7 +509,7 @@
     els.rank.title = rank.maxed ? "最高ランクです" : `次のレベルまであと${rank.toNext}回の復習`;
     els.streak.title = streak.doneToday ? "連続で学習した日数" : "今日はまだ学習していません。続けるには今日学習しましょう。";
     // Questions waiting across the decks (the リーチ deck has its own count).
-    let due = unitQuestionCount(getReviewUnits(visibleKanji()));
+    let due = KANJI_DECKS.reduce((n, { id }) => n + unitQuestionCount(getReviewUnits(visibleKanji(id))), 0);
     customDecks.forEach((deck) => {
       due += customQuestionCount(getDueCustomCards(deck));
     });
@@ -523,10 +523,21 @@
   // deck's cards are turned into items that carry their own `sections`.
 
   const KANJI_DECK_ID = "n2-kanji";
+  const N1_DECK_ID = "n1-kanji";
+  // The built-in kanji decks. Their progress shares one store, kept apart by
+  // `num`: an N1 kanji's is offset by N1_BASE. `key` marks a deck's leeches.
+  const KANJI_DECKS = [
+    { id: KANJI_DECK_ID, name: "N2漢字", key: "n2" },
+    { id: N1_DECK_ID, name: "N1漢字", key: "n1" },
+  ];
+  const N1_BASE = 1000000;
+  const builtinDeck = (id) => KANJI_DECKS.find((deck) => deck.id === id) || null;
+  const isBuiltinDeck = (id) => Boolean(builtinDeck(id));
+  const deckOfKanji = (num) => builtinDeck(num >= N1_BASE ? N1_DECK_ID : KANJI_DECK_ID);
   const CUSTOM_ITEM_BASE = 2000000000;
   const DECK_STATES_KEY = "kanjiFlashN2.deckStates.v1";
   const KANJI_REMOVALS_KEY = "kanjiFlashN2.kanjiRemovals.v1";
-  // N2 kanji removed from the built-in deck in the editor: { num: { at, removed } }.
+  // Kanji removed from a built-in deck in the editor: { num: { at, removed } }.
   let kanjiRemovals = {};
 
   function saveKanjiRemovals() {
@@ -542,7 +553,7 @@
   // { num: { at, removed } }. A removed noun is taken off its kanji
   // (kept as `removedNoun`) so every mode skips it, and put back on restore.
   const DECK_RESETS_KEY = "kanjiFlashN2.deckResets.v1";
-  // When the N2 deck's progress was last reset: { n2: ms }. Synced, so other
+  // When a built-in deck's progress was last reset: { n2: ms, n1: ms }. Synced, so other
   // devices drop their older progress too (custom decks keep `resetAt`).
   let deckResets = {};
   const NOUN_REMOVALS_KEY = "kanjiFlashN2.nounRemovals.v1";
@@ -554,7 +565,7 @@
   }
 
   function applyNounRemovals() {
-    n2Kanji.forEach((item) => {
+    everyKanji().forEach((item) => {
       const gone = Boolean(nounRemovals[item.num] && nounRemovals[item.num].removed);
       if (gone && item.noun) {
         item.removedNoun = Object.fromEntries(NOUN_FIELDS.map((f) => [f, item[f]]));
@@ -587,7 +598,7 @@
   }
 
   function leechKey(item) {
-    return item.deckId ? `${item.deckId}|${item.front}` : `n2|${item.num}`;
+    return item.deckId ? `${item.deckId}|${item.front}` : `${deckOfKanji(item.num).key}|${item.num}`;
   }
 
   // `inReview`: the answer came in a normal review (復習 or すべて復習), the
@@ -616,9 +627,10 @@
   }
 
   // The current leeches that still exist in their decks, as lesson items.
-  // One deck's leeches: the N2 deck's or a custom deck's.
+  // One deck's leeches: a built-in deck's or a custom deck's.
   function getLeechItems(deckId) {
-    const wanted = deckId === KANJI_DECK_ID ? "n2" : deckId;
+    const builtin = builtinDeck(deckId);
+    const wanted = builtin ? builtin.key : deckId;
     const items = [];
     const customItems = new Map();
     Object.keys(leeches).forEach((key) => {
@@ -628,8 +640,8 @@
       if (owner !== wanted) return;
       const id = key.slice(sep + 1);
       let item;
-      if (owner === "n2") {
-        item = visibleKanji().find((k) => String(k.num) === id);
+      if (builtin) {
+        item = visibleKanji(deckId).find((k) => String(k.num) === id);
       } else {
         const deck = customDeckById(owner);
         if (deck && !customItems.has(owner)) customItems.set(owner, buildCustomItems(deck));
@@ -651,8 +663,11 @@
   }
 
   const isKanjiRemoved = (num) => Boolean(kanjiRemovals[num] && kanjiRemovals[num].removed);
-  const visibleKanji = () => n2Kanji.filter((k) => !isKanjiRemoved(k.num));
   let n2Kanji = [];
+  let n1Kanji = [];
+  const kanjiList = (deckId) => (deckId === N1_DECK_ID ? n1Kanji : n2Kanji);
+  const everyKanji = () => n2Kanji.concat(n1Kanji);
+  const visibleKanji = (deckId = KANJI_DECK_ID) => kanjiList(deckId).filter((k) => !isKanjiRemoved(k.num));
   let activeDeckId = KANJI_DECK_ID;
 
   function hashString(text) {
@@ -687,7 +702,7 @@
   }
 
   function deckItems(deckId) {
-    if (deckId === KANJI_DECK_ID) return visibleKanji();
+    if (isBuiltinDeck(deckId)) return visibleKanji(deckId);
     const deck = customDeckById(deckId.replace(/^custom:/, ""));
     return deck ? buildCustomItems(deck) : [];
   }
@@ -697,12 +712,12 @@
   }
 
   function deckName(deckId) {
-    if (deckId === KANJI_DECK_ID) return "N2漢字";
+    if (isBuiltinDeck(deckId)) return builtinDeck(deckId).name;
     const deck = customDeckById(deckId.replace(/^custom:/, ""));
     return deck ? deck.name : "N2漢字";
   }
 
-  const isKanjiDeck = () => activeDeckId === KANJI_DECK_ID;
+  const isKanjiDeck = () => isBuiltinDeck(activeDeckId);
   const deckNoun = () => (isKanjiDeck() ? "漢字" : "カード");
   const deckUnit = () => (isKanjiDeck() ? "字" : "枚");
 
@@ -1746,18 +1761,19 @@
   // not studied and its leech status is cleared; the terms already deleted stay
   // deleted, and memos, added answers and the daily history are kept.
   function resetDeckProgress(deckId) {
-    if (deckId === KANJI_DECK_ID) {
-      const isN2Key = (key) => /^[wn]?\d+$/.test(key);
-      Object.keys(stats.perCard).filter(isN2Key).forEach((key) => delete stats.perCard[key]);
+    const builtin = builtinDeck(deckId);
+    if (builtin) {
+      const ofDeck = (key) => /^[wn]?\d+$/.test(key) && deckOfKanji(Number(key.replace(/^[wn]/, ""))) === builtin;
+      Object.keys(stats.perCard).filter(ofDeck).forEach((key) => delete stats.perCard[key]);
       saveStats();
       // Everyone's counters for these terms, so they are not summed back in.
       Object.values(syncCounts.devices).forEach((device) => {
-        Object.keys(device.perCard || {}).filter(isN2Key).forEach((key) => delete device.perCard[key]);
+        Object.keys(device.perCard || {}).filter(ofDeck).forEach((key) => delete device.perCard[key]);
       });
       ownCounts();
       saveSyncCounts();
-      Object.keys(leeches).filter((key) => key.startsWith("n2|")).forEach((key) => delete leeches[key]);
-      deckResets = { ...deckResets, n2: Date.now() };
+      Object.keys(leeches).filter((key) => key.startsWith(`${builtin.key}|`)).forEach((key) => delete leeches[key]);
+      deckResets = { ...deckResets, [builtin.key]: Date.now() };
       saveJson(DECK_RESETS_KEY, deckResets);
     } else {
       const deck = customDeckById(deckId);
@@ -2258,23 +2274,71 @@
       </div>`;
   }
 
+  // ---------- deck categories ----------
+  // The レッスン, すべて復習 and 復習 deck lists keep their decks in dropdowns by
+  // kind, which goes by the deck's name (a 文法 deck says so itself). Which ones
+  // are left open is remembered for each list.
+  const DECK_CATEGORIES = ["漢字", "単語", "文法", "カスタム"];
+  const OPEN_GROUPS_KEY = "kanjiFlashN2.openDeckGroups.v1";
+
+  function deckCategory(id) {
+    if (isBuiltinDeck(id)) return "漢字";
+    const deck = customDeckById(id);
+    if (!deck) return "カスタム";
+    if (deck.grammar || deck.name.includes("文法")) return "文法";
+    if (deck.name.includes("単語")) return "単語";
+    return /漢字|kanji/i.test(deck.name) ? "漢字" : "カスタム";
+  }
+
+  // `rows`: [{ id, html, due?, current? }]. A list never opened or closed by
+  // hand shows only the category of the deck in use, if it has one.
+  function deckGroupsHtml(list, rows) {
+    const saved = loadJson(OPEN_GROUPS_KEY, {}) || {};
+    return DECK_CATEGORIES.map((category) => {
+      const inside = rows.filter((row) => deckCategory(row.id) === category);
+      if (!inside.length) return "";
+      const key = `${list}:${category}`;
+      const open = key in saved ? saved[key] : inside.some((row) => row.current);
+      const due = list === "review" ? inside.reduce((n, row) => n + row.due, 0) : null;
+      return `
+      <details class="deck-group" data-group="${key}"${open ? " open" : ""}>
+        <summary class="deck-group-head">
+          <span class="deck-group-name">${category}</span>
+          <span class="deck-group-count">${inside.length}デッキ</span>
+          ${due === null ? "" : `<span class="deck-group-due${due ? " has-due" : ""}">復習待ち ${due}</span>`}
+        </summary>
+        <div class="deck-group-body">${inside.map((row) => row.html).join("")}</div>
+      </details>`;
+    }).join("");
+  }
+
+  function rememberDeckGroup(event) {
+    const head = event.target.closest(".deck-group-head");
+    if (!head) return;
+    const group = head.parentElement;
+    const saved = loadJson(OPEN_GROUPS_KEY, {}) || {};
+    saved[group.dataset.group] = !group.open; // the click is about to flip it
+    try {
+      localStorage.setItem(OPEN_GROUPS_KEY, JSON.stringify(saved));
+    } catch (err) {
+      /* storage full or blocked: the choice just isn't remembered */
+    }
+  }
+
   function renderCustomDecksList() {
     els.customDecksEmpty.hidden = customDecks.length > 0;
-    const n2Row = deckReviewRow(
-      KANJI_DECK_ID,
-      "N2漢字",
-      `${visibleKanji().length}枚`,
-      visibleKanji(),
-      unitQuestionCount(getReviewUnits(visibleKanji()))
-    );
-    els.customDecksList.innerHTML =
-      n2Row +
-      customDecks
-        .map((deck) =>
-          deckReviewRow(deck.id, deck.name, `${deck.cards.length}枚`, deckItems(deck.id), customQuestionCount(getDueCustomCards(deck)))
-        )
-        .join("");
+    const row = (id, name, count, items, due) => ({ id, due, html: deckReviewRow(id, name, `${count}枚`, items, due) });
+    els.customDecksList.innerHTML = deckGroupsHtml("review", [
+      ...KANJI_DECKS.map(({ id, name }) =>
+        row(id, name, visibleKanji(id).length, visibleKanji(id), unitQuestionCount(getReviewUnits(visibleKanji(id))))
+      ),
+      ...customDecks.map((deck) =>
+        row(deck.id, deck.name, deck.cards.length, deckItems(deck.id), customQuestionCount(getDueCustomCards(deck)))
+      ),
+    ]);
   }
+
+  els.customDecksList.addEventListener("click", rememberDeckGroup);
 
   els.customDecksList.addEventListener("click", (event) => {
     const actionBtn = event.target.closest("[data-action]");
@@ -2282,13 +2346,13 @@
     const row = actionBtn.closest(".custom-deck-row");
     const deckId = row && row.dataset.deckId;
     if (actionBtn.dataset.action === "leech") {
-      if (deckId === KANJI_DECK_ID) activateDeck(KANJI_DECK_ID);
+      if (isBuiltinDeck(deckId)) activateDeck(deckId);
       const items = getLeechItems(deckId);
       if (items.length) beginLesson(items, "leech");
       return;
     }
-    if (deckId === KANJI_DECK_ID) {
-      activateDeck(KANJI_DECK_ID);
+    if (isBuiltinDeck(deckId)) {
+      activateDeck(deckId);
       const units = getReviewUnits();
       if (units.length) startReview(units);
       return;
@@ -2625,7 +2689,7 @@
   // are at that level.
   function updateLegendCounts() {
     // Another deck or view starts unfiltered.
-    const shownDeck = `${editingDeckId}|${editingDeckId === KANJI_DECK_ID ? kanjiEditView : ""}`;
+    const shownDeck = `${editingDeckId}|${isBuiltinDeck(editingDeckId) ? kanjiEditView : ""}`;
     if (editFilter.deck !== shownDeck) {
       editFilter.deck = shownDeck;
       editFilter.statuses.clear();
@@ -2658,7 +2722,7 @@
 
   function renderKanjiEdit() {
     const view = kanjiEditView;
-    const removedCount = n2Kanji.length - visibleKanji().length;
+    const removedCount = kanjiList(editingDeckId).length - visibleKanji(editingDeckId).length;
     els.deckEditLegend.hidden = false;
     els.deckEditToolbar.hidden = view === "word";
     els.deckEditToolbar.querySelectorAll("[data-action]").forEach((btn) => {
@@ -2666,7 +2730,7 @@
         btn.dataset.action !== (view === "noun" ? "restore-nouns" : "restore-kanji") &&
         !(view === "kanji" && btn.dataset.action === "reset-progress");
     });
-    const removedNouns = n2Kanji.filter((k) => k.removedNoun).length;
+    const removedNouns = kanjiList(editingDeckId).filter((k) => k.removedNoun).length;
     els.deckEditViewSeg.hidden = false;
     els.deckEditViewSeg.querySelectorAll("button").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.view === view);
@@ -2675,10 +2739,10 @@
     if (view !== "noun" || removedNouns === 0) els.deckEditRestoreNounsBtn.hidden = true;
     if (view === "noun" && removedNouns === 0) els.deckEditToolbar.hidden = true;
     els.deckEditRestoreNounsBtn.textContent = `削除した名詞を戻す（${removedNouns}）`;
-    const terms = byCommonness(visibleKanji().filter((item) => view === "kanji" || item[view]));
+    const terms = byCommonness(visibleKanji(editingDeckId).filter((item) => view === "kanji" || item[view]));
     els.deckEditRestoreBtn.disabled = removedCount === 0;
     els.deckEditRestoreBtn.textContent = removedCount ? `削除した漢字を戻す（${removedCount}）` : "削除した漢字はありません";
-    els.deckEditTitle.textContent = "N2漢字";
+    els.deckEditTitle.textContent = builtinDeck(editingDeckId).name;
     els.deckEditList.innerHTML = terms.map(kanjiEditRow).join("");
     updateLegendCounts();
   }
@@ -2694,7 +2758,7 @@
 
   // The title of one of your own decks is a button that renames it.
   const renamableDeck = () =>
-    editingDeckId && editingDeckId !== KANJI_DECK_ID ? customDeckById(editingDeckId) : null;
+    editingDeckId && !isBuiltinDeck(editingDeckId) ? customDeckById(editingDeckId) : null;
 
   function markTitleRenamable() {
     const title = els.deckEditTitle;
@@ -2724,7 +2788,7 @@
   function renderDeckEdit() {
     markTitleRenamable();
     els.deckEditNewBtn.hidden = Boolean(editingDeckId);
-    if (editingDeckId === KANJI_DECK_ID) {
+    if (isBuiltinDeck(editingDeckId)) {
       renderKanjiEdit();
       return;
     }
@@ -2743,11 +2807,13 @@
     if (!deck) {
       els.deckEditTitle.textContent = "デッキを編集";
       els.deckEditList.innerHTML =
-        `
-        <button class="edit-row edit-deck-row" type="button" data-edit-deck="${KANJI_DECK_ID}" style="--deck-color: ${deckEdgeColor(visibleKanji())}">
-          <span class="edit-front">N2漢字</span>
-          <span class="edit-sub">${visibleKanji().length}枚</span>
-        </button>` +
+        KANJI_DECKS.map(
+          ({ id, name }) => `
+        <button class="edit-row edit-deck-row" type="button" data-edit-deck="${id}" style="--deck-color: ${deckEdgeColor(visibleKanji(id))}">
+          <span class="edit-front">${name}</span>
+          <span class="edit-sub">${visibleKanji(id).length}枚</span>
+        </button>`
+        ).join("") +
         customDecks
           .map(
             (d) => `
@@ -2840,8 +2906,8 @@
     const answers = event.target.closest("[data-action='edit-answers']");
     if (answers) {
       const row = answers.closest(".edit-row");
-      if (editingDeckId === KANJI_DECK_ID) {
-        const item = n2Kanji.find((k) => k.num === Number(row.dataset.num));
+      if (isBuiltinDeck(editingDeckId)) {
+        const item = everyKanji().find((k) => k.num === Number(row.dataset.num));
         if (item) openAnswersModal(viewTerm(item), viewAnswerSlots(item));
       } else {
         const deck = editingDeckId && customDeckById(editingDeckId);
@@ -2853,8 +2919,8 @@
     const note = event.target.closest("[data-action='edit-note']");
     if (note) {
       const row = note.closest(".edit-row");
-      if (editingDeckId === KANJI_DECK_ID) {
-        const item = n2Kanji.find((k) => k.num === Number(row.dataset.num));
+      if (isBuiltinDeck(editingDeckId)) {
+        const item = everyKanji().find((k) => k.num === Number(row.dataset.num));
         if (item) openNoteModal(viewTerm(item), viewNoteFields(item));
       } else {
         const deck = editingDeckId && customDeckById(editingDeckId);
@@ -2874,9 +2940,9 @@
       return;
     }
     const del = event.target.closest("[data-action='delete-card']");
-    if (del && editingDeckId === KANJI_DECK_ID) {
+    if (del && isBuiltinDeck(editingDeckId)) {
       const num = Number(del.closest(".edit-row").dataset.num);
-      const item = n2Kanji.find((k) => k.num === num);
+      const item = everyKanji().find((k) => k.num === num);
       if (!item) return;
       const noun = kanjiEditView === "noun";
       const term = viewTerm(item);
@@ -3280,7 +3346,7 @@
   els.deckEditToolbar.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-action]");
     if (btn && btn.dataset.action === "reset-progress" && editingDeckId) {
-      const name = editingDeckId === KANJI_DECK_ID ? "N2漢字" : (customDeckById(editingDeckId) || {}).name;
+      const name = isBuiltinDeck(editingDeckId) ? builtinDeck(editingDeckId).name : (customDeckById(editingDeckId) || {}).name;
       const question =
         `「${name}」のレッスンと復習の進捗をすべてリセットしますか？\n\nすべての用語が未学習に戻り、リーチも消えます。` +
         `削除した用語は削除されたままで、メモと追加した答えは残ります。元に戻せません。`;
@@ -3291,16 +3357,16 @@
       els.deckEditStatus.hidden = false;
       return;
     }
-    if (btn && btn.dataset.action === "restore-nouns" && editingDeckId === KANJI_DECK_ID) {
+    if (btn && btn.dataset.action === "restore-nouns" && isBuiltinDeck(editingDeckId)) {
       Object.keys(nounRemovals).forEach((num) => {
-        if (nounRemovals[num].removed) setNounRemoved(num, false);
+        if (nounRemovals[num].removed && deckOfKanji(Number(num)).id === editingDeckId) setNounRemoved(num, false);
       });
       renderDeckEdit();
       return;
     }
-    if (btn && btn.dataset.action === "restore-kanji" && editingDeckId === KANJI_DECK_ID) {
+    if (btn && btn.dataset.action === "restore-kanji" && isBuiltinDeck(editingDeckId)) {
       Object.keys(kanjiRemovals).forEach((num) => {
-        if (kanjiRemovals[num].removed) setKanjiRemoved(num, false);
+        if (kanjiRemovals[num].removed && deckOfKanji(Number(num)).id === editingDeckId) setKanjiRemoved(num, false);
       });
       hideEditUndo();
       renderDeckEdit();
@@ -3422,7 +3488,7 @@
     const name = entered.replace(/\s+/g, " ").trim().slice(0, 60);
     if (!name || name === deck.name) return;
     const other = findDeckByName(name);
-    if ((other && other !== deck) || name === "N2漢字") {
+    if ((other && other !== deck) || KANJI_DECKS.some((builtin) => builtin.name === name)) {
       window.alert(`「${name}」という名前のデッキはすでにあります。`);
       return;
     }
@@ -3730,7 +3796,7 @@
       return;
     }
     const [part, label] = REVIEW_CARD_OF_TYPE[type] || [];
-    if (part) addReviewMiss(misses, KANJI_DECK_ID, `${item[part]}|${label}`);
+    if (part) addReviewMiss(misses, deckOfKanji(item.num).id, `${item[part]}|${label}`);
   }
 
   // Saves the misses to the history (once).
@@ -4510,7 +4576,11 @@
   let deckPickFor = "lesson"; // "lesson" | "marathon"
 
   function deckPickEntries(includeRemoved = false) {
-    const entries = [{ id: KANJI_DECK_ID, name: "N2漢字", count: includeRemoved ? n2Kanji.length : visibleKanji().length }];
+    const entries = KANJI_DECKS.map(({ id, name }) => ({
+      id,
+      name,
+      count: includeRemoved ? kanjiList(id).length : visibleKanji(id).length,
+    }));
     customDecks.forEach((deck) => {
       entries.push({
         id: `custom:${deck.id}`,
@@ -4528,16 +4598,17 @@
     // すべて復習 can include the N2 kanji removed in 編集.
     els.deckPickOptions.hidden = forMode === "lesson";
     els.includeRemovedToggle.checked = settings.marathonIncludeRemoved;
-    els.deckPickList.innerHTML = deckPickEntries(forMode !== "lesson" && settings.marathonIncludeRemoved)
+    const rows = deckPickEntries(forMode !== "lesson" && settings.marathonIncludeRemoved)
       .map((entry) => {
         const usable = entry.count > 0;
-        return `
+        const html = `
       <button class="deck-pick-item${entry.id === current ? " selected" : ""}" type="button" data-deck="${escapeHtml(entry.id)}" style="--deck-color: ${deckEdgeColor(deckItems(entry.id))}"${usable ? "" : " disabled"}>
         <span class="deck-pick-name">${escapeHtml(entry.name)}</span>
         <span class="deck-pick-meta">${usable ? `${entry.count}枚` : "出題できるカードがありません"}</span>
       </button>`;
-      })
-      .join("");
+        return { id: entry.id.replace(/^custom:/, ""), current: entry.id === current, html };
+      });
+    els.deckPickList.innerHTML = deckGroupsHtml(forMode, rows);
     els.deckPickList.style.setProperty("--mode-color", forMode === "lesson" ? "#ff5a5a" : "#4d8dff");
     showScreen("deckPick");
   }
@@ -4557,7 +4628,7 @@
   // すべて復習: every question of every term in the deck, shuffled, each asked
   // once; a report card of the mistakes follows.
   function startAllReview() {
-    const pool = isKanjiDeck() && settings.marathonIncludeRemoved ? n2Kanji : allKanji;
+    const pool = isKanjiDeck() && settings.marathonIncludeRemoved ? kanjiList(activeDeckId) : allKanji;
     if (pool.length) beginLesson(shuffle(pool), "all");
   }
 
@@ -4566,6 +4637,8 @@
     saveSettings();
     openDeckPicker(deckPickFor); // refresh the counts
   });
+
+  els.deckPickList.addEventListener("click", rememberDeckGroup);
 
   els.deckPickList.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-deck]");
@@ -4613,7 +4686,7 @@
 
   // Calendar marks are per deck; the built-in deck keeps the plain date key.
   function completedKey(date) {
-    return isKanjiDeck() ? date : `${date}|${activeDeckId}`;
+    return activeDeckId === KANJI_DECK_ID ? date : `${date}|${activeDeckId}`;
   }
 
   // Today's lesson is the terms the player has selected on the chart.
@@ -4729,7 +4802,7 @@
   // kanji's current one.
   function migrateWordSchedules() {
     let changed = false;
-    n2Kanji.forEach((item) => {
+    n2Kanji.forEach((item) => { // only N2 had progress before words did
       const entry = stats.perCard[String(item.num)];
       // A word added later (wordAdded) starts unstudied, to be taken in レッスン.
       if (!item.word || item.wordAdded || !entry || !entry.lastSeen || stats.perCard[`w${item.num}`]) return;
@@ -5492,14 +5565,14 @@
   els.studyContinueBtn.addEventListener("click", studyAdvance);
 
   // 削除: take this noun out of the lesson and every other mode (it can be
-  // brought back from 編集 > N2漢字).
+  // brought back from 編集 > its deck).
   els.studyDeleteBtn.addEventListener("click", () => {
     if (!study) return;
     const entry = study.entries[study.index];
     if (!entry || entry.kind !== "noun") return;
     const noun = entry.view.kanji;
     if (!window.confirm(`名詞「${noun}」を削除しますか？
-レッスン・復習などに出なくなります。（編集 > N2漢字から戻せます）`)) return;
+レッスン・復習などに出なくなります。（編集 > ${deckOfKanji(entry.view.parent.num).name}から戻せます）`)) return;
     setNounRemoved(entry.view.parent.num, true);
     study.entries.splice(study.index, 1);
     if (!study.entries.length) {
@@ -6009,7 +6082,7 @@
   ];
 
   function progressChartsHtml() {
-    const decks = [{ id: KANJI_DECK_ID, name: "N2漢字" }].concat(
+    const decks = KANJI_DECKS.map(({ id, name }) => ({ id, name })).concat(
       customDecks.map((deck) => ({ id: `custom:${deck.id}`, name: deck.name }))
     );
     return decks
@@ -6084,7 +6157,7 @@
       if (srsTier(stats.perCard[key]) === "known") known++;
       else learning++;
     });
-    const totalKanji = visibleKanji().length || n2Kanji.length || 367;
+    const totalKanji = KANJI_DECKS.reduce((n, { id }) => n + visibleKanji(id).length, 0);
     const newCount = Math.max(totalKanji - cardsAttempted, 0);
     const dueCount = getReviewUnits().length;
 
@@ -6266,7 +6339,7 @@
   // question and only that answer on the back.
   function flashCards(deckId) {
     const cards = [];
-    const customDeck = deckId === KANJI_DECK_ID ? null : customDeckById(deckId.replace(/^custom:/, ""));
+    const customDeck = isBuiltinDeck(deckId) ? null : customDeckById(deckId.replace(/^custom:/, ""));
     const plain = Boolean(customDeck && customDeck.name.includes("単語"));
     deckItems(deckId).forEach((item) => {
       // A leech is a whole term, so every card of it counts.
@@ -8125,7 +8198,7 @@
       nounRemovals,
       leeches,
       mnemonics,
-      ...(deckResets.n2 ? { deckResets: { n2: deckResets.n2 } } : {}),
+      ...(Object.keys(deckResets).length ? { deckResets: { ...deckResets } } : {}),
     };
   }
 
@@ -8457,10 +8530,10 @@
       /* without the list the decks are left as they are */
     });
 
-  fetch("data/n2-kanji.json")
-    .then((res) => res.json())
-    .then((data) => {
-      n2Kanji = data;
+  Promise.all(["data/n2-kanji.json", "data/n1-kanji.json"].map((url) => fetch(url).then((res) => res.json())))
+    .then(([n2, n1]) => {
+      n2Kanji = n2;
+      n1Kanji = n1;
       applyNounRemovals();
       migrateWordSchedules();
       allKanji = visibleKanji();

@@ -47,6 +47,7 @@ Open <http://localhost:8000> in a browser. Do not open `index.html` directly fro
 |- styles.css                     Responsive visual design
 |- app.js                         Flashcard behavior and browser persistence
 |- data/n2-kanji.json             JLPT N2 kanji deck (generated)
+|- data/n1-kanji.json             JLPT N1 kanji deck (generated)
 |- data/jlpt-vocab.json           JLPT level of ~8,300 words, for 用語を追加
 |- tools/build-kanji-data.mjs     Script that generates the deck from open sources
 |- tools/build-kanji-words.mjs    Adds each kanji's verb/adjective (from JMdict) to the deck

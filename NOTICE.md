@@ -39,6 +39,14 @@ from the CSV conversion in
 (`data/kanji/parsedData/n2_kanji.csv`). The JLPT has not published official
 kanji lists since 2010, so this list is a community reconstruction.
 
+## JLPT N1 deck
+
+The N1漢字 deck (`data/n1-kanji.json`) is built the same way by
+`tools/build-n1-kanji.py`: the kanji list is `n1_kanji.csv` from the same
+Bluskyo/JLPT_Vocabulary conversion of the tanos.co.uk lists (CC BY, Jonathan
+Waller), readings and meanings are from KANJIDIC2, and the verbs, adjectives and
+nouns from JMdict (both CC BY-SA 4.0, EDRDG).
+
 ## Regenerating the deck
 
 ```text

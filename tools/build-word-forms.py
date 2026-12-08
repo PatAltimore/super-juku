@@ -6,7 +6,7 @@ Usage:
   python tools/build-word-forms.py jmdict-eng.json
 
 Only words JMdict marks as common, on a JLPT list (data/jlpt-vocab.json) or
-in the N2 deck are kept. The result maps "written|reading" to letters:
+in the N2 or N1 deck are kept. The result maps "written|reading" to letters:
 s takes する, t transitive, i intransitive, p polite, h humble, o honorific,
 V verb, N noun, A adjective, D adverb.
 """
@@ -64,7 +64,7 @@ def main(dictionary):
     vocab = json.load(open(os.path.join(ROOT, "data", "jlpt-vocab.json"), encoding="utf-8"))
     jlpt = {key for keys in vocab.values() for key in keys}
     # The N2 deck's own words count too, common or not.
-    for item in json.load(open(os.path.join(ROOT, "data", "n2-kanji.json"), encoding="utf-8")):
+    for item in [k for name in ("n2-kanji.json", "n1-kanji.json") for k in json.load(open(os.path.join(ROOT, "data", name), encoding="utf-8"))]:
         if item.get("word"):
             jlpt.add(f"{item['word']}|{item['wordReading']}")
     out = {}

@@ -327,32 +327,40 @@
    * mergeState() is symmetric, idempotent and order-independent, so any number
    * of devices converge however they exchange state.
    */
-  // Progress of the N2 kanji deck was reset at deckResets.n2 on some device: a
-  // copy of the state from before then has its N2 progress dropped.
-  const isN2Key = (key) => /^[wn]?\d+$/.test(key);
+  // Progress of a built-in kanji deck was reset at deckResets.n2 (or .n1) on
+  // some device: a copy of the state from before then has that deck's progress
+  // dropped. Their keys are numbers (after an optional w or n); N1's start at
+  // 1,000,000.
+  const BUILTIN_DECKS = ["n2", "n1"];
+  const isKeyOf = (deck) => (key) => /^[wn]?\d+$/.test(key) && (Number(key.replace(/^[wn]/, "")) >= 1000000) === (deck === "n1");
 
-  function withoutN2Progress(state) {
+  function withoutProgress(state, deck) {
+    const ofDeck = isKeyOf(deck);
     const counts = normalizeCounts(state.counts);
     Object.keys(counts.devices).forEach((id) => {
       const perCard = counts.devices[id].perCard || {};
-      Object.keys(perCard).filter(isN2Key).forEach((key) => delete perCard[key]);
+      Object.keys(perCard).filter(ofDeck).forEach((key) => delete perCard[key]);
     });
     const srs = {};
     Object.keys(state.srs || {}).forEach((key) => {
-      if (!isN2Key(key)) srs[key] = state.srs[key];
+      if (!ofDeck(key)) srs[key] = state.srs[key];
     });
     const leeches = {};
     Object.keys(state.leeches || {}).forEach((key) => {
-      if (!key.startsWith("n2|")) leeches[key] = state.leeches[key];
+      if (!key.startsWith(`${deck}|`)) leeches[key] = state.leeches[key];
     });
     return { ...state, counts, srs, leeches };
   }
 
   function mergeState(local, remote) {
-    const localReset = num(local.deckResets && local.deckResets.n2);
-    const remoteReset = num(remote.deckResets && remote.deckResets.n2);
-    if (localReset < remoteReset) local = withoutN2Progress(local);
-    else if (remoteReset < localReset) remote = withoutN2Progress(remote);
+    const resets = {};
+    BUILTIN_DECKS.forEach((deck) => {
+      const localReset = num(local.deckResets && local.deckResets[deck]);
+      const remoteReset = num(remote.deckResets && remote.deckResets[deck]);
+      if (localReset < remoteReset) local = withoutProgress(local, deck);
+      else if (remoteReset < localReset) remote = withoutProgress(remote, deck);
+      if (Math.max(localReset, remoteReset)) resets[deck] = Math.max(localReset, remoteReset);
+    });
     const decks = mergeCustomDecks(
       local.customDecks,
       remote.customDecks,
@@ -371,15 +379,15 @@
       deletedDecks: decks.deleted,
       kanjiRemovals: mergeKanjiRemovals(local.kanjiRemovals, remote.kanjiRemovals),
       nounRemovals: mergeKanjiRemovals(local.nounRemovals, remote.nounRemovals),
-      leeches: dropResetLeeches(mergeLeeches(local.leeches, remote.leeches), decks.decks, Math.max(localReset, remoteReset)),
+      leeches: dropResetLeeches(mergeLeeches(local.leeches, remote.leeches), decks.decks, resets),
       mnemonics: mergeMnemonics(local.mnemonics, remote.mnemonics),
-      ...(Math.max(localReset, remoteReset) ? { deckResets: { n2: Math.max(localReset, remoteReset) } } : {}),
+      ...(Object.keys(resets).length ? { deckResets: resets } : {}),
     };
   }
 
   // Leeches noted before their deck's progress was reset are dropped.
-  function dropResetLeeches(leeches, decks, n2Reset) {
-    const resetAt = { n2: n2Reset };
+  function dropResetLeeches(leeches, decks, builtinResets) {
+    const resetAt = { ...builtinResets };
     decks.forEach((deck) => {
       if (num(deck.resetAt)) resetAt[deck.id] = num(deck.resetAt);
     });
