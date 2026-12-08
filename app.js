@@ -10,6 +10,33 @@
   // How long the "Correct!" confirmation shows before a right typed answer
   // moves on to the next card by itself.
   const AUTO_ADVANCE_MS = 150;
+  // A browser's timers can stall after the computer has been in standby, which
+  // left a right answer sitting there. So the pause is also counted off against
+  // the clock frame by frame; whichever notices first moves on, once.
+  function startAutoAdvance(run) {
+    const due = Date.now() + AUTO_ADVANCE_MS;
+    const pause = { done: false };
+    const fire = () => {
+      if (pause.done) return;
+      stopAutoAdvance(pause);
+      run();
+    };
+    const tick = () => {
+      if (pause.done) return;
+      if (Date.now() >= due) fire();
+      else pause.frame = window.requestAnimationFrame(tick);
+    };
+    pause.timer = window.setTimeout(fire, AUTO_ADVANCE_MS);
+    pause.frame = window.requestAnimationFrame(tick);
+    return pause;
+  }
+
+  function stopAutoAdvance(pause) {
+    if (!pause) return;
+    pause.done = true;
+    window.clearTimeout(pause.timer);
+    window.cancelAnimationFrame(pause.frame);
+  }
   // In lessons and reviews a question answered wrongly goes back into the
   // session this many places later (or to the end if fewer remain), and the
   // session only ends once every question has been answered correctly.
@@ -4040,10 +4067,10 @@
     updateCustomAddAnswerButton();
 
     if (correct) {
-      customTypeAutoAdvanceTimer = window.setTimeout(() => {
+      customTypeAutoAdvanceTimer = startAutoAdvance(() => {
         customTypeAutoAdvanceTimer = null;
         if (!customTypeAnswering && pendingCustomTypeCorrect) advanceCustomTypeCard();
-      }, AUTO_ADVANCE_MS);
+      });
     } else {
       els.customTypeInput.focus();
     }
@@ -4118,7 +4145,7 @@
   els.customWrapUpBtn.addEventListener("click", wrapUpCustomReview);
 
   function advanceCustomTypeCard() {
-    window.clearTimeout(customTypeAutoAdvanceTimer);
+    stopAutoAdvance(customTypeAutoAdvanceTimer);
     customTypeAutoAdvanceTimer = null;
     const answeredState = customTermState.get(customTypeCards[customTypeIndex].front);
     if (answeredState) answeredState.started = true; // for Wrap up
@@ -4194,11 +4221,11 @@
     updateCustomTypeFeedbackResult(true, pendingCustomTypeRawAnswer, !addToCard);
     els.customAddAnswerBtn.hidden = true;
     els.customAddAnswerRow.hidden = true;
-    window.clearTimeout(customTypeAutoAdvanceTimer);
-    customTypeAutoAdvanceTimer = window.setTimeout(() => {
+    stopAutoAdvance(customTypeAutoAdvanceTimer);
+    customTypeAutoAdvanceTimer = startAutoAdvance(() => {
       customTypeAutoAdvanceTimer = null;
       if (!customTypeAnswering && pendingCustomTypeCorrect) advanceCustomTypeCard();
-    }, AUTO_ADVANCE_MS);
+    });
   }
 
   els.customAddAnswerBtn.addEventListener("click", (e) => {
@@ -4212,7 +4239,7 @@
   });
 
   els.customTypeBackBtn.addEventListener("click", () => {
-    window.clearTimeout(customTypeAutoAdvanceTimer);
+    stopAutoAdvance(customTypeAutoAdvanceTimer);
     customTypeAutoAdvanceTimer = null;
     alignCustomDueTimes();
     keepReviewMisses(customReviewMisses); // left early: still in the history
@@ -6982,13 +7009,13 @@
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat) return;
     if (event.key.toLowerCase() !== "x") return;
     if (!els.screenType.hidden && !typeAnswering && queue[0] && isGrammarTerm(queue[0])) {
-      window.clearTimeout(typeAutoAdvanceTimer);
+      stopAutoAdvance(typeAutoAdvanceTimer);
       typeAutoAdvanceTimer = null;
       toggleGrammarExamples(queue[0], els.typeExamples, els.typeFeedback, typeInfoRevealed);
     } else if (!els.screenCustomType.hidden && !customTypeAnswering) {
       const card = customTypeCards[customTypeIndex];
       if (!card || !isGrammarTerm(card)) return;
-      window.clearTimeout(customTypeAutoAdvanceTimer);
+      stopAutoAdvance(customTypeAutoAdvanceTimer);
       customTypeAutoAdvanceTimer = null;
       toggleGrammarExamples({ ...card, deckId: customTypeDeck.id }, els.customTypeExamples, els.customTypeFeedback, customTypeInfoRevealed);
     } else {
@@ -7490,10 +7517,10 @@
     els.typeCardStatsWrong.textContent = String(cardStats.wrong);
 
     if (correct) {
-      typeAutoAdvanceTimer = window.setTimeout(() => {
+      typeAutoAdvanceTimer = startAutoAdvance(() => {
         typeAutoAdvanceTimer = null;
         if (!typeAnswering && pendingTypeCorrect) advanceTypeCard();
-      }, AUTO_ADVANCE_MS);
+      });
     } else {
       // The disabled input drops focus; park it on Next so Enter continues.
       els.typeInput.focus();
@@ -7501,7 +7528,7 @@
   }
 
   function advanceTypeCard() {
-    window.clearTimeout(typeAutoAdvanceTimer);
+    stopAutoAdvance(typeAutoAdvanceTimer);
     typeAutoAdvanceTimer = null;
     const item = queue.shift();
     if (pendingTypeCorrect) {
@@ -7577,11 +7604,11 @@
 
   // A miss ruled correct moves on after the same short pause as a right answer.
   function scheduleTypeAdvance() {
-    window.clearTimeout(typeAutoAdvanceTimer);
-    typeAutoAdvanceTimer = window.setTimeout(() => {
+    stopAutoAdvance(typeAutoAdvanceTimer);
+    typeAutoAdvanceTimer = startAutoAdvance(() => {
       typeAutoAdvanceTimer = null;
       if (!typeAnswering && pendingTypeCorrect) advanceTypeCard();
-    }, AUTO_ADVANCE_MS);
+    });
   }
 
   // Rules a missed answer correct without saving it as an accepted answer.
