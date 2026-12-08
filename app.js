@@ -5699,7 +5699,9 @@
     els.lessonResultNote.hidden = true;
     els.lessonResultReport.hidden = kind !== "all";
     if (kind === "all") els.lessonResultReport.innerHTML = reportCardHtml(lessonSession.mistakes);
-    els.lessonResultsLessonsBtn.textContent = kind === "all" ? "ホームに戻る" : kind === "leech" ? "復習に戻る" : "レッスンに戻る";
+    // A 復習 (or リーチ) goes back to its deck list, as other decks' reviews do.
+    els.lessonResultsLessonsBtn.textContent =
+      kind === "all" ? "ホームに戻る" : kind === "lesson" ? "レッスンに戻る" : "デッキ一覧に戻る";
     // The review's misses go to the タイプ history in 暗記カード.
     if (kind === "review" || kind === "leech") keepReviewMisses(lessonSession.missed);
     // A finished review can also go straight home.
@@ -5842,7 +5844,7 @@
       showScreen("home");
       return;
     }
-    if (lessonResultsKind === "leech") {
+    if (lessonResultsKind === "review" || lessonResultsKind === "leech") {
       renderCustomDecksList();
       showScreen("customDecks");
       return;
